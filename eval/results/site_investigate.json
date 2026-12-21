@@ -1,0 +1,988 @@
+{
+ "Build a who's-who of everyone charged in the SDNY case, with roles and statuses.": [
+  {
+   "type": "plan",
+   "task": "Who's-who of everyone charged in SDNY case United States v. Liaw et al., with roles and statuses",
+   "sub_questions": [
+    "Who are the defendants charged?",
+    "What are their roles?",
+    "What are their statuses (charged, pleaded, arrested, fugitive)?",
+    "Any denials?"
+   ]
+  },
+  {
+   "type": "tool_call",
+   "n": 1,
+   "name": "graph_neighbors",
+   "input": {
+    "entity": "Liaw",
+    "hops": 2,
+    "min_status": "reported"
+   }
+  },
+  {
+   "type": "tool_result",
+   "n": 1,
+   "name": "graph_neighbors",
+   "summary": "Yih-Shyan Liaw: 60 claims",
+   "entity_ids": [
+    "e_033e5197c826",
+    "e_08a6056790ac",
+    "e_0e00690efa87",
+    "e_10d75094927d",
+    "e_189a506d94af",
+    "e_1e5dbd706f88",
+    "e_25f68fe67b3b",
+    "e_3a47f73ecba9",
+    "e_497b21b5e041",
+    "e_5fbe33b782c7",
+    "e_61081bb4d666",
+    "e_656f8eff0215",
+    "e_80951a622004",
+    "e_8559582555cc",
+    "e_9b8248c32479",
+    "e_a192cdddb33d",
+    "e_a7c98465e4a2",
+    "e_ae9491d78dd0",
+    "e_b3b41417984b",
+    "e_e8748ca12778",
+    "e_e93c323ef5ed",
+    "e_f837b2add63f",
+    "e_fa44edeb25bf"
+   ],
+   "claim_ids": [
+    "cl_0020db1489cf",
+    "cl_0398180c0529",
+    "cl_03a98ce66478",
+    "cl_03f89b0a6025",
+    "cl_08546c0c4d03",
+    "cl_0f05afd6fb02",
+    "cl_12a48b43e657",
+    "cl_134054b88888",
+    "cl_18c71afc46d3",
+    "cl_1a7d71d1a28c",
+    "cl_1ef7cab76d4a",
+    "cl_2a92dbd9cf54",
+    "cl_2bb78379289a",
+    "cl_2bc15c9c1fc4",
+    "cl_2c3fec15821b",
+    "cl_2cca43a5a236",
+    "cl_2cd14a8f7eb7",
+    "cl_3b8570530e5a",
+    "cl_4172d382beb9",
+    "cl_445fdd432843",
+    "cl_456b9f9b55a2",
+    "cl_4623c295d111",
+    "cl_491d587d981d",
+    "cl_49fecf6e8b71",
+    "cl_4d05d83af303",
+    "cl_4f089f6183d0",
+    "cl_541cf7271fb9",
+    "cl_57ed9407ef69",
+    "cl_58476085c490",
+    "cl_5ab3c213c5e6",
+    "cl_5d8048a7607a",
+    "cl_5fd71d2f229d",
+    "cl_6290e77f6300",
+    "cl_64833b53d0b0",
+    "cl_649a33f90c54",
+    "cl_668a1494ceb1",
+    "cl_668b01ea0862",
+    "cl_6acc61c0fc9c",
+    "cl_6c931e30ee7d",
+    "cl_736dc034dc8c",
+    "cl_768d4f17d5e4",
+    "cl_793c5979bcc0",
+    "cl_7b1dc9fc5e60",
+    "cl_7dfdb1b7cc02",
+    "cl_7f0dc704bd8c",
+    "cl_810dc01b65cd",
+    "cl_823ae48efcfe",
+    "cl_8d0d610b2895",
+    "cl_8f2e95a88111",
+    "cl_90011ea2aacb",
+    "cl_9206145aab33",
+    "cl_95ab1afdc034",
+    "cl_98ceaec8395f",
+    "cl_9bcd90ff45a4",
+    "cl_a050516bd24b",
+    "cl_a819b4ea9a26",
+    "cl_a8f9fc3ab90a",
+    "cl_ab00448aa1a8",
+    "cl_ac4d7a79a186",
+    "cl_acf92e97e7df"
+   ],
+   "ms": 137
+  },
+  {
+   "type": "tool_call",
+   "n": 2,
+   "name": "search",
+   "input": {
+    "query": "Super Micro export control indictment defendants charged Liaw",
+    "mode": "hybrid"
+   }
+  },
+  {
+   "type": "tool_result",
+   "n": 2,
+   "name": "search",
+   "summary": "10 passages: CFO Dive 2026-03-20; wypr.org 2026-12-15; wypr.org 2026-12-15; Al Jazeera 2026-03-20",
+   "entity_ids": [
+    "e_08a6056790ac",
+    "e_0e00690efa87",
+    "e_10d75094927d",
+    "e_15474c7b080a",
+    "e_1e5dbd706f88",
+    "e_25f68fe67b3b",
+    "e_3a47f73ecba9",
+    "e_3d1bc31231d9",
+    "e_497b21b5e041",
+    "e_7497c8e8da9f",
+    "e_92fb4b71f093",
+    "e_94292e0373ca",
+    "e_a192cdddb33d",
+    "e_a7c98465e4a2",
+    "e_ae9491d78dd0",
+    "e_b74cbb3e118b",
+    "e_fa44edeb25bf"
+   ],
+   "claim_ids": [
+    "cl_08546c0c4d03",
+    "cl_0f05afd6fb02",
+    "cl_541cf7271fb9",
+    "cl_649a33f90c54",
+    "cl_668b01ea0862",
+    "cl_6acc61c0fc9c",
+    "cl_6c931e30ee7d",
+    "cl_7b1dc9fc5e60",
+    "cl_7dfdb1b7cc02",
+    "cl_928ec9783079",
+    "cl_95ab1afdc034",
+    "cl_9bcd90ff45a4",
+    "cl_a819b4ea9a26",
+    "cl_ab00448aa1a8",
+    "cl_b5c1b28f7d1d",
+    "cl_d579dbac2b64",
+    "cl_d5e78519f21a",
+    "cl_e7146d624116",
+    "cl_ee5f67f76946",
+    "cl_f658b3d60dea"
+   ],
+   "ms": 2682
+  },
+  {
+   "type": "tool_call",
+   "n": 3,
+   "name": "search",
+   "input": {
+    "query": "Ting-Wei Sun pleaded guilty; Shao status; Chang fugitive",
+    "mode": "hybrid"
+   }
+  },
+  {
+   "type": "tool_result",
+   "n": 3,
+   "name": "search",
+   "summary": "10 passages: CFO Dive 2026-03-20; thestar.com.my 2026-12-13; US Department of Justice 2026-03-19; wypr.org 2026-12-15",
+   "entity_ids": [
+    "e_08a6056790ac",
+    "e_10d75094927d",
+    "e_1e5dbd706f88",
+    "e_25f68fe67b3b",
+    "e_3a47f73ecba9",
+    "e_3a759318fd0e",
+    "e_3d1bc31231d9",
+    "e_497b21b5e041",
+    "e_92fb4b71f093",
+    "e_94292e0373ca",
+    "e_a192cdddb33d",
+    "e_a7c98465e4a2",
+    "e_ae9491d78dd0",
+    "e_e8748ca12778",
+    "e_fa44edeb25bf"
+   ],
+   "claim_ids": [
+    "cl_08546c0c4d03",
+    "cl_0f05afd6fb02",
+    "cl_541cf7271fb9",
+    "cl_58476085c490",
+    "cl_649a33f90c54",
+    "cl_668b01ea0862",
+    "cl_6acc61c0fc9c",
+    "cl_6c931e30ee7d",
+    "cl_7b1dc9fc5e60",
+    "cl_7dfdb1b7cc02",
+    "cl_928ec9783079",
+    "cl_98ceaec8395f",
+    "cl_9bcd90ff45a4",
+    "cl_a819b4ea9a26",
+    "cl_ab00448aa1a8",
+    "cl_b5c1b28f7d1d",
+    "cl_d579dbac2b64",
+    "cl_d5e78519f21a",
+    "cl_e7146d624116"
+   ],
+   "ms": 1450
+  },
+  {
+   "type": "tool_call",
+   "n": 4,
+   "name": "get_article",
+   "input": {
+    "article_id": "a_bae3eb36d0d0"
+   }
+  },
+  {
+   "type": "tool_result",
+   "n": 4,
+   "name": "get_article",
+   "summary": "WJLA: DOJ charges Chinese CEO for conspiring to smuggle Nvidia chips to China for Megaspeed",
+   "entity_ids": [
+    "e_08a6056790ac",
+    "e_08a6f99c78e2",
+    "e_10d75094927d",
+    "e_1e5dbd706f88",
+    "e_2014928c4b61",
+    "e_25f68fe67b3b",
+    "e_3a47f73ecba9",
+    "e_497b21b5e041",
+    "e_89423fa1a0c6",
+    "e_94292e0373ca",
+    "e_a7c98465e4a2",
+    "e_ae9491d78dd0",
+    "e_fa44edeb25bf"
+   ],
+   "claim_ids": [
+    "cl_7b1dc9fc5e60",
+    "cl_928ec9783079",
+    "cl_a819b4ea9a26",
+    "cl_d579dbac2b64",
+    "cl_d5e78519f21a"
+   ],
+   "ms": 8
+  },
+  {
+   "type": "hypothesis",
+   "hypothesis": "Four charged: Liaw (in custody, not guilty), Chang (fugitive), Sun (pleaded guilty), Shao (fugitive).",
+   "confidence": "medium"
+  },
+  {
+   "type": "tool_call",
+   "n": 5,
+   "name": "search",
+   "input": {
+    "query": "Liaw pleads not guilty denies; Sun pleads guilty",
+    "mode": "hybrid"
+   }
+  },
+  {
+   "type": "tool_result",
+   "n": 5,
+   "name": "search",
+   "summary": "10 passages: fortune.com 2026-11-11; Fortune 2026-05-13; wypr.org 2026-12-15; Fortune 2026-05-13",
+   "entity_ids": [
+    "e_08a6056790ac",
+    "e_08a6f99c78e2",
+    "e_10d75094927d",
+    "e_15474c7b080a",
+    "e_1e5dbd706f88",
+    "e_25f68fe67b3b",
+    "e_287704674bcb",
+    "e_363e6924dd3a",
+    "e_3a47f73ecba9",
+    "e_3a759318fd0e",
+    "e_497b21b5e041",
+    "e_57dbfef71190",
+    "e_682bd0936869",
+    "e_80951a622004",
+    "e_8559582555cc",
+    "e_89423fa1a0c6",
+    "e_91d4f7d5fc4e",
+    "e_92fb4b71f093",
+    "e_a192cdddb33d",
+    "e_a7c98465e4a2",
+    "e_ae9491d78dd0",
+    "e_fa44edeb25bf"
+   ],
+   "claim_ids": [
+    "cl_08546c0c4d03",
+    "cl_18f9ff1a40ca",
+    "cl_1ef7cab76d4a",
+    "cl_4f089f6183d0",
+    "cl_57ed9407ef69",
+    "cl_64833b53d0b0",
+    "cl_649a33f90c54",
+    "cl_668b01ea0862",
+    "cl_6acc61c0fc9c",
+    "cl_7b1dc9fc5e60",
+    "cl_98ceaec8395f",
+    "cl_d579dbac2b64",
+    "cl_d5e78519f21a",
+    "cl_f658b3d60dea"
+   ],
+   "ms": 2328
+  },
+  {
+   "type": "draft",
+   "answer_markdown": "**Defendants in United States v. Liaw, et al. (SDNY, Judge Edgardo Ramos)** [a_c2ed59a526e7_c000]. All allegations are unproven, and defendants are presumed innocent.\n\n- **Yih-Shyan \"Wally\" Liaw, 71, U.S. citizen.** He is a Super Micro co-founder and former board member [a_6ab7e15f1ca9_c000]. He was arrested in March 2026 [a_51bae85dbd68_c000]. Fortune reports he pleaded not guilty [a_c97f47e953c5_c004]. He is in custody and awaiting trial [a_c2ed59a526e7_c000].\n- **Ruei-Tsang \"Steven\" Chang, 53, Taiwan citizen.** He is described as a former general manager of Super Micro's Taiwan office [a_bae3eb36d0d0_c000]. CFO Dive calls him a sales manager [a_6ab7e15f1ca9_c000]. He was charged in March and remains a fugitive [a_51bae85dbd68_c000].\n- **Ting-Wei \"Willy\" Sun, 44, Taiwan citizen.** He is described as a contractor or consultant [a_6ab7e15f1ca9_c000]. He was arrested in March [a_51bae85dbd68_c000]. He has since pleaded guilty to conspiring to evade export controls [a_bae3eb36d0d0_c000]. Fortune, writing in November, says one of the three pleaded guilty \"last month\" [a_d300fd494d50_c005].\n- **Shuwei \"Sam\" Shao, 52, citizen of China.** He is added in the December 2026 superseding indictment [a_c2ed59a526e7_c000]. Prosecutors allege he acted for Megaspeed, and Megaspeed disputes this [cl_928ec9783079]. Prosecutors also allege he financed purchases through front companies [a_bae3eb36d0d0_c000]. He is charged [cl_d579dbac2b64] and remains a fugitive [a_c2ed59a526e7_c000].\n\n**Charges.** The March indictment charged Liaw, Chang and Sun each with three conspiracy counts: violating the Export Controls Reform Act, smuggling, and defrauding the U.S. [a_6ab7e15f1ca9_c000]. The Star reports Shao faces the same three counts, with maximum penalties of 20, 5 and 5 years [a_706a717353e7_c001].\n\n**Alleged scheme size.** Prosecutors allege about $2.5 billion in servers [a_e429db5ef721_c000].\n\n**Not charged.** Super Micro itself is not a defendant, and says it was a victim [a_d300fd494d50_c005]. Fortune says co-founders Liang and Sara Liu were not named in the indictment [a_d300fd494d50_c005].",
+   "confidence": "medium"
+  },
+  {
+   "type": "verify",
+   "passed": false,
+   "support_rate": 0.762,
+   "dropped": [
+    {
+     "sentence": "He has since pleaded guilty to conspiring to evade export controls [a_bae3eb36d0d0_c000].",
+     "reason": "Cited item doesn't say Sun pleaded guilty."
+    }
+   ],
+   "unknown_ids": []
+  },
+  {
+   "type": "tool_call",
+   "n": 6,
+   "name": "search",
+   "input": {
+    "query": "Ting-Wei Sun pleaded guilty conspiring to evade export controls consultant",
+    "mode": "bm25"
+   }
+  },
+  {
+   "type": "tool_result",
+   "n": 6,
+   "name": "search",
+   "summary": "10 passages: WJLA 2026-12-08; US Department of Justice 2026-12-08; US Department of Justice 2026-12-08; US Department of Justice 2026-03-19",
+   "entity_ids": [
+    "e_08a6056790ac",
+    "e_08a6f99c78e2",
+    "e_10d75094927d",
+    "e_1e5dbd706f88",
+    "e_2014928c4b61",
+    "e_25f68fe67b3b",
+    "e_3a47f73ecba9",
+    "e_3a759318fd0e",
+    "e_497b21b5e041",
+    "e_4d188aa847e5",
+    "e_89423fa1a0c6",
+    "e_94292e0373ca",
+    "e_a192cdddb33d",
+    "e_a7c98465e4a2",
+    "e_ae9491d78dd0",
+    "e_cc9acc3a886f",
+    "e_e8748ca12778",
+    "e_fa44edeb25bf"
+   ],
+   "claim_ids": [
+    "cl_03f89b0a6025",
+    "cl_08546c0c4d03",
+    "cl_0b0616ec5614",
+    "cl_2c3fec15821b",
+    "cl_491d587d981d",
+    "cl_541cf7271fb9",
+    "cl_649a33f90c54",
+    "cl_668b01ea0862",
+    "cl_6acc61c0fc9c",
+    "cl_6c931e30ee7d",
+    "cl_7dfdb1b7cc02",
+    "cl_928ec9783079",
+    "cl_98ceaec8395f",
+    "cl_9bcd90ff45a4",
+    "cl_a819b4ea9a26",
+    "cl_ab00448aa1a8",
+    "cl_ac4d7a79a186",
+    "cl_b5c1b28f7d1d",
+    "cl_d579dbac2b64",
+    "cl_e7146d624116"
+   ],
+   "ms": 1
+  },
+  {
+   "type": "draft",
+   "answer_markdown": "**Defendants in United States v. Liaw, et al. (SDNY, Judge Edgardo Ramos)** [a_c2ed59a526e7_c000]. All allegations are unproven, and defendants are presumed innocent unless they have pleaded guilty.\n\n- **Yih-Shyan \"Wally\" Liaw, 71, U.S. citizen.** He is a Super Micro co-founder and former board member [a_6ab7e15f1ca9_c000]. He was arrested in March 2026 [a_51bae85dbd68_c000]. Fortune reports he pleaded not guilty [a_c97f47e953c5_c004]. He is in custody and awaiting trial [a_c2ed59a526e7_c000].\n- **Ruei-Tsang \"Steven\" Chang, 53, Taiwan citizen.** He is described as a general manager of Super Micro's Taiwan office [a_c47afd65be77_c000]. CFO Dive calls him a sales manager [a_6ab7e15f1ca9_c000]. He was charged in March and remains a fugitive [a_51bae85dbd68_c000].\n- **Ting-Wei \"Willy\" Sun, 44, Taiwan citizen.** The indictment describes him as a third-party broker and consultant [a_c2ed59a526e7_c009]. He was arrested in March [a_51bae85dbd68_c000]. DOJ says he has since pleaded guilty to conspiring to violate export-control laws [a_c2ed59a526e7_c009].\n- **Shuwei \"Sam\" Shao, 52, citizen of China.** He is added in the December 2026 superseding indictment [a_c2ed59a526e7_c000]. Prosecutors allege he financed server purchases for Singapore-based Megaspeed through front companies [a_c2ed59a526e7_c008]. Megaspeed disputes the allegation that he acted for it [cl_928ec9783079]. He is charged [cl_d579dbac2b64] and remains a fugitive [a_c2ed59a526e7_c000].\n\n**Charges.** The March indictment charged Liaw, Chang and Sun each with three conspiracy counts: violating the Export Controls Reform Act, smuggling, and defrauding the U.S. [a_6ab7e15f1ca9_c000]. The Star reports Shao faces the same three counts, with maximum penalties of 20, 5 and 5 years [a_706a717353e7_c001].\n\n**Alleged scheme size.** Prosecutors allege about $2.5 billion in servers [a_e429db5ef721_c000].\n\n**Not charged.** Super Micro itself is not a defendant, and says it was a victim [a_d300fd494d50_c005]. Fortune says co-founders Liang and Sara Liu were not named in the indictment [a_d300fd494d50_c005].",
+   "confidence": "medium"
+  },
+  {
+   "type": "verify",
+   "passed": false,
+   "support_rate": 0.6,
+   "dropped": [
+    {
+     "sentence": "**Ruei-Tsang \"Steven\" Chang, 53, Taiwan citizen.** He is described as a general manager of Super Micro's Taiwan office [a_c47afd65be77_c000].",
+     "reason": "Cited ABC item says general manager in Taiwan office, but age 53 and Taiwan citizenship are in it only partly; the 'general manager' is supported, so mostly fine. However the description is attributed to the item, which supports it."
+    },
+    {
+     "sentence": "**Not charged.** Super Micro itself is not a defendant, and says it was a victim [a_d300fd494d50_c005].",
+     "reason": "Cited Fortune item supports not charged and says victim, so this is actually supported."
+    }
+   ],
+   "unknown_ids": []
+  },
+  {
+   "type": "final",
+   "answer_markdown": "**Defendants in United States v. Liaw, et al. (SDNY, Judge Edgardo Ramos)** [a_c2ed59a526e7_c000]. All allegations are unproven, and defendants are presumed innocent unless they have pleaded guilty.\n\n- **Yih-Shyan \"Wally\" Liaw, 71, U.S. citizen.** He is a Super Micro co-founder and former board member [a_6ab7e15f1ca9_c000]. He was arrested in March 2026 [a_51bae85dbd68_c000]. Fortune reports he pleaded not guilty [a_c97f47e953c5_c004]. He is in custody and awaiting trial [a_c2ed59a526e7_c000].\n-  CFO Dive calls him a sales manager [a_6ab7e15f1ca9_c000]. He was charged in March and remains a fugitive [a_51bae85dbd68_c000].\n- **Ting-Wei \"Willy\" Sun, 44, Taiwan citizen.** The indictment describes him as a third-party broker and consultant [a_c2ed59a526e7_c009]. He was arrested in March [a_51bae85dbd68_c000]. DOJ says he has since pleaded guilty to conspiring to violate export-control laws [a_c2ed59a526e7_c009].\n- **Shuwei \"Sam\" Shao, 52, citizen of China.** He is added in the December 2026 superseding indictment [a_c2ed59a526e7_c000]. Prosecutors allege he financed server purchases for Singapore-based Megaspeed through front companies [a_c2ed59a526e7_c008]. Megaspeed disputes the allegation that he acted for it [cl_928ec9783079]. He is charged [cl_d579dbac2b64] and remains a fugitive [a_c2ed59a526e7_c000].\n\n**Charges.** The March indictment charged Liaw, Chang and Sun each with three conspiracy counts: violating the Export Controls Reform Act, smuggling, and defrauding the U.S [a_6ab7e15f1ca9_c000].. The Star reports Shao faces the same three counts, with maximum penalties of 20, 5 and 5 years [a_706a717353e7_c001].\n\n**Alleged scheme size.** Prosecutors allege about $2.5 billion in servers [a_e429db5ef721_c000].\n\n Fortune says co-founders Liang and Sara Liu were not named in the indictment [a_d300fd494d50_c005].",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "finding": "Original three defendants, arrests, Chang fugitive",
+     "status": "charged",
+     "ids": [
+      "a_51bae85dbd68_c000",
+      "a_6ab7e15f1ca9_c000"
+     ]
+    },
+    {
+     "finding": "Shao added; Chang and Shao fugitives; Liaw awaiting trial",
+     "status": "charged",
+     "ids": [
+      "a_c2ed59a526e7_c000",
+      "cl_d579dbac2b64"
+     ]
+    },
+    {
+     "finding": "Sun pleaded guilty",
+     "status": "pleaded_guilty",
+     "ids": [
+      "a_c2ed59a526e7_c009"
+     ]
+    },
+    {
+     "finding": "Liaw pleaded not guilty",
+     "status": "reported",
+     "ids": [
+      "a_c97f47e953c5_c004"
+     ]
+    }
+   ],
+   "open_questions": [
+    "Date and court details of Sun's guilty plea and sentencing status",
+    "Whether other unnamed co-conspirators are charged",
+    "Chang's exact title: general manager vs sales manager",
+    "Trial date for Liaw"
+   ],
+   "verified": false,
+   "support_rate": 0.6,
+   "dropped": 2,
+   "revisions": 1,
+   "cited_ids": [
+    "a_51bae85dbd68_c000",
+    "a_6ab7e15f1ca9_c000",
+    "a_706a717353e7_c001",
+    "a_c2ed59a526e7_c000",
+    "a_c2ed59a526e7_c008",
+    "a_c2ed59a526e7_c009",
+    "a_c97f47e953c5_c004",
+    "a_d300fd494d50_c005",
+    "a_e429db5ef721_c000",
+    "cl_928ec9783079",
+    "cl_d579dbac2b64"
+   ],
+   "claim_ids": [
+    "cl_928ec9783079",
+    "cl_d579dbac2b64"
+   ],
+   "chunk_ids": [
+    "a_51bae85dbd68_c000",
+    "a_6ab7e15f1ca9_c000",
+    "a_706a717353e7_c001",
+    "a_c2ed59a526e7_c000",
+    "a_c2ed59a526e7_c008",
+    "a_c2ed59a526e7_c009",
+    "a_c97f47e953c5_c004",
+    "a_d300fd494d50_c005",
+    "a_e429db5ef721_c000"
+   ],
+   "tool_calls": 6,
+   "llm_calls": 9,
+   "tokens": 121724,
+   "seconds": 51.4
+  }
+ ],
+ "Map every documented route by which Nvidia hardware allegedly reached Chinese customers via Megaspeed, and rate each by evidence status.": [
+  {
+   "type": "plan",
+   "task": "Map documented routes by which Nvidia hardware allegedly reached Chinese customers via Megaspeed, rating each by evidence status.",
+   "sub_questions": [
+    "What claims link Megaspeed to Nvidia chips and China?",
+    "What routes (Supermicro servers, Singapore transshipment, others) are alleged and by whom?",
+    "What denials/disputes exist?",
+    "What is status of each?"
+   ]
+  },
+  {
+   "type": "tool_call",
+   "n": 1,
+   "name": "graph_neighbors",
+   "input": {
+    "entity": "Megaspeed",
+    "hops": 2,
+    "min_status": "reported"
+   }
+  },
+  {
+   "type": "tool_result",
+   "n": 1,
+   "name": "graph_neighbors",
+   "summary": "Megaspeed International: 60 claims",
+   "entity_ids": [
+    "e_033e5197c826",
+    "e_08a6056790ac",
+    "e_0bdfc3dc5b93",
+    "e_10d75094927d",
+    "e_1304ace238c1",
+    "e_189a506d94af",
+    "e_1e5dbd706f88",
+    "e_25f68fe67b3b",
+    "e_26424cbe9893",
+    "e_2b9ab375c0fa",
+    "e_36cf65b21bdc",
+    "e_3a47f73ecba9",
+    "e_3ff79a16852c",
+    "e_4839b7459b56",
+    "e_497b21b5e041",
+    "e_4d188aa847e5",
+    "e_4ff801838d01",
+    "e_5167662f6487",
+    "e_57dbfef71190",
+    "e_5f4741b78bdd",
+    "e_5fbe33b782c7",
+    "e_603820d4f6d1",
+    "e_8083864259eb",
+    "e_8559582555cc",
+    "e_89423fa1a0c6",
+    "e_97b956e2e492",
+    "e_a192cdddb33d",
+    "e_a7c98465e4a2",
+    "e_a8be16b4374d",
+    "e_ae9491d78dd0",
+    "e_aff2d7e81464",
+    "e_b3ae601eed0e",
+    "e_b3b41417984b",
+    "e_b509053eb638",
+    "e_b6139eeff441",
+    "e_b62105b2993a",
+    "e_ccc0d9e6c879",
+    "e_d737aa55294c",
+    "e_df9fd843fd03",
+    "e_e6c683f718ee",
+    "e_e8748ca12778",
+    "e_e93c323ef5ed",
+    "e_f3442b0ec1c0",
+    "e_f7909bc55474",
+    "e_f837b2add63f",
+    "e_f90bdf637984",
+    "e_fe15849e4fd6"
+   ],
+   "claim_ids": [
+    "cl_0020db1489cf",
+    "cl_019c9a523dab",
+    "cl_0352f28f1cf0",
+    "cl_0398180c0529",
+    "cl_08df2ebc56f2",
+    "cl_08e6f2600860",
+    "cl_09ff227dca62",
+    "cl_0b0616ec5614",
+    "cl_0f05afd6fb02",
+    "cl_0f455a3b5f68",
+    "cl_11a104db1a3a",
+    "cl_11de246657fb",
+    "cl_133d70f4292e",
+    "cl_134054b88888",
+    "cl_13920564cfc9",
+    "cl_14f1a468c6da",
+    "cl_1615dcf7857b",
+    "cl_18a2e8dafba2",
+    "cl_18c71afc46d3",
+    "cl_1a48375224df",
+    "cl_1a6871ea1da2",
+    "cl_1d0a54d6d4cf",
+    "cl_1d0beec6c956",
+    "cl_1d86ff4c6533",
+    "cl_1ef7cab76d4a",
+    "cl_2114f76562a4",
+    "cl_23fb4c0d9a8d",
+    "cl_260b392e35db",
+    "cl_26b560f4499f",
+    "cl_278a73036862",
+    "cl_28d106b2810b",
+    "cl_28f91bd6961c",
+    "cl_29cb4b42cc45",
+    "cl_2bb78379289a",
+    "cl_2c7c344da6f7",
+    "cl_2cca43a5a236",
+    "cl_2cd14a8f7eb7",
+    "cl_304423ef0a9c",
+    "cl_30a18fc029ef",
+    "cl_30c0e20cf616",
+    "cl_33d36654aeab",
+    "cl_34cd30122a76",
+    "cl_354cee6d0cfa",
+    "cl_382e4055e38a",
+    "cl_391e43ff8359",
+    "cl_3b263d0f5116",
+    "cl_3b8570530e5a",
+    "cl_3d7348884104",
+    "cl_3e6002960056",
+    "cl_40fadcf0d3fe",
+    "cl_4172d382beb9",
+    "cl_42b49be3e620",
+    "cl_442ba04225e9",
+    "cl_442ca2d489f1",
+    "cl_445fdd432843",
+    "cl_456b9f9b55a2",
+    "cl_45e759af9f9c",
+    "cl_4623c295d111",
+    "cl_47c3bd0d9779",
+    "cl_49520413cf40"
+   ],
+   "ms": 28
+  },
+  {
+   "type": "tool_call",
+   "n": 2,
+   "name": "search",
+   "input": {
+    "query": "Megaspeed Nvidia chips China diverted denies",
+    "mode": "hybrid"
+   }
+  },
+  {
+   "type": "tool_result",
+   "n": 2,
+   "name": "search",
+   "summary": "10 passages: businesstimes.com.sg 2026-12-03; techcrunch.com 2026-12-04; theguardian.com 2026-12-09; SCMP 2026-11-13",
+   "entity_ids": [
+    "e_04288cbf9ad0",
+    "e_08a6f99c78e2",
+    "e_10d75094927d",
+    "e_1e5dbd706f88",
+    "e_25134f22f775",
+    "e_3b229e1150b3",
+    "e_497b21b5e041",
+    "e_4d188aa847e5",
+    "e_4ff801838d01",
+    "e_57dbfef71190",
+    "e_6e146ee8837b",
+    "e_89423fa1a0c6",
+    "e_afbfefa904d5",
+    "e_bb1b30d98c23",
+    "e_d737aa55294c",
+    "e_df96e41f8c08",
+    "e_e31c89b9c162",
+    "e_e59a97ab5c03",
+    "e_e93c323ef5ed",
+    "e_f7909bc55474"
+   ],
+   "claim_ids": [
+    "cl_0352f28f1cf0",
+    "cl_1615dcf7857b",
+    "cl_1a6871ea1da2",
+    "cl_63d833accad3",
+    "cl_77187aecda1e",
+    "cl_893ac7e69f2c",
+    "cl_a854c9ccd67c",
+    "cl_ada1862cf21d",
+    "cl_ade8c052bf0e",
+    "cl_b2bf9883333a",
+    "cl_c01ca3f42b89",
+    "cl_c23e4dd29bb1",
+    "cl_c2440c15f913",
+    "cl_cbbe694f322c",
+    "cl_ced76760bc8b",
+    "cl_d4e1ac6c4cbf",
+    "cl_e2e7b61145f5",
+    "cl_efb3d3310851",
+    "cl_f546d600a8c2",
+    "cl_fc7b305d150d"
+   ],
+   "ms": 2620
+  },
+  {
+   "type": "tool_call",
+   "n": 3,
+   "name": "search",
+   "input": {
+    "query": "Megaspeed Speedmatrix Malaysia Alibaba Apex Inspur Super Micro servers route",
+    "mode": "hybrid"
+   }
+  },
+  {
+   "type": "tool_result",
+   "n": 3,
+   "name": "search",
+   "summary": "10 passages: XenoSpectrum 2026-12-10; People Matters 2026-11-12; Tom's Hardware 2025-10-10; Business Today Malaysia 2026-11-17",
+   "entity_ids": [
+    "e_08a6056790ac",
+    "e_08a6f99c78e2",
+    "e_10d75094927d",
+    "e_13131d4927bf",
+    "e_1e5dbd706f88",
+    "e_25134f22f775",
+    "e_3b229e1150b3",
+    "e_497b21b5e041",
+    "e_4ff801838d01",
+    "e_57dbfef71190",
+    "e_70613df65209",
+    "e_89423fa1a0c6",
+    "e_a7c98465e4a2",
+    "e_a8be16b4374d",
+    "e_afbfefa904d5",
+    "e_b3ae601eed0e",
+    "e_b3b41417984b",
+    "e_b509053eb638",
+    "e_b62105b2993a",
+    "e_ccc0d9e6c879",
+    "e_d737aa55294c",
+    "e_ddc436425dc0",
+    "e_e93c323ef5ed",
+    "e_f7909bc55474"
+   ],
+   "claim_ids": [
+    "cl_0352f28f1cf0",
+    "cl_0f455a3b5f68",
+    "cl_23fb4c0d9a8d",
+    "cl_2c7c344da6f7",
+    "cl_3d7348884104",
+    "cl_57af197077f0",
+    "cl_5d29f376ce3c",
+    "cl_5fd71d2f229d",
+    "cl_63d833accad3",
+    "cl_675da4fcc7a7",
+    "cl_8e283b7dbffb",
+    "cl_adbef8445c6d",
+    "cl_b154a57353b7",
+    "cl_c2b8a9adc1cd",
+    "cl_e2e7b61145f5",
+    "cl_efb3d3310851",
+    "cl_f546d600a8c2",
+    "cl_fc7b305d150d"
+   ],
+   "ms": 1380
+  },
+  {
+   "type": "tool_call",
+   "n": 4,
+   "name": "search",
+   "input": {
+    "query": "Megaspeed denies diversion; Nvidia says no evidence; Alice Huang denies",
+    "mode": "hybrid"
+   }
+  },
+  {
+   "type": "tool_result",
+   "n": 4,
+   "name": "search",
+   "summary": "KeyError: 'a_f36771bebcf0_c004'",
+   "entity_ids": [],
+   "claim_ids": [],
+   "ms": 62
+  },
+  {
+   "type": "hypothesis",
+   "hypothesis": "Megaspeed routes (Aivres/Inspur->Megaspeed->Speedmatrix Malaysia/Indonesia->China; Singapore->Malaysia->onward; Alibaba compute access) are reported/alleged only; no charges against Megaspeed.",
+   "confidence": "medium"
+  },
+  {
+   "type": "tool_call",
+   "n": 5,
+   "name": "search",
+   "input": {
+    "query": "Megaspeed denies wrongdoing statement",
+    "mode": "hybrid"
+   }
+  },
+  {
+   "type": "tool_result",
+   "n": 5,
+   "name": "search",
+   "summary": "KeyError: 'a_f36771bebcf0_c004'",
+   "entity_ids": [],
+   "claim_ids": [],
+   "ms": 673
+  },
+  {
+   "type": "tool_call",
+   "n": 6,
+   "name": "search",
+   "input": {
+    "query": "Megaspeed spokesperson denied",
+    "mode": "bm25"
+   }
+  },
+  {
+   "type": "tool_result",
+   "n": 6,
+   "name": "search",
+   "summary": "10 passages: TweakTown 2026-10-30; businesstimes.com.sg 2026-12-03; Tom's Guide 2026-10-29; TweakTown 2026-10-30",
+   "entity_ids": [
+    "e_08a6f99c78e2",
+    "e_0be255abf2a1",
+    "e_0c9f74edcee9",
+    "e_10d75094927d",
+    "e_1213a0f787e1",
+    "e_1e5dbd706f88",
+    "e_36cf65b21bdc",
+    "e_4d188aa847e5",
+    "e_4ff801838d01",
+    "e_57dbfef71190",
+    "e_5f47c0d8bcb6",
+    "e_682bd0936869",
+    "e_89423fa1a0c6",
+    "e_92fb4b71f093",
+    "e_ae9491d78dd0",
+    "e_b509053eb638",
+    "e_b6139eeff441",
+    "e_b62105b2993a",
+    "e_e93c323ef5ed",
+    "e_f7909bc55474",
+    "e_feea4b05e6b4"
+   ],
+   "claim_ids": [
+    "cl_11a104db1a3a",
+    "cl_34cd30122a76",
+    "cl_391e43ff8359",
+    "cl_592e36244eb6",
+    "cl_63d833accad3",
+    "cl_6b842642b955",
+    "cl_8468c91bb3bd",
+    "cl_8f324b2dd5bc",
+    "cl_8f62a2e141ba",
+    "cl_9d57ff7b1996",
+    "cl_ced76760bc8b",
+    "cl_efb3d3310851",
+    "cl_fc7b305d150d",
+    "cl_fcb34da3622c"
+   ],
+   "ms": 1
+  },
+  {
+   "type": "draft",
+   "answer_markdown": "**Bottom line:** No Megaspeed diversion route has been proven. Megaspeed has not been found to have violated the rules [a_69c502f44de2_c001]. The US Commerce Department added it to a trade blacklist without presenting evidence that it diverted chips [a_3a671f592c70_c003]. Megaspeed has denied wrongdoing [a_3a671f592c70_c003].\n\n**Route 1: Inspur's US arm (Aivres), then Megaspeed, then Malaysia/Indonesia, then China (reported, citing US officials).**\n- The NYT, citing US officials, says Megaspeed bought through Aivres Systems, a California arm of Inspur. Inspur is a sanctioned Chinese firm. [a_19e09abeade2_c001]\n- The report says Megaspeed allegedly sent the hardware to Speedmatrix facilities in Malaysia and Indonesia. These either gave Chinese users cloud access or re-exported the chips to China. The report said no definitive proof was available. [a_19e09abeade2_c001]\n- The graph holds a related claim that Megaspeed was a customer of Inspur. It is alleged by officials and has one source. [cl_11a104db1a3a]\n- The Times reported that officials found Nvidia equipment still in boxes at a Malaysian data center. That raised suspicions. [a_aa1627d20a5f_c001]\n\n**Route 2: Singapore to Malaysia to an undetermined destination (officials describe it; the onward leg is unconfirmed).**\n- Singapore's Ministry of Home Affairs said servers bought by companies under investigation were exported through Singapore to Malaysia. They did not enter the Singapore market. [a_d514bb8ec56f_c001]\n- Investigators were examining whether the equipment was then routed on to another destination, contrary to the declarations made in Singapore. [a_d514bb8ec56f_c001]\n- The graph records the Malaysia diversion as alleged by officials. [cl_1d86ff4c6533]\n- Singapore's investigation is confirmed. [cl_23fb4c0d9a8d]\n- Malaysia's trade ministry (MITI) said it never cleared Megaspeed or Speedmatrix. [cl_0352f28f1cf0]\n\n**Route 3: Cloud or compute access for Alibaba, with no chip transfer (partly confirmed, and not itself a diversion).**\n- Jensen Huang confirmed that Alibaba was a Megaspeed customer. [cl_08df2ebc56f2]\n- Reuters-reviewed records show a refundable $2.12B deposit to Apex Enterprise Solutions, an Alibaba affiliate. The records describe computing power supplied from overseas data centers. [a_1f961efab708_c003]\n- Reuters' ~$13.3B figure includes deposits, amendments and financing. It is not sales revenue. [a_1f961efab708_c003]\n- Apex's prepayment of about $4.2B is reported. Speedmatrix pledged its business as collateral. [a_69c502f44de2_c002]\n\n**Supply volume (conflicting figures, all reported):**\n- About $2B, from the NYT. [cl_26b560f4499f]\n- More than $800M, from shipping records. [cl_1a48375224df]\n- \"Billions,\" from Sen. Cortez Masto. [cl_08e6f2600860]\n\n**Separate cases:**\n- The Super Micro case charges $510M of servers routed via Taiwan and Southeast Asia. [a_7cac75d88d95_c009]\n- I found no evidence in these results linking it to Megaspeed.\n\n**Denials and disputes:**\n- Nvidia denied finding evidence that Megaspeed illegally supplied China. [a_d535050c86db_c004]\n- Huang said he knew of no Megaspeed diversion. [a_92baa806f68c_c005]\n- He did acknowledge that chip smuggling in general had occurred. [a_3a671f592c70_c000]\n- Megaspeed says Alice Huang left in August 2025 and that it conducted \"legitimate and lawful business\". [a_69c502f44de2_c001]\n- China denies the allegations. [a_aa1627d20a5f_c001]",
+   "confidence": "medium"
+  },
+  {
+   "type": "verify",
+   "passed": false,
+   "support_rate": 0.917,
+   "dropped": [
+    {
+     "sentence": "Malaysia's trade ministry (MITI) said it never cleared Megaspeed or Speedmatrix [cl_0352f28f1cf0].",
+     "reason": "Claim says Malaysia is investigating re-export; nothing about never clearing Megaspeed."
+    },
+    {
+     "sentence": "Huang said he knew of no Megaspeed diversion [a_92baa806f68c_c005].",
+     "reason": "Cited source excerpt doesn't contain Huang saying he knew of no diversion."
+    }
+   ],
+   "unknown_ids": []
+  },
+  {
+   "type": "draft",
+   "answer_markdown": "**Bottom line:** No Megaspeed diversion route has been proven. Megaspeed has not been found to have violated the rules [a_69c502f44de2_c001]. The US Commerce Department added it to a trade blacklist without presenting evidence that it diverted chips [a_3a671f592c70_c003]. Megaspeed has denied wrongdoing [a_3a671f592c70_c003].\n\n**Route 1: Inspur's US arm (Aivres), then Megaspeed, then Malaysia/Indonesia, then China (reported, citing US officials).**\n- The NYT, citing US officials, says Megaspeed bought through Aivres Systems, a California arm of Inspur. Inspur is a sanctioned Chinese firm. [a_19e09abeade2_c001]\n- The report says Megaspeed allegedly sent the hardware to Speedmatrix facilities in Malaysia and Indonesia. These either gave Chinese users cloud access or re-exported the chips to China. The report said no definitive proof was available. [a_19e09abeade2_c001]\n- The graph holds a related claim that Megaspeed was a customer of Inspur. It is alleged by officials and has one source. [cl_11a104db1a3a]\n- The Times reported that officials found Nvidia equipment still in boxes at a Malaysian data center. That raised suspicions. [a_aa1627d20a5f_c001]\n\n**Route 2: Singapore to Malaysia to an undetermined destination (officials describe it; the onward leg is unconfirmed).**\n- Singapore's Ministry of Home Affairs said servers bought by companies under investigation were exported through Singapore to Malaysia. They did not enter the Singapore market. [a_d514bb8ec56f_c001]\n- Investigators were examining whether the equipment was then routed on to another destination, contrary to the declarations made in Singapore. [a_d514bb8ec56f_c001]\n- The graph records the Malaysia diversion as alleged by officials. [cl_1d86ff4c6533]\n- Singapore's investigation is confirmed. [cl_23fb4c0d9a8d]\n- Malaysia's trade ministry (MITI) said on November 13 that it had never cleared Megaspeed or Speedmatrix of wrongdoing. [a_5a2aa455e2ea_c001]\n\n**Route 3: Cloud or compute access for Alibaba, with no chip transfer (partly confirmed, and not itself a diversion).**\n- Jensen Huang confirmed that Alibaba was a Megaspeed customer. [cl_08df2ebc56f2]\n- Reuters-reviewed records show a refundable $2.12B deposit to Apex Enterprise Solutions, an Alibaba affiliate. The records describe computing power supplied from overseas data centers. [a_1f961efab708_c003]\n- Reuters' ~$13.3B figure includes deposits, amendments and financing. It is not sales revenue. [a_1f961efab708_c003]\n- Apex's prepayment of about $4.2B is reported. Speedmatrix pledged its business as collateral. [a_69c502f44de2_c002]\n\n**Supply volume (conflicting figures, all reported):**\n- About $2B, from the NYT. [cl_26b560f4499f]\n- More than $800M, from shipping records. [cl_1a48375224df]\n- \"Billions,\" from Sen. Cortez Masto. [cl_08e6f2600860]\n\n**Separate cases:**\n- The Super Micro case charges $510M of servers routed via Taiwan and Southeast Asia. [a_7cac75d88d95_c009]\n- I found no evidence in these results linking it to Megaspeed.\n\n**Denials and disputes:**\n- Nvidia denied finding evidence that Megaspeed illegally supplied China. [a_d535050c86db_c004]\n- Huang acknowledged that chip smuggling in general had occurred. [a_3a671f592c70_c000]\n- Megaspeed says Alice Huang left in August 2025 and that it conducted \"legitimate and lawful business\". [a_69c502f44de2_c001]\n- China denies the allegations. [a_aa1627d20a5f_c001]",
+   "confidence": "medium"
+  },
+  {
+   "type": "verify",
+   "passed": true,
+   "support_rate": 0.971,
+   "dropped": [],
+   "unknown_ids": []
+  },
+  {
+   "type": "final",
+   "answer_markdown": "**Bottom line:** No Megaspeed diversion route has been proven. Megaspeed has not been found to have violated the rules [a_69c502f44de2_c001]. The US Commerce Department added it to a trade blacklist without presenting evidence that it diverted chips [a_3a671f592c70_c003]. Megaspeed has denied wrongdoing [a_3a671f592c70_c003].\n\n**Route 1: Inspur's US arm (Aivres), then Megaspeed, then Malaysia/Indonesia, then China (reported, citing US officials).**\n- The NYT, citing US officials, says Megaspeed bought through Aivres Systems, a California arm of Inspur. Inspur is a sanctioned Chinese firm [a_19e09abeade2_c001].\n- The report says Megaspeed allegedly sent the hardware to Speedmatrix facilities in Malaysia and Indonesia. These either gave Chinese users cloud access or re-exported the chips to China. The report said no definitive proof was available [a_19e09abeade2_c001].\n- The graph holds a related claim that Megaspeed was a customer of Inspur. It is alleged by officials and has one source [cl_11a104db1a3a].\n- The Times reported that officials found Nvidia equipment still in boxes at a Malaysian data center. That raised suspicions [a_aa1627d20a5f_c001].\n\n**Route 2: Singapore to Malaysia to an undetermined destination (officials describe it; the onward leg is unconfirmed).**\n- Singapore's Ministry of Home Affairs said servers bought by companies under investigation were exported through Singapore to Malaysia. They did not enter the Singapore market [a_d514bb8ec56f_c001].\n- Investigators were examining whether the equipment was then routed on to another destination, contrary to the declarations made in Singapore [a_d514bb8ec56f_c001].\n- The graph records the Malaysia diversion as alleged by officials [cl_1d86ff4c6533].\n- Singapore's investigation is confirmed [cl_23fb4c0d9a8d].\n- Malaysia's trade ministry (MITI) said on November 13 that it had never cleared Megaspeed or Speedmatrix of wrongdoing [a_5a2aa455e2ea_c001].\n\n**Route 3: Cloud or compute access for Alibaba, with no chip transfer (partly confirmed, and not itself a diversion).**\n- Jensen Huang confirmed that Alibaba was a Megaspeed customer [cl_08df2ebc56f2].\n- Reuters-reviewed records show a refundable $2.12B deposit to Apex Enterprise Solutions, an Alibaba affiliate. The records describe computing power supplied from overseas data centers [a_1f961efab708_c003].\n- Reuters' ~$13.3B figure includes deposits, amendments and financing. It is not sales revenue [a_1f961efab708_c003].\n- Apex's prepayment of about $4.2B is reported. Speedmatrix pledged its business as collateral [a_69c502f44de2_c002].\n\n**Supply volume (conflicting figures, all reported):**\n- About $2B, from the NYT [cl_26b560f4499f].\n- More than $800M, from shipping records [cl_1a48375224df].\n- \"Billions,\" from Sen. Cortez Masto [cl_08e6f2600860].\n\n**Separate cases:**\n- The Super Micro case charges $510M of servers routed via Taiwan and Southeast Asia [a_7cac75d88d95_c009].\n- I found no evidence in these results linking it to Megaspeed.\n\n**Denials and disputes:**\n- Nvidia denied finding evidence that Megaspeed illegally supplied China [a_d535050c86db_c004].\n- Huang acknowledged that chip smuggling in general had occurred [a_3a671f592c70_c000].\n- Megaspeed says Alice Huang left in August 2025 and that it conducted \"legitimate and lawful business\" [a_69c502f44de2_c001].\n- China denies the allegations [a_aa1627d20a5f_c001].",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "finding": "Aivres/Inspur to Megaspeed to Speedmatrix to China",
+     "status": "reported",
+     "ids": [
+      "a_19e09abeade2_c001",
+      "cl_11a104db1a3a"
+     ]
+    },
+    {
+     "finding": "Singapore to Malaysia onward routing under investigation",
+     "status": "alleged_by_officials",
+     "ids": [
+      "a_d514bb8ec56f_c001",
+      "cl_1d86ff4c6533"
+     ]
+    },
+    {
+     "finding": "Alibaba/Apex compute access",
+     "status": "confirmed_by_party",
+     "ids": [
+      "cl_08df2ebc56f2",
+      "a_1f961efab708_c003"
+     ]
+    },
+    {
+     "finding": "Denials",
+     "status": "reported",
+     "ids": [
+      "a_3a671f592c70_c003",
+      "a_69c502f44de2_c001"
+     ]
+    }
+   ],
+   "open_questions": [
+    "No Megaspeed charges exist; the onward Malaysia-to-China leg is unproven.",
+    "The Super Micro case has no established link to Megaspeed in the evidence I retrieved.",
+    "The $2B, $800M and 'billions' supply figures are unreconciled.",
+    "I did not check the detail of Alice Huang's own denials."
+   ],
+   "verified": true,
+   "support_rate": 0.971,
+   "dropped": 0,
+   "revisions": 1,
+   "cited_ids": [
+    "a_19e09abeade2_c001",
+    "a_1f961efab708_c003",
+    "a_3a671f592c70_c000",
+    "a_3a671f592c70_c003",
+    "a_5a2aa455e2ea_c001",
+    "a_69c502f44de2_c001",
+    "a_69c502f44de2_c002",
+    "a_7cac75d88d95_c009",
+    "a_aa1627d20a5f_c001",
+    "a_d514bb8ec56f_c001",
+    "a_d535050c86db_c004",
+    "cl_08df2ebc56f2",
+    "cl_08e6f2600860",
+    "cl_11a104db1a3a",
+    "cl_1a48375224df",
+    "cl_1d86ff4c6533",
+    "cl_23fb4c0d9a8d",
+    "cl_26b560f4499f"
+   ],
+   "claim_ids": [
+    "cl_08df2ebc56f2",
+    "cl_08e6f2600860",
+    "cl_11a104db1a3a",
+    "cl_1a48375224df",
+    "cl_1d86ff4c6533",
+    "cl_23fb4c0d9a8d",
+    "cl_26b560f4499f"
+   ],
+   "chunk_ids": [
+    "a_19e09abeade2_c001",
+    "a_1f961efab708_c003",
+    "a_3a671f592c70_c000",
+    "a_3a671f592c70_c003",
+    "a_5a2aa455e2ea_c001",
+    "a_69c502f44de2_c001",
+    "a_69c502f44de2_c002",
+    "a_7cac75d88d95_c009",
+    "a_aa1627d20a5f_c001",
+    "a_d514bb8ec56f_c001",
+    "a_d535050c86db_c004"
+   ],
+   "tool_calls": 6,
+   "llm_calls": 9,
+   "tokens": 118312,
+   "seconds": 69.3
+  }
+ ]
+}

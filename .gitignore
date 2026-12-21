@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/raw/
+data/processed/
+data/cache/
+node_modules/
+web/dist/
+.DS_Store
+web/test-results/
+web/playwright-report/
+web/e2e/*.png
+site/
+web/dist-static/

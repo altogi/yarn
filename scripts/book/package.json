@@ -1,0 +1,9 @@
+{
+  "name": "yarn-book-pdf",
+  "private": true,
+  "description": "Renders docs/book to a PDF for an e-reader (scripts/book/build_book.py). Uses the web app's Playwright.",
+  "type": "module",
+  "dependencies": {
+    "mermaid": "^11.4.0"
+  }
+}

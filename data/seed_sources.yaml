@@ -1,0 +1,134 @@
+# Copied verbatim from PROJECT_YARN.md (16. Seed sources).
+sources:
+  # Core case
+  - {url: "https://www.aljazeera.com/news/2026/12/8/us-government-accuses-executive-of-diverting-nvidia-ai-chips-to-china", outlet: Al Jazeera, date: 2026-12-08, tier: major}
+  - {url: "https://fortune.com/2026/12/08/doj-charges-chinese-tech-executives-in-nvidia-chip-smuggling-scheme-involving-megaspeed/", outlet: Fortune, date: 2026-12-08, tier: major}
+  - {url: "https://wjla.com/news/nation-world/doj-charges-chinese-ceo-for-conspiring-to-smuggle-nvidia-chips-to-china-for-megaspeed-fbi-commerce-department-doj-jensen-huang-rrt", outlet: WJLA, date: 2026-12-08, tier: major, note: "wire story; syndication group A"}
+  - {url: "https://katv.com/news/nation-world/doj-charges-chinese-ceo-for-conspiring-to-smuggle-nvidia-chips-to-china-for-megaspeed-fbi-commerce-department-doj-jensen-huang-rrt", outlet: KATV, date: 2026-12-08, tier: major, note: "syndication group A"}
+  - {url: "https://cbsaustin.com/news/nation-world/doj-charges-chinese-ceo-for-conspiring-to-smuggle-nvidia-chips-to-china-for-megaspeed-fbi-commerce-department-doj-jensen-huang-rrt", outlet: CBS Austin, date: 2026-12-08, tier: major, note: "syndication group A"}
+  - {url: "https://nbcmontana.com/news/nation-world/doj-charges-chinese-ceo-for-conspiring-to-smuggle-nvidia-chips-to-china-for-megaspeed-fbi-commerce-department-doj-jensen-huang-rrt", outlet: NBC Montana, date: 2026-12-08, tier: major, note: "syndication group A"}
+  - {url: "https://venturebeat.com/ai/nvidia-brings-back-jensen-huang-as-ceo-just-six-days-after-ruling-out-his-return", outlet: VentureBeat, date: 2026-11-23, tier: trade}
+  - {url: "https://thenextweb.com/news/nvidia-reinstates-jensen-huang-ceo-board", outlet: The Next Web, date: 2026-11-23, tier: trade}
+  - {url: "https://www.fox5vegas.com/2026/11/23/nvidia-board-unanimously-reinstates-jensen-huang-ceo-chairman/", outlet: FOX5 Vegas, date: 2026-11-23, tier: major, note: "AP story; syndication group B"}
+  - {url: "https://www.wbtv.com/2026/11/23/nvidia-board-unanimously-reinstates-jensen-huang-ceo-chairman/", outlet: WBTV, date: 2026-11-23, tier: major, note: "syndication group B"}
+  - {url: "https://www.live5news.com/2026/11/23/nvidia-board-unanimously-reinstates-jensen-huang-ceo-chairman/", outlet: Live 5 News, date: 2026-11-23, tier: major, note: "syndication group B"}
+  - {url: "https://www.atlantanewsfirst.com/2026/11/23/nvidia-board-unanimously-reinstates-jensen-huang-ceo-chairman/", outlet: Atlanta News First, date: 2026-11-23, tier: major, note: "syndication group B"}
+  - {url: "https://www.silicon.co.uk/ai-2/jensen-huang-nvidia-632452", outlet: Silicon UK, date: 2026-11-23, tier: trade}
+  - {url: "https://scmp.com/tech/tech-war/article/3374742/us-details-criminal-probe-nvidia-customer-megaspeed-over-potential-chip-diversion", outlet: SCMP, date: 2026-11-17, tier: major}
+  - {url: "https://www.businesstoday.com.my/2026/11/17/us-commerce-dept-releases-details-on-megaspeed-investigation-that-began-in-2024/", outlet: Business Today Malaysia, date: 2026-11-17, tier: trade}
+  - {url: "https://thenextweb.com/news/malaysia-speedmatrix-megaspeed-ai-chip-probe", outlet: The Next Web, date: 2026-11, tier: trade}
+  - {url: "https://scmp.com/week-asia/economics/article/3374351/could-nvidia-scandal-put-malaysias-ai-boom-us-crosshairs", outlet: SCMP, date: 2026-11, tier: major}
+  - {url: "https://xenospectrum.com/en/megaspeed-us-export-investigation-timeline/", outlet: XenoSpectrum, date: 2026-11, tier: trade}
+  - {url: "https://www.aljazeera.com/news/2026/11/9/why-is-nvidias-jensen-huang-at-the-centre-of-a-us-china-spy-scandal", outlet: Al Jazeera, date: 2026-11-09, tier: major}
+  - {url: "https://www.datacenterdynamics.com/en/news/megaspeed-exec-with-close-ties-to-nvidia-ceo-jensen-huang-suspected-of-spying-for-china/", outlet: DCD, date: 2026-10, tier: trade}
+  - {url: "https://www.eenewseurope.com/en/jensen-huang-spy-plot-nvidia-china/", outlet: eeNews Europe, date: 2026-11, tier: trade}
+  - {url: "https://securityboulevard.com/2026/10/u-s-intel-linked-singapore-tech-executive-tied-to-nvidia-ceo-to-chinese-espionage-plot-report/", outlet: Security Boulevard, date: 2026-10, tier: trade}
+  - {url: "https://www.tomsguide.com/uk/ai/nvidia-ceo-jensen-huang-reportedly-targeted-by-suspected-chinese-spy-heres-what-we-know", outlet: Tom's Guide, date: 2026-10, tier: trade}
+  - {url: "https://cybernews.com/ai-news/nvidia-ceo-targeted-chinese-spy/", outlet: Cybernews, date: 2026-10, tier: trade}
+  - {url: "https://www.igorslab.de/en/singapore-company-alleged-to-have-helped-china-smuggle-nvidia-processors-worth-2-billion-us-dollars/", outlet: "Igor'sLAB", date: 2025-10, tier: trade}
+  # Primary documents
+  - {url: "https://www.cotton.senate.gov/imo/media/doc/101325lutnickletter.pdf", outlet: Office of Sen. Tom Cotton, date: 2025-10-13, tier: primary}
+  - {url: "https://www.justice.gov/opa/pr/us-authorities-shut-down-major-china-linked-ai-tech-smuggling-network", outlet: US Department of Justice, tier: primary, note: "Operation Gatekeeper; related case, not Megaspeed"}
+  # Related cases
+  - {url: "https://www.yahoo.com/news/articles/chinese-nationals-charged-shipping-nvidia-153325733.html", outlet: NewsNation, date: 2025, tier: major, note: "ALX Solutions case"}
+  - {url: "https://www.fortune.com/2026/05/13/nvidia-chip-smuggling-china-russia-iran-export-controls-supermicro/", outlet: Fortune, date: 2026-05-13, tier: major, note: "English, Kelly and Zheng case"}
+
+paywalled_metadata_only:
+  - {outlet: The New York Times, date: 2025-10, title: "A Mystery C.E.O. and Billions in Sales: Is China Buying Banned Nvidia Chips?"}
+  - {outlet: The New York Times, date: 2026-10-29, note: "Report on US officials' assessment of Alice Huang"}
+  - {outlet: Bloomberg, date: 2026-11, note: "Megaspeed customs data"}
+
+primary_to_find:   # use web search; list any you can't reach under Open gaps
+  - "SDNY press release and superseding indictment, 2026-12-08 (Shao, Liaw, Chang)"
+  - "SDNY charges against Liaw, Chang and Sun, March 2026"
+  - "Commerce and DOJ joint statement on Megaspeed, 2026-11-16"
+  - "Singapore MHA statements of 2026-10-31 and 2026-11-12"
+  - "Nvidia newsroom release on Huang's reinstatement, 2026-11-23"
+  - "DOJ press release on Chuan Geng and Shiwei Yang (ALX Solutions), 2025"
+  - "Congressional transcript of Huang's December 2026 testimony, if published"
+
+domains:
+  allow: [justice.gov, commerce.gov, bis.gov, mha.gov.sg, miti.gov.my, nvidianews.nvidia.com, apnews.com, reuters.com, aljazeera.com, fortune.com, scmp.com, venturebeat.com, thenextweb.com, datacenterdynamics.com, eenewseurope.com, theregister.com, cnbc.com, techcrunch.com, straitstimes.com, theedgemalaysia.com]
+  block: [tech-insider.org, informedclearly.com, winzheng.com]
+
+# ---------------------------------------------------------------------------
+# Added in Phase 1 (see docs/DECISIONS.md). Found by web search on 2026-12-17.
+# The spec list above is kept verbatim; everything below is additive.
+# ---------------------------------------------------------------------------
+extra_sources:
+  # Primary documents
+  - {url: "https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china", outlet: US Department of Justice, date: 2026-12-08, tier: primary, note: "superseding indictment release (Shao, Liaw, Chang)"}
+  - {url: "https://www.justice.gov/usao-sdny/pr/three-charged-conspiring-unlawfully-divert-us-artificial-intelligence-technology-china", outlet: "US Attorney's Office, SDNY", date: 2026-03-19, tier: primary, note: "March 2026 charges (Liaw, Chang, Sun)"}
+  - {url: "https://www.justice.gov/opa/pr/three-charged-conspiring-unlawfully-divert-cutting-edge-us-artificial-intelligence", outlet: US Department of Justice, date: 2026-03-19, tier: primary}
+  - {url: "https://www.commerce.gov/sites/default/files/2026-11/DOC-DOJ-Joint-Statement.pdf", outlet: US Department of Commerce, date: 2026-11-16, tier: primary, note: "Commerce-DOJ joint statement on Megaspeed"}
+  - {url: "https://www.police.gov.sg/media-hub/news/2026/10/20261030_clarification_statement_on_wall_street_journals_article", outlet: Singapore Police Force, date: 2026-10-30, tier: primary}
+  - {url: "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm", outlet: Nvidia (SEC 8-K exhibit), date: 2026-11-23, tier: primary, note: "board reinstatement press release"}
+  - {url: "https://hpcwire.com/off-the-wire/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director", outlet: HPCwire (Nvidia release), date: 2026-11-23, tier: trade}
+  - {url: "https://www.justice.gov/usao-cdca/pr/two-chinese-nationals-arrested-federal-complaint-alleging-they-illegally-shipped-china", outlet: "US Attorney's Office, CDCA", date: 2025-08-05, tier: primary, note: "ALX Solutions case"}
+  - {url: "https://www.justice.gov/opa/pr/two-chinese-nationals-arrested-complaint-alleging-they-illegally-shipped-china-sensitive", outlet: US Department of Justice, date: 2025-08-05, tier: primary, note: "ALX Solutions case"}
+  - {url: "https://www.cotton.senate.gov/news/press-releases/cotton-to-lutnick-investigate-chinese-government-spin-off-megaspeed-for-skirting-us-export-laws", outlet: Office of Sen. Tom Cotton, date: 2025-10-13, tier: primary}
+  - {url: "https://www.miti.gov.my/miti/resources/Media%20Release/MITI_STATEMENT_ON_EXPORT_OF_SANCTIONED_CHIPS_2025-03-04.pdf", outlet: Malaysia MITI, date: 2025-03-04, tier: primary, note: "background on Malaysian chip export rules"}
+  - {url: "https://www.justice.gov/opa/media/1472536/dl", outlet: US Department of Justice, date: 2026-11-16, tier: primary, note: "Commerce-DOJ joint statement on Megaspeed (justice.gov copy; commerce.gov returns 403)"}
+  - {url: "https://www.mha.gov.sg/media-room/newsroom/singapore-investigations-into-alice-huang-huang-le-and-megaspeed-international-pte-ltd/", outlet: Singapore Ministry of Home Affairs, date: 2026-11-12, tier: primary}
+  - {url: "https://www.mha.gov.sg/media-room/newsroom/mha-clarification-statement-to-wall-street-journal-article-on-30-oct-2026/", outlet: Singapore Ministry of Home Affairs, date: 2026-10-31, tier: primary}
+  - {url: "https://www.mha.gov.sg/media-room/newsroom/clarification-statement-on-wall-street-journals-article/", outlet: Singapore Ministry of Home Affairs, date: 2026-10-30, tier: primary}
+  - {url: "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-at-the-q-a-segment-of-the-joint-press-conference-with-australia-pm-anthony-albanese-in-canberra-australia-nov-2026/", outlet: Singapore Prime Minister's Office, date: 2026-11, tier: primary}
+  # Superseding indictment coverage (Dec 2026)
+  - {url: "https://axios.com/2026/12/08/nvidia-megaspeed-doj-jensen-huang-charges", outlet: Axios, date: 2026-12-08, tier: major}
+  - {url: "https://local12.com/news/nation-world/doj-charges-chinese-ceo-for-conspiring-to-smuggle-nvidia-chips-to-china-for-megaspeed-fbi-commerce-department-doj-jensen-huang-rrt", outlet: Local 12, date: 2026-12-08, tier: major, note: "syndication group A"}
+  - {url: "https://turnto10.com/news/nation-world/doj-charges-chinese-ceo-for-conspiring-to-smuggle-nvidia-chips-to-china-for-megaspeed-fbi-commerce-department-doj-jensen-huang-rrt", outlet: Turn to 10, date: 2026-12-08, tier: major, note: "syndication group A"}
+  - {url: "https://gvwire.com/2026/12/08/executives-at-nvidia-customer-were-in-contact-with-chinas-spy-agency/", outlet: GV Wire, date: 2026-12-08, tier: other}
+  - {url: "https://www.tweaktown.com/news/115194/megaspeed-executives-reportedly-maintained-chinese-intelligence-contacts-as-2-5-billion-nvidia-server-diversion-case-expands/index.html", outlet: TweakTown, date: 2026-12-09, tier: trade}
+  - {url: "https://www.silicon.co.uk/cloud/ai/nvidia-megaspeed-632624", outlet: Silicon UK, date: 2026-12-09, tier: trade}
+  # Huang's congressional appearances (Dec 2026)
+  - {url: "https://www.opb.org/article/2026/12/02/nvidia-ceo-tells-congress-he-didn-t-compromise-national-security/", outlet: OPB (NPR), date: 2026-12-02, tier: major}
+  - {url: "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/12/nvidia-ceo-acknowledges-chip-diversion-as-house-readouts-split-along-party-lines-109545679", outlet: S&P Global Market Intelligence, date: 2026-12-02, tier: major}
+  - {url: "https://katu.com/news/nation-world/top-moments-lawmakers-press-huang-on-export-controls-affairs-and-succession-plans", outlet: KATU, date: 2026-12-02, tier: major, note: "syndication group C"}
+  - {url: "https://komonews.com/news/nation-world/top-moments-lawmakers-press-huang-on-export-controls-affairs-and-succession-plans", outlet: KOMO News, date: 2026-12-02, tier: major, note: "syndication group C"}
+  - {url: "https://wjla.com/news/nation-world/top-moments-lawmakers-press-huang-on-export-controls-affairs-and-succession-plans", outlet: WJLA, date: 2026-12-02, tier: major, note: "syndication group C"}
+  - {url: "https://gvwire.com/2026/12/01/jensen-huang-tells-lawmakers-nvidia-broke-no-laws/", outlet: GV Wire, date: 2026-12-01, tier: other}
+  - {url: "https://xenospectrum.com/en/nvidia-jensen-huang-house-interview-megaspeed-export-controls/", outlet: XenoSpectrum, date: 2026-12-02, tier: trade}
+  - {url: "https://xenospectrum.com/en/nvidia-huang-congress-chip-export/", outlet: XenoSpectrum, date: 2026-12-10, tier: trade}
+  # Commerce-DOJ statement and Singapore / Malaysia (Nov 2026)
+  - {url: "https://www.techpowerup.com/354921/u-s-departments-of-commerce-and-justice-issue-rare-joint-statement-on-the-nvidia-megaspeed-investigation", outlet: TechPowerUp, date: 2026-11-17, tier: trade}
+  - {url: "https://overclock3d.net/news/misc/us-departments-of-commerce-and-justice-issue-joint-statement-on-nvidia-megaspeed-investigation/", outlet: OC3D, date: 2026-11-17, tier: trade}
+  - {url: "https://thehill.com/policy/technology/6224649-us-investigates-megaspeed-nvidia-chips/amp/", outlet: The Hill, date: 2026-11-17, tier: major, note: "AMP URL on purpose: canonicalisation must strip /amp/"}
+  - {url: "https://www.scmp.com/tech/article/3374493/megaspeed-rejects-claims-over-supply-chain-distances-itself-alice-huang", outlet: SCMP, date: 2026-11-10, tier: major}
+  - {url: "https://www.scmp.com/news/asia/southeast-asia/article/3374629/singapore-agrees-continue-discussions-us-megaspeed-case", outlet: SCMP, date: 2026-11-13, tier: major}
+  - {url: "https://mothership.sg/2026/11/mha-alice-huang-megaspeed/", outlet: Mothership, date: 2026-11-12, tier: major}
+  - {url: "https://www.bernama.com/en/news.php?id=2633581", outlet: Bernama, date: 2026-11-12, tier: major}
+  - {url: "https://www.bernama.com/en/news.php?id=2633786", outlet: Bernama, date: 2026-11-13, tier: major}
+  - {url: "https://theindependent.sg/mha-rejects-report-on-megaspeed-linked-executive-says-singapore-never-investigated-her-alleged-china-intelligence-ties", outlet: The Independent Singapore, date: 2026-10-31, tier: other}
+  - {url: "https://www.theindependent.sg/singapore-received-limited-us-assistance-in-securing-supermicro-s-cooperation-in-alice-huang-megaspeed-probe-says-mha", outlet: The Independent Singapore, date: 2026-11-12, tier: other}
+  - {url: "https://sea.peoplemattersglobal.com/news/business/singapore-clears-alice-huang-of-suspected-server-export-offences-megaspeed-says-she-left-in-2025-53343", outlet: People Matters, date: 2026-11-12, tier: other}
+  - {url: "https://theedgemalaysia.com/node/825566", outlet: The Edge Malaysia, date: 2026-11-12, tier: major}
+  - {url: "https://www.malaysiakini.com/news/889017", outlet: Malaysiakini, date: 2026-11-13, tier: major}
+  - {url: "https://www.nst.com.my/amp/business/corporate/2026/11/1576692/miti-no-clearance-granted-megaspeed-speedmatrix", outlet: New Straits Times, date: 2026-11-13, tier: major}
+  - {url: "https://www.businesstoday.com.my/2026/11/13/miti-denies-clearing-megaspeed-speedmatrix-amid-scrutiny-over-us-ai-chip-exports/", outlet: Business Today Malaysia, date: 2026-11-13, tier: trade}
+  - {url: "https://www.thevibes.com/articles/news/129495/miti-denies-clearing-megaspeed-speedmatrix-amid-probe-into-ai-chip-re-exports", outlet: The Vibes, date: 2026-11-13, tier: other}
+  - {url: "https://technode.global/2026/11/13/malaysia-checking-chip-re-export-singapore-based-megaspeed-not-yet-cleared/", outlet: TechNode Global, date: 2026-11-13, tier: trade}
+  - {url: "https://www.chinadailyhk.com/hk/article/643140", outlet: China Daily HK, date: 2026-11-24, tier: other}
+  # March 2026 Super Micro charges
+  - {url: "https://www.theregister.com/2026/03/20/supermicro_nvidia_gpu_charges/", outlet: The Register, date: 2026-03-20, tier: trade}
+  - {url: "https://www.aljazeera.com/news/2026/3/20/three-charged-in-the-us-with-smuggling-ai-chips-into-china", outlet: Al Jazeera, date: 2026-03-20, tier: major}
+  - {url: "https://www.cfodive.com/news/supermicro-cofounder-charged-smuggling-servers-china/815346/", outlet: CFO Dive, date: 2026-03-20, tier: trade}
+  - {url: "https://www.pcgamer.com/hardware/the-co-founder-of-a-major-datacenter-company-has-been-charged-with-smuggling-usd2-5-billion-in-ai-chips-to-china/", outlet: PC Gamer, date: 2026-03-20, tier: trade}
+  - {url: "https://www.goodmorningamerica.com/news/story/tangled-web-lies-american-made-ai-servers-secretly-131236149", outlet: Good Morning America (ABC), date: 2026-03-20, tier: major}
+  - {url: "https://www.business-standard.com/world-news/us-charges-super-micro-co-founder-with-smuggling-ai-chips-to-china-126032001123_1.html", outlet: Business Standard, date: 2026-03-20, tier: major}
+  - {url: "https://katu.com/news/nation-world/3-men-accused-of-conspiring-to-smuggle-us-artificial-intelligence-to-china-prosecutors-ai-department-of-justice-technology-nvidia-chips-super-micro-computer", outlet: KATU, date: 2026-03-20, tier: major}
+  # Megaspeed background (2025) and related cases
+  - {url: "https://www.tomshardware.com/tech-industry/artificial-intelligence/singapore-company-alleged-to-have-helped-china-get-usd2-billion-worth-of-nvidia-ai-processors-report-claims-nvidia-denies-that-the-accused-has-any-china-ties-but-a-u-s-investigation-is-underway", outlet: "Tom's Hardware", date: 2025-10-10, tier: trade}
+  - {url: "https://www.tomshardware.com/pc-components/gpus/nvidias-biggest-sea-customer-exposes-the-limits-of-us-ai-export-controls", outlet: "Tom's Hardware", date: 2026-11, tier: trade}
+  - {url: "https://www.tweaktown.com/news/114387/nvidia-pushes-back-against-report-linking-ceo-jensen-huang-to-suspected-chinese-intelligence-asset/index.html", outlet: TweakTown, date: 2026-10-30, tier: trade}
+  - {url: "https://www.aljazeera.com/economy/2025/8/6/us-charges-chinese-nationals-with-illegally-shipping-nvidia-chips-to-china", outlet: Al Jazeera, date: 2025-08-06, tier: major, note: "ALX Solutions case"}
+  - {url: "https://techcrunch.com/2025/08/06/two-arrested-for-smuggling-ai-chips-to-china-nvidia-says-no-to-kill-switches", outlet: TechCrunch, date: 2025-08-06, tier: trade, note: "ALX Solutions case"}
+  - {url: "https://www.tomshardware.com/pc-components/gpu-drivers/two-chinese-nationals-arrested-in-the-u-s-over-gpu-smuggling-worth-tens-of-millions-of-dollars-over-20-shipments-of-ai-chips-and-numerous-illicit-payments-tracked", outlet: "Tom's Hardware", date: 2025-08-06, tier: trade, note: "ALX Solutions case"}
+  - {url: "https://www.upi.com/Top_News/US/2025/08/06/Chinese-charged-chips-export-China/2691754463252/", outlet: UPI, date: 2025-08-06, tier: major, note: "ALX Solutions case"}
+
+# Content farms and AI aggregators seen in search results (Phase 1). Applied with domains.block.
+extra_block: [explainx.ai, archyde.com, letsdatascience.com, fourweekmba.com, aiweekly.co, journalarta.com, wltreport.com, rootdata.com, digg.com, techflowpost.com, magica.com, analyticsinsight.net, the420.in, jfeed.com, forklog.com, maketecheasier.com, newsbytesapp.com, t2online.in, gadgetreview.com, recordowl.com, finimize.com, techloy.com]
+
+# Established outlets added on 2026-12-21 to widen GDELT discovery (see docs/DECISIONS.md, "Corpus").
+# Partisan sites, aggregators and content farms seen in the GDELT results are left out on purpose.
+extra_allow: [businesstimes.com.sg, thestar.com.my, channelnewsasia.com, asiaone.com, asianews.network, malaysiakini.com, manilatimes.net, taipeitimes.com, theguardian.com, euronews.com, aa.com.tr, cyprus-mail.com, cphpost.dk, economictimes.indiatimes.com, timesofindia.indiatimes.com, thehindubusinessline.com, thehindu.com, hindustantimes.com, deccanchronicle.com, moneycontrol.com, businesstoday.in, gulfnews.com, smh.com.au, theage.com.au, wired.com, gizmodo.com, slate.com, defenseone.com, bankinfosecurity.com, siliconangle.com, crn.com, ibtimes.com, inquirer.com, bostonherald.com, nypost.com, foxnews.com, aol.com, finance.yahoo.com, winnipegfreepress.com, wypr.org, nbcwashington.com, nbclosangeles.com, abc7news.com, abc7ny.com, npr.org, pbs.org, cbsnews.com, nbcnews.com, abcnews.go.com, bbc.com, bbc.co.uk, cnn.com, politico.com, thehill.com, axios.com, theverge.com, arstechnica.com, tomshardware.com, techradar.com, zdnet.com, engadget.com, businessinsider.com, forbes.com, marketwatch.com, investopedia.com, nikkei.com, japantimes.co.jp, koreaherald.com, koreatimes.co.kr, bangkokpost.com, freemalaysiatoday.com, nst.com.my, malaymail.com, todayonline.com, mothership.sg, thediplomat.com, globalnews.ca, cbc.ca, dw.com, france24.com, independent.co.uk, telegraph.co.uk, sky.com, lightreading.com, hpcwire.com, datacenterknowledge.com, semafor.com, restofworld.org, qz.com, eetimes.com, digitimes.com, tweaktown.com, pcmag.com, cnet.com]
+

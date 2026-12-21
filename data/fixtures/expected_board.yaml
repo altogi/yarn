@@ -1,0 +1,21 @@
+# Copied verbatim from PROJECT_YARN.md (4.3 Expected board).
+- {subject: Jensen Huang, predicate: EXECUTIVE_OF, object: Nvidia, status: confirmed_by_party}
+- {subject: Jensen Huang, predicate: PERSONAL_RELATIONSHIP_WITH, object: Alice Huang, status: admitted}
+- {subject: Alice Huang, predicate: EXECUTIVE_OF, object: Megaspeed International, status: confirmed_by_party, qualifier: former}
+- {subject: Alice Huang, predicate: ALLEGED_INTELLIGENCE_ASSET_OF, object: Chinese intelligence services, status: alleged_by_officials, disputed: true}
+- {subject: Speedmatrix, predicate: SUBSIDIARY_OF, object: Megaspeed International, status: reported}
+- {subject: Megaspeed International, predicate: CUSTOMER_OF, object: Nvidia, status: confirmed_by_party}
+- {subject: Megaspeed International, predicate: OPERATES_IN, object: Malaysia, status: reported}
+- {subject: Megaspeed International, predicate: OPERATES_IN, object: Indonesia, status: reported}
+- {subject: Shuwei Shao, predicate: ACTED_FOR, object: Megaspeed International, status: charged}
+- {subject: Shuwei Shao, predicate: DIVERTED_TO, object: China, status: charged}
+- {subject: Shuwei Shao, predicate: CHARGED_IN, object: "United States v. Liaw, et al.", status: charged}
+- {subject: Yih-Shyan Liaw, predicate: CHARGED_IN, object: "United States v. Liaw, et al.", status: charged}
+- {subject: Ruei-Tsang Chang, predicate: CHARGED_IN, object: "United States v. Liaw, et al.", status: charged}
+- {subject: Ting-Wei Sun, predicate: PLEADED_GUILTY_IN, object: "United States v. Liaw, et al.", status: pleaded_guilty}
+- {subject: Yih-Shyan Liaw, predicate: BOARD_MEMBER_OF, object: Super Micro Computer, status: reported, qualifier: former}
+- {subject: Ruei-Tsang Chang, predicate: EXECUTIVE_OF, object: Super Micro Computer, status: reported, qualifier: former}
+- {subject: Megaspeed International, predicate: INVESTIGATED_BY, object: US Department of Commerce, status: confirmed_by_party}
+- {subject: Megaspeed International, predicate: INVESTIGATED_BY, object: US Department of Justice, status: confirmed_by_party}
+- {subject: Speedmatrix, predicate: INVESTIGATED_BY, object: "Malaysia Ministry of Investment, Trade and Industry", status: confirmed_by_party}
+- {subject: US Attorney's Office for the Southern District of New York, predicate: PART_OF, object: US Department of Justice, status: reported}

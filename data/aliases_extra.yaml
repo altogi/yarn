@@ -1,0 +1,11 @@
+# Aliases added during the build (general knowledge, not case facts). See docs/DECISIONS.md, Phase 4.
+# data/fixtures/aliases.yaml stays verbatim from the spec; resolution reads both.
+- canonical: China
+  type: Location
+  aliases: ["People's Republic of China", PRC]
+- canonical: US Department of Justice
+  type: GovernmentBody
+  aliases: [United States Department of Justice]
+- canonical: Singapore Police Force
+  type: GovernmentBody
+  aliases: [SPF]

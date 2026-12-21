@@ -1,0 +1,3202 @@
+{
+ "ts": "2026-12-17T18:34:08",
+ "summary": {
+  "n": 13,
+  "citation_precision": 0.945,
+  "citation_precision_lenient": 0.973,
+  "citation_coverage": 0.736,
+  "unknown_citations": 0,
+  "abstention_accuracy": "0/0",
+  "false_abstentions": 0,
+  "status_ok": "13/13",
+  "correctness_answerable": {
+   "correct": 12,
+   "partial": 1,
+   "incorrect": 0,
+   "abstained": 0
+  }
+ },
+ "errors": [
+  {
+   "id": "q03",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYqhkkcNcNf2NsT27u, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+   "id": "q04",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYqmyCKqNXKyFBQ7kF, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+   "id": "q06",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYqiVrDgNLRNTDucQi, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+   "id": "q15",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYqpwygCrzVUodZMf2, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+   "id": "q16",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYsCJNYvMcMQBfPwAo, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+   "id": "q19",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYsAZuy1QPMwdGdAAz, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+   "id": "q20",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYsCJQDeMinHtZU3zS, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+   "id": "q21",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYsH1kXc3i1yASoyMU, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+   "id": "q22",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYtH3566hvCbLj7LeB, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+   "id": "q23",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYtJHFDukdHzfEuSEF, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+   "id": "q24",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYtJXad3mFVKzhsWdv, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+   "id": "q25",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYtHnG1H5mToyiGiKK, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+   "id": "q26",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYvJKud4274rVqDACT, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+   "id": "q27",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYuM2xUQhikaYqZLFp, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+   "id": "q28",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYuM2fvZPASZseXLNr, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+   "id": "q29",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYuNWyQWNLLKNPxYVT, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+   "id": "q30",
+   "error": "BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011Ci7hYvMJgaeQ8NjN5kkkP, path: /v1/messages, type: invalid_request_error)"
+  }
+ ],
+ "rows": [
+  {
+   "id": "q01",
+   "type": "exact_entity",
+   "answer": {
+    "question": "Speedmatrix re-export investigation",
+    "as_of": null,
+    "answer_markdown": "**What Malaysia is investigating:** Malaysia's Ministry of Investment, Trade and Industry (MITI) confirmed it is working with the Royal Malaysian Customs Department. They are checking whether AI chips that Speedmatrix brought into Malaysia were later re-exported, and if so, whether that broke the Strategic Trade Act 2010 [C4][C8][K5][K11]. Speedmatrix is reported to be the Malaysian affiliate (subsidiary) of Singapore-based Megaspeed International [K1][C4]. MITI said Speedmatrix rents space in data centres and brings in its own servers and AI chips [C4][C1].\n\n**Not cleared:** MITI said it has never cleared Megaspeed or Speedmatrix. It said its visits to the data centres were routine monitoring, not approval of the companies [C4][C1].\n\n**How it started:** On Nov 10, Trade Minister Johari Abdul Ghani said MITI had not opened an investigation because it had seen no evidence that Malaysian law was broken [C3]. He later said Malaysia would look into possible breaches of its export rules. He added that Malaysia had not received any formal request from foreign authorities [C3][C8]. The Next Web reported that the probe followed a US senator's allegation that Megaspeed may have been used to get around US chip controls [C2].\n\n**The law:** Bringing AI chips into Malaysia needs no permit. Since July 2025, exporting, re-exporting, transshipping or moving high-performance US AI chips through Malaysia has required MITI approval [C4]. Giving Customs false information about such goods is an offence under the Customs Act 1967 [C4].\n\n**Related claims:**\n- Singapore's Ministry of Home Affairs said equipment bought by the companies under investigation went through Singapore to Malaysia, and it is checking whether it went on to other countries [C7][K19].\n- The New York Times, citing US officials, reported allegations that Speedmatrix sites gave Chinese entities cloud access to restricted chips or re-exported them. No clear proof has been made public [C9].\n- Tom's Hardware reported that a US Bureau of Industry and Security inspection in late 2024 reportedly found Nvidia servers still sealed in their crates [C9].\n- No formal charges against Megaspeed were announced in the US Commerce/Justice statement [C1]. However, one knowledge-graph entry labels diversion of chips to China as \"charged\" (citing CNBC and the NYT), and Nvidia, a spokesperson and Jensen Huang dispute it [K20].\n\n**Megaspeed's response:** Megaspeed says its business is lawful. It says it has hired outside lawyers and is running its own internal investigation [C5].",
+    "citations": [
+     "C4",
+     "C8",
+     "K5",
+     "K11",
+     "K1",
+     "C1",
+     "C3",
+     "C2",
+     "C7",
+     "K19",
+     "C9",
+     "K20",
+     "C5"
+    ],
+    "unknown_citations": [],
+    "used_claim_ids": [
+     "cl_0352f28f1cf0",
+     "cl_5d29f376ce3c",
+     "cl_e2e7b61145f5",
+     "cl_1d86ff4c6533",
+     "cl_5fd71d2f229d"
+    ],
+    "path": [
+     "y_791f600d603c",
+     "y_1b2b53f5f45a",
+     "y_64bc2d83a965",
+     "y_27d8705fe1d8",
+     "y_aab2227aff2c"
+    ],
+    "abstained": false,
+    "missing": "No source reports any outcome of the Malaysian investigation: no findings, no confirmation that chips were re-exported, and no penalties or charges against Speedmatrix.",
+    "sources": {
+     "C1": {
+      "kind": "chunk",
+      "chunk_id": "a_5a2aa455e2ea_c001",
+      "article_id": "a_5a2aa455e2ea",
+      "start": 1591,
+      "end": 3318,
+      "outlet": "Business Today Malaysia",
+      "published_at": "2026-11-17",
+      "text": "Following the enforcement action, the DOJ assumed the lead role in the criminal investigation.\n\nThe two departments pledged to pursue any criminal conduct that may have occurred, although the statement did not announce any formal charges against Megaspeed.\n\nMalaysia And Singapore In The Spotlight\n\nThe investigation has drawn considerable attention in Southeast Asia, particularly given Megaspeed’s "
+     },
+     "C2": {
+      "kind": "chunk",
+      "chunk_id": "a_334867f931e7_c000",
+      "article_id": "a_334867f931e7",
+      "start": 0,
+      "end": 1486,
+      "outlet": "The Next Web",
+      "published_at": "2026-11-13",
+      "text": "Malaysia is investigating whether AI chips imported by Speedmatrix, the local unit of Singapore-based cloud firm Megaspeed, were re-exported, the country’s trade ministry said on Friday, Reuters reports.\n\nThe same scandal that cost Jensen Huang the Nvidia CEO job has reached customs enforcement in Southeast Asia.\n\nThe probe follows a US senator’s allegation that Megaspeed may have been used to cir"
+     },
+     "C3": {
+      "kind": "chunk",
+      "chunk_id": "a_6ac561c27575_c001",
+      "article_id": "a_6ac561c27575",
+      "start": 1141,
+      "end": 2748,
+      "outlet": "Malaysiakini",
+      "published_at": "2026-11-13",
+      "text": "The ministry's statement today came after news emerged that Jensen Huang, the former CEO of American tech giant Nvidia, was having an affair with a woman suspected of being a Chinese spy and accused of circumventing US sanctions on AI-chip exports to China.\n\nThe woman, Alice Huang, is said to have been a top executive at Megaspeed International, which was allegedly involved in exporting Nvidia AI "
+     },
+     "C4": {
+      "kind": "chunk",
+      "chunk_id": "a_dc4ce4139be5_c000",
+      "article_id": "a_dc4ce4139be5",
+      "start": 0,
+      "end": 1484,
+      "outlet": "The Vibes",
+      "published_at": "2026-11-13",
+      "text": "THE government is investigating whether high-performance US artificial intelligence (AI) chips brought into Malaysia by Speedmatrix Sdn Bhd, the local affiliate of Singapore-based Megaspeed International Pte Ltd, were subsequently re-exported in violation of Malaysian laws.\n\nThe Ministry of Investment, Trade and Industry (MITI) said it was working with the Royal Malaysian Customs Department to det"
+     },
+     "C5": {
+      "kind": "chunk",
+      "chunk_id": "a_d63a69bfc14d_c003",
+      "article_id": "a_d63a69bfc14d",
+      "start": 3591,
+      "end": 5311,
+      "outlet": "XenoSpectrum",
+      "published_at": "2026-11-17",
+      "text": "Malaysia's Ministry of Investment, Trade and Industry also issued a statement, saying local affiliate Speedmatrix leases facilities and operates its business using its own servers and AI chips. The ministry said its site visit was part of routine monitoring and that it is working with customs to determine whether any re-export occurred and whether it was lawful. Since July 2025, Malaysia has requi"
+     },
+     "C7": {
+      "kind": "chunk",
+      "chunk_id": "a_d63a69bfc14d_c002",
+      "article_id": "a_d63a69bfc14d",
+      "start": 2663,
+      "end": 4099,
+      "outlet": "XenoSpectrum",
+      "published_at": "2026-11-17",
+      "text": "In May 2025, Commerce asked NVIDIA to submit records of direct and indirect sales to Megaspeed. The inquiry covered not only NVIDIA's direct sales but also transactions through intermediaries. In June, NVIDIA added Megaspeed to its list of customers it would not sell to. According to NVIDIA spokesperson John Rizzo, as reported by the Washington Post on November 15, the measure meant Megaspeed coul"
+     },
+     "C8": {
+      "kind": "chunk",
+      "chunk_id": "a_e4fb35592fb5_c001",
+      "article_id": "a_e4fb35592fb5",
+      "start": 1157,
+      "end": 2635,
+      "outlet": "Bernama",
+      "published_at": "2026-11-13",
+      "text": "“MITI is therefore working with the Royal Malaysian Customs Department to determine whether any of the chips brought into Malaysia have since been re-exported to other countries, and whether such re-exports were carried out in accordance with the law,” said the ministry.\n\nThe ministry said Malaysia would carry out its own checks independently, in accordance with Malaysian law and based on the avai"
+     },
+     "C9": {
+      "kind": "chunk",
+      "chunk_id": "a_19e09abeade2_c001",
+      "article_id": "a_19e09abeade2",
+      "start": 1133,
+      "end": 2944,
+      "outlet": "Tom's Hardware",
+      "published_at": "2025-10-10",
+      "text": "A curious wrinkle is that Megaspeed did not purchase Nvidia hardware directly, but its procurements originated from Aivres Systems, a California-based arm of Inspur, a major Chinese technology company previously sanctioned by the U.S. for supplying the Chinese military with supercomputing hardware. Because Aivres operates as a U.S. company, it could lawfully purchase Nvidia products and resell the"
+     },
+     "K1": {
+      "kind": "claim",
+      "claim_id": "cl_e2e7b61145f5",
+      "edge_id": "y_64bc2d83a965",
+      "text": "Speedmatrix SUBSIDIARY_OF Megaspeed International (reported; 10 sources; per The Vibes; first reported 2025-10-10)"
+     },
+     "K5": {
+      "kind": "claim",
+      "claim_id": "cl_0352f28f1cf0",
+      "edge_id": "y_791f600d603c",
+      "text": "Speedmatrix INVESTIGATED_BY Malaysia Ministry of Investment, Trade and Industry (confirmed_by_party; 3 sources; per Investment, Trade, and Industry Ministry, Johari Abdul Ghani; first reported 2026-11-13)"
+     },
+     "K11": {
+      "kind": "claim",
+      "claim_id": "cl_5d29f376ce3c",
+      "edge_id": "y_1b2b53f5f45a",
+      "text": "Speedmatrix INVESTIGATED_BY Royal Malaysian Customs Department (confirmed_by_party; 2 sources; per Investment, Trade, and Industry Ministry, Ministry of Investment, Trade and Industry; first reported 2026-11-13)"
+     },
+     "K19": {
+      "kind": "claim",
+      "claim_id": "cl_1d86ff4c6533",
+      "edge_id": "y_27d8705fe1d8",
+      "text": "Megaspeed International DIVERTED_TO Malaysia (alleged_by_officials; 1 source; per Singapore's Ministry of Home Affairs; first reported 2026-11-17)"
+     },
+     "K20": {
+      "kind": "claim",
+      "claim_id": "cl_5fd71d2f229d",
+      "edge_id": "y_aab2227aff2c",
+      "text": "Megaspeed International DIVERTED_TO China (charged; 7 sources; per CNBC, The New York Times; first reported 2025-10-10; disputed by Huang, Jensen Huang, NVIDIA spokesperson)"
+     }
+    },
+    "linked": {
+     "e_4ff801838d01": "speedmatrix"
+    }
+   },
+   "judgement": {
+    "sentences": [
+     {
+      "n": 1,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 2,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 3,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 4,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 5,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 6,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 7,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 8,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 9,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 10,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 11,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 12,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 13,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 14,
+      "factual": false,
+      "support": "n/a"
+     },
+     {
+      "n": 15,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 16,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 17,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 18,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 19,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 20,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 21,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 22,
+      "factual": true,
+      "support": "yes"
+     }
+    ],
+    "correctness": "correct",
+    "status_ok": true,
+    "note": "The answer covers the reference's main point: MITI and Customs are checking whether chips Speedmatrix imported were re-exported. Sentences 1, 5, 8, 11, 16 and 21 cite nothing. Their content does appear in blocks cited elsewhere (C4, C3, C9, C5), but they are still marked unsupported. Status wording stays careful. Sentence 20 credits the \"charged\" label to the knowledge-graph entry and sets it against C1's statement that no formal charges were announced, so the charge isn't stated as fact. Allegations from the NYT and the US senator are attributed to their sources.",
+    "sentence_text": [
+     "What Malaysia is investigating:** Malaysia's Ministry of Investment, Trade and Industry (MITI) confirmed it is working with the Royal Malaysian Customs Department.",
+     "They are checking whether AI chips that Speedmatrix brought into Malaysia were later re-exported, and if so, whether that broke the Strategic Trade Act 2010 [C4][C8][K5][K11].",
+     "Speedmatrix is reported to be the Malaysian affiliate (subsidiary) of Singapore-based Megaspeed International [K1][C4].",
+     "MITI said Speedmatrix rents space in data centres and brings in its own servers and AI chips [C4][C1].",
+     "Not cleared:** MITI said it has never cleared Megaspeed or Speedmatrix.",
+     "It said its visits to the data centres were routine monitoring, not approval of the companies [C4][C1].",
+     "How it started:** On Nov 10, Trade Minister Johari Abdul Ghani said MITI had not opened an investigation because it had seen no evidence that Malaysian law was broken [C3].",
+     "He later said Malaysia would look into possible breaches of its export rules.",
+     "He added that Malaysia had not received any formal request from foreign authorities [C3][C8].",
+     "The Next Web reported that the probe followed a US senator's allegation that Megaspeed may have been used to get around US chip controls [C2].",
+     "The law:** Bringing AI chips into Malaysia needs no permit.",
+     "Since July 2025, exporting, re-exporting, transshipping or moving high-performance US AI chips through Malaysia has required MITI approval [C4].",
+     "Giving Customs false information about such goods is an offence under the Customs Act 1967 [C4].",
+     "Related claims:**",
+     "Singapore's Ministry of Home Affairs said equipment bought by the companies under investigation went through Singapore to Malaysia, and it is checking whether it went on to other countries [C7][K19].",
+     "The New York Times, citing US officials, reported allegations that Speedmatrix sites gave Chinese entities cloud access to restricted chips or re-exported them.",
+     "No clear proof has been made public [C9].",
+     "Tom's Hardware reported that a US Bureau of Industry and Security inspection in late 2024 reportedly found Nvidia servers still sealed in their crates [C9].",
+     "No formal charges against Megaspeed were announced in the US Commerce/Justice statement [C1].",
+     "However, one knowledge-graph entry labels diversion of chips to China as \"charged\" (citing CNBC and the NYT), and Nvidia, a spokesperson and Jensen Huang dispute it [K20].",
+     "Megaspeed's response:** Megaspeed says its business is lawful.",
+     "It says it has hired outside lawyers and is running its own internal investigation [C5]."
+    ]
+   }
+  },
+  {
+   "id": "q02",
+   "type": "exact_entity",
+   "answer": {
+    "question": "Shuwei Shao superseding indictment",
+    "as_of": null,
+    "answer_markdown": "A superseding indictment unsealed on 2026-12-08 in the Southern District of New York (SDNY) charges **Shuwei \"Sam\" Shao**, a 52-year-old Chinese citizen. Prosecutors allege he conspired with Yih-Shyan \"Wally\" Liaw, Ruei-Tsang \"Steven\" Chang and others to send servers containing Nvidia technology to China in violation of U.S. export controls. [C6][K1][K3]\n\n- **The Megaspeed link:** Prosecutors allege Shao worked for Megaspeed. U.S. Attorney Jamie McDonald says the servers went to Megaspeed and its customers, including some with ties to the Chinese military. [C7][K2] Attorney General Todd Blanche alleges Shao coordinated shipments of Nvidia GPUs to China and used his own companies as a front to hide that the orders were for Megaspeed and customers in China. [C6]\n- **Size of the alleged scheme:** The FBI's Roman Rozhavsky calls it a \"multibillion-dollar conspiracy.\" [C3] TweakTown reports that prosecutors put the equipment at about $2.5 billion. [C5][K7]\n- **How it ties to the earlier case:** Liaw and Chang were first charged in March 2026 in *United States v. Liaw, et al.* [C6][K8][K9] News outlets describe Liaw as a Super Micro co-founder and former board member, and Chang as the former general manager of Super Micro's Taiwan office. [C4][C10][K4][K5] Prosecutors allege Shao met Liaw in January 2025 at Super Micro's California headquarters. Consultant Ting-Wei \"Willy\" Sun then told Shao that Megaspeed could not be a direct customer because it could not pass Super Micro's compliance checks. [C2] The Justice Department reports that Sun pleaded guilty in the case. [K11]\n- **Where the defendants stand:** Liaw, a U.S. citizen, is awaiting trial. Shao and Chang are fugitives. Judge Edgardo Ramos is handling the case. [C6] All three are presumed innocent, and these are charges only. [C6]\n- **Responses:** Megaspeed had earlier denied any wrongdoing, and Nvidia says it is cooperating with investigators. [C5] Fortune reports this appears to be the first time U.S. law enforcement has officially linked Megaspeed to chip-smuggling allegations. [C10] Al Jazeera reports that Megaspeed was previously run by Alice Huang, who had an affair with Nvidia CEO Jensen Huang. [C8][K6]",
+    "citations": [
+     "C6",
+     "K1",
+     "K3",
+     "C7",
+     "K2",
+     "C3",
+     "C5",
+     "K7",
+     "K8",
+     "K9",
+     "C4",
+     "C10",
+     "K4",
+     "K5",
+     "C2",
+     "K11",
+     "C8",
+     "K6"
+    ],
+    "unknown_citations": [],
+    "used_claim_ids": [
+     "cl_d579dbac2b64",
+     "cl_a819b4ea9a26",
+     "cl_928ec9783079",
+     "cl_18c71afc46d3",
+     "cl_6acc61c0fc9c",
+     "cl_668b01ea0862",
+     "cl_7b1dc9fc5e60",
+     "cl_d5e78519f21a",
+     "cl_98ceaec8395f",
+     "cl_63d833accad3"
+    ],
+    "path": [
+     "y_12c70dddb11c",
+     "y_1a268d63905c",
+     "y_07ce8ddc363c",
+     "y_58492bb6f558",
+     "y_ec38fe2b4803",
+     "y_e4c915630a74",
+     "y_a7877f6783ad",
+     "y_1efee8983d52",
+     "y_b40c6e5a6866"
+    ],
+    "abstained": false,
+    "missing": "The sources don't list the specific counts or statutes in the indictment, and they don't say which server models were involved.",
+    "sources": {
+     "C2": {
+      "kind": "chunk",
+      "chunk_id": "a_bae3eb36d0d0_c001",
+      "article_id": "a_bae3eb36d0d0",
+      "start": 982,
+      "end": 2412,
+      "outlet": "WJLA",
+      "published_at": "2026-12-08",
+      "text": "“This Superseding Indictment should serve as a powerful reminder that our Office, alongside our excellent partners at the FBI and Department of Commerce, will continue to root out and prosecute those who unlawfully divert our country’s most sensitive technology to China,” U.S. Attorney Jamie McDonald said in a statement on Tuesday.\n\n“As alleged in the Superseding Indictment, Shuwei ‘Sam’ Shao work"
+     },
+     "C3": {
+      "kind": "chunk",
+      "chunk_id": "a_c2ed59a526e7_c005",
+      "article_id": "a_c2ed59a526e7",
+      "start": 3848,
+      "end": 5467,
+      "outlet": "US Department of Justice",
+      "published_at": "2026-12-08",
+      "text": "“The superseding indictment unsealed today reveals Shuwei Shao’s alleged involvement in a multibillion-dollar conspiracy to procure servers equipped with Nvidia technology for Megaspeed and other customers in China, in clear violation of U.S. export control laws,” said Assistant Director Roman Rozhavsky of the FBI’s Counterintelligence and Espionage Division. “This case demonstrates the lengths to"
+     },
+     "C4": {
+      "kind": "chunk",
+      "chunk_id": "a_bae3eb36d0d0_c000",
+      "article_id": "a_bae3eb36d0d0",
+      "start": 0,
+      "end": 1315,
+      "outlet": "WJLA",
+      "published_at": "2026-12-08",
+      "text": "DOJ charges Chinese CEO for conspiring to smuggle Nvidia chips to China for Megaspeed\n\nWASHINGTON (TNND) — The U.S. Attorney's Office for the Southern District of New York on Tuesday charged a Chinese CEO for allegedly conspiring to smuggle Nvidia's AI chips to China for Megaspeed.\n\nThe charges were announced in a superseding indictment along with two former Super Micro leaders who were previously"
+     },
+     "C5": {
+      "kind": "chunk",
+      "chunk_id": "a_3e786ee96bd1_c000",
+      "article_id": "a_3e786ee96bd1",
+      "start": 0,
+      "end": 1643,
+      "outlet": "TweakTown",
+      "published_at": "2026-12-09",
+      "text": "According to a New York Times report citing U.S. officials familiar with intelligence assessments, several current and former executives at Singapore-based MegaSpeed maintained contact with China's Ministry of State Security.\n\nGo ad-free with SupporterSee plans and prices\n\nThat reporting goes beyond the earlier focus on Alice Huang, the former MegaSpeed executive whose relationship with NVIDIA CEO"
+     },
+     "C6": {
+      "kind": "chunk",
+      "chunk_id": "a_c2ed59a526e7_c000",
+      "article_id": "a_c2ed59a526e7",
+      "start": 0,
+      "end": 1386,
+      "outlet": "US Department of Justice",
+      "published_at": "2026-12-08",
+      "text": "Three Defendants Charged in Superseding Indictment with Conspiring to Divert U.S. Technology to China\n\nNote: Please see the indictment here.\n\nA superseding indictment was unsealed today charging Shuwei “Sam” Shao for conspiring with Yih-Shyan “Wally” Liaw, Ruei-Tsang “Steven” Chang, and others to divert high-performance computer servers integrating sophisticated Nvidia technology to China, in viol"
+     },
+     "C7": {
+      "kind": "chunk",
+      "chunk_id": "a_c2ed59a526e7_c003",
+      "article_id": "a_c2ed59a526e7",
+      "start": 2434,
+      "end": 3846,
+      "outlet": "US Department of Justice",
+      "published_at": "2026-12-08",
+      "text": "“These defendants allegedly flouted our export control laws in order to facilitate the transfer of some of America’s most sensitive technologies to its most significant foreign adversary,” said Acting Principal Deputy Assistant Attorney General for National Security M. Scott Proctor. “This case demonstrates that the National Security Division and its partners will work tirelessly to bring charges "
+     },
+     "C8": {
+      "kind": "chunk",
+      "chunk_id": "a_73531dc75cf4_c000",
+      "article_id": "a_73531dc75cf4",
+      "start": 0,
+      "end": 1485,
+      "outlet": "Al Jazeera",
+      "published_at": "2026-12-08",
+      "text": "The United States Department of Justice (DOJ) has released an indictment accusing several individuals of conspiring to circumvent US export controls by diverting Nvidia AI chips to China, including on behalf of the firm Megaspeed.\n\nIn an indictment unsealed Tuesday, the DOJ charged Shuwei “Sam” Shao, a Chinese electronics executive, with participating in an alleged scheme on behalf of Megaspeed an"
+     },
+     "C10": {
+      "kind": "chunk",
+      "chunk_id": "a_8d3e0ee78bb7_c000",
+      "article_id": "a_8d3e0ee78bb7",
+      "start": 0,
+      "end": 1448,
+      "outlet": "Fortune",
+      "published_at": "2026-12-08",
+      "text": "The U.S. Department of Justice charged three people Tuesday in an alleged scheme to smuggle Nvidia chips to China on behalf of Megaspeed and its customers.\n\nThe indictment appears to mark the first time that Megaspeed, the Singapore-based company whose former executive was involved in a romantic relationship with Nvidia CEO Jensen Huang, has been officially linked to allegations of chip smuggling "
+     },
+     "K1": {
+      "kind": "claim",
+      "claim_id": "cl_d579dbac2b64",
+      "edge_id": "y_12c70dddb11c",
+      "text": "Shuwei Shao CHARGED_IN United States v. Liaw, et al. (charged; 5 sources; per Roman Rozhavsky, FBI, U.S. Attorney Jamie McDonald; first reported 2026-12-08)"
+     },
+     "K2": {
+      "kind": "claim",
+      "claim_id": "cl_928ec9783079",
+      "edge_id": "y_07ce8ddc363c",
+      "text": "Shuwei Shao ACTED_FOR Megaspeed International (charged; 5 sources; per Attorney General Todd Blanche, Roman Rozhavsky, FBI; first reported 2026-12-08)"
+     },
+     "K3": {
+      "kind": "claim",
+      "claim_id": "cl_a819b4ea9a26",
+      "edge_id": "y_1a268d63905c",
+      "text": "Shuwei Shao DIVERTED_TO China (charged; 4 sources; per Attorney General Todd Blanche, U.S. Attorney Jamie McDonald; first reported 2026-12-08)"
+     },
+     "K4": {
+      "kind": "claim",
+      "claim_id": "cl_7b1dc9fc5e60",
+      "edge_id": "y_e4c915630a74",
+      "text": "Yih-Shyan Liaw BOARD_MEMBER_OF [former] Super Micro Computer (reported; 2 sources; per Fortune; first reported 2026-12-08)"
+     },
+     "K5": {
+      "kind": "claim",
+      "claim_id": "cl_d5e78519f21a",
+      "edge_id": "y_a7877f6783ad",
+      "text": "Ruei-Tsang Chang EXECUTIVE_OF [former] Super Micro Computer (reported; 1 source; first reported 2026-12-08)"
+     },
+     "K6": {
+      "kind": "claim",
+      "claim_id": "cl_63d833accad3",
+      "edge_id": "y_b40c6e5a6866",
+      "text": "Alice Huang EXECUTIVE_OF [former] Megaspeed International (confirmed_by_party; 18 sources; per Al Jazeera, Associated Press; first reported 2025-10-10)"
+     },
+     "K7": {
+      "kind": "claim",
+      "claim_id": "cl_18c71afc46d3",
+      "edge_id": "y_1a268d63905c",
+      "text": "Shuwei Shao DIVERTED_TO China — value: about $2.5 billion worth of equipment (charged; 1 source; per US Justice Department; first reported 2026-12-09)"
+     },
+     "K8": {
+      "kind": "claim",
+      "claim_id": "cl_6acc61c0fc9c",
+      "edge_id": "y_58492bb6f558",
+      "text": "Yih-Shyan Liaw CHARGED_IN United States v. Liaw, et al. (charged; 4 sources; per U.S. Attorney's Office for the Southern District of New York, US Department of Justice; first reported 2026-03-19)"
+     },
+     "K9": {
+      "kind": "claim",
+      "claim_id": "cl_668b01ea0862",
+      "edge_id": "y_ec38fe2b4803",
+      "text": "Ruei-Tsang Chang CHARGED_IN United States v. Liaw, et al. (charged; 4 sources; per U.S. Attorney's Office for the Southern District of New York, US Department of Justice; first reported 2026-03-19)"
+     },
+     "K11": {
+      "kind": "claim",
+      "claim_id": "cl_98ceaec8395f",
+      "edge_id": "y_1efee8983d52",
+      "text": "Ting-Wei Sun PLEADED_GUILTY_IN United States v. Liaw, et al. (pleaded_guilty; 1 source; per US Department of Justice; first reported 2026-12-08)"
+     }
+    },
+    "linked": {
+     "e_ae9491d78dd0": "shuwei shao",
+     "e_f9fe14e50295": "superseding indictment",
+     "e_fa44edeb25bf": "superseding indictment"
+    }
+   },
+   "judgement": {
+    "sentences": [
+     {
+      "n": 1,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 2,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 3,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 4,
+      "factual": false,
+      "support": "n/a"
+     },
+     {
+      "n": 5,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 6,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 7,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 8,
+      "factual": true,
+      "support": "partial"
+     },
+     {
+      "n": 9,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 10,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 11,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 12,
+      "factual": true,
+      "support": "partial"
+     },
+     {
+      "n": 13,
+      "factual": true,
+      "support": "yes"
+     }
+    ],
+    "correctness": "correct",
+    "status_ok": true,
+    "note": "The answer covers the reference's main points: SDNY unsealed the superseding indictment on 2026-12-08, it charges Shao alongside Liaw and Chang, and Shao is a fugitive. Citation problems:\n- Sentences 1, 3, 7, 10 and 11 have no citations, so they count as unsupported even though C6 and C2 contain the facts.\n- Sentence 4 is a stray fragment (\"U.S.\") with nothing to check.\n- In sentence 8, the claim that Shao met Liaw in January 2025 at Super Micro's headquarters appears only in C2, which this sentence does not cite.\n- In sentence 12, the cited C6 excerpt does not say the defendants are presumed innocent.\nStatus wording holds up: allegations are framed as prosecutors' claims, and Sun's guilty plea is attributed to the Justice Department (K11).",
+    "sentence_text": [
+     "A superseding indictment unsealed on 2026-12-08 in the Southern District of New York (SDNY) charges **Shuwei \"Sam\" Shao**, a 52-year-old Chinese citizen.",
+     "Prosecutors allege he conspired with Yih-Shyan \"Wally\" Liaw, Ruei-Tsang \"Steven\" Chang and others to send servers containing Nvidia technology to China in violation of U.S. export controls. [C6][K1][K3]",
+     "The Megaspeed link:** Prosecutors allege Shao worked for Megaspeed.",
+     "U.S.",
+     "Attorney Jamie McDonald says the servers went to Megaspeed and its customers, including some with ties to the Chinese military. [C7][K2] Attorney General Todd Blanche alleges Shao coordinated shipments of Nvidia GPUs to China and used his own companies as a front to hide that the orders were for Megaspeed and customers in China. [C6]",
+     "Size of the alleged scheme:** The FBI's Roman Rozhavsky calls it a \"multibillion-dollar conspiracy.\" [C3] TweakTown reports that prosecutors put the equipment at about $2.5 billion. [C5][K7]",
+     "How it ties to the earlier case:** Liaw and Chang were first charged in March 2026 in *United States v.",
+     "Liaw, et al.* [C6][K8][K9] News outlets describe Liaw as a Super Micro co-founder and former board member, and Chang as the former general manager of Super Micro's Taiwan office. [C4][C10][K4][K5] Prosecutors allege Shao met Liaw in January 2025 at Super Micro's California headquarters.",
+     "Consultant Ting-Wei \"Willy\" Sun then told Shao that Megaspeed could not be a direct customer because it could not pass Super Micro's compliance checks. [C2] The Justice Department reports that Sun pleaded guilty in the case. [K11]",
+     "Where the defendants stand:** Liaw, a U.S. citizen, is awaiting trial.",
+     "Shao and Chang are fugitives.",
+     "Judge Edgardo Ramos is handling the case. [C6] All three are presumed innocent, and these are charges only. [C6]",
+     "Responses:** Megaspeed had earlier denied any wrongdoing, and Nvidia says it is cooperating with investigators. [C5] Fortune reports this appears to be the first time U.S. law enforcement has officially linked Megaspeed to chip-smuggling allegations. [C10] Al Jazeera reports that Megaspeed was previously run by Alice Huang, who had an affair with Nvidia CEO Jensen Huang. [C8][K6]"
+    ]
+   }
+  },
+  {
+   "id": "q05",
+   "type": "exact_entity",
+   "answer": {
+    "question": "ALX Solutions H100 exports",
+    "as_of": null,
+    "answer_markdown": "**ALX Solutions: alleged H100 exports (as charged by DOJ)**\n\n- **Charges:** Federal prosecutors have charged Chuan Geng and Shiwei Yang, both 28, under the Export Control Reform Act, which carries a maximum of 20 years in prison. The charge is that from October 2022 to July 2025 they used their El Monte, California company, ALX Solutions, to knowingly and willfully export GPUs to China without a Commerce Department license [C2][C7][K5][K6][K1][K2][K4]. The DOJ puts the value at tens of millions of dollars [C7][K7][K10].\n- **Which chips:** The DOJ did not name the maker. It described the chip as the \"most powerful GPU chip on the market,\" designed for AI [C10]. Reuters, NewsNation and Al Jazeera identified it as Nvidia's H100 [C1][C4][C5].\n- **Alleged route:** Prosecutors allege a December 2024 shipment and at least 20 earlier ones went to freight forwarders in Singapore and Malaysia, which are used as transshipment points [C2][C5]. They also allege the December 2024 shipment was falsely labeled [C10][C5]. They say ALX was paid by Hong Kong and China firms, including $1 million from a China-based company in January 2024, rather than by the companies that received the shipments [C2][C5]. They say seized phones held messages about shipping chips to China through Malaysia to get around export rules [C10][K3].\n- **Case status (as of Aug. 5, 2025):** Geng was released on $250,000 bond. Yang's detention hearing was set for Aug. 12, and arraignment for Sept. 11. No pleas had been entered [C7]. Both defendants are presumed innocent. The Commerce Department's Bureau of Industry and Security and the FBI are investigating [C10][K16][K17].\n- **Nvidia's response:** An Nvidia spokesperson said the case \"demonstrates that smuggling is a nonstarter.\" The spokesperson added that diverted products would get no service, support or updates [C6].",
+    "citations": [
+     "C2",
+     "C7",
+     "K5",
+     "K6",
+     "K1",
+     "K2",
+     "K4",
+     "K7",
+     "K10",
+     "C10",
+     "C1",
+     "C4",
+     "C5",
+     "K3",
+     "K16",
+     "K17",
+     "C6"
+    ],
+    "unknown_citations": [],
+    "used_claim_ids": [
+     "cl_ec69daa40b1d",
+     "cl_5e84e863a359",
+     "cl_a8f9fc3ab90a",
+     "cl_49fecf6e8b71",
+     "cl_2cca43a5a236",
+     "cl_736dc034dc8c",
+     "cl_dbcfcd70a9d2",
+     "cl_382e4055e38a",
+     "cl_f24a1d69e08e",
+     "cl_14f1a468c6da"
+    ],
+    "path": [
+     "y_329612a57e09",
+     "y_93ba0ee05319",
+     "y_fc44f62296b3",
+     "y_79141ebc6609",
+     "y_766d28b1f9f5",
+     "y_e01b03d1bd11",
+     "y_0d0e0e38d1c9",
+     "y_612de14bf1b1"
+    ],
+    "abstained": false,
+    "missing": "The DOJ itself does not name Nvidia or the H100. Only news outlets do. The sources include no pleas, verdict or later case developments, and nothing showing a link to Megaspeed or Super Micro.",
+    "sources": {
+     "C1": {
+      "kind": "chunk",
+      "chunk_id": "a_14b441bc567d_c000",
+      "article_id": "a_14b441bc567d",
+      "start": 0,
+      "end": 1390,
+      "outlet": "TechCrunch",
+      "published_at": "2025-08-06",
+      "text": "The U.S. Department of Justice (DOJ) said on Tuesday that two Chinese nationals have been arrested for their alleged involvement in illegally shipping tens of millions of dollars’ worth of high-performance AI chips to China.\n\nThe DOJ said Chuan Geng and Shiwei Yang were arrested in California on August 2 and charged with violating the Export Control Reform Act, a felony that carries a statutory pe"
+     },
+     "C2": {
+      "kind": "chunk",
+      "chunk_id": "a_c98f236f2306_c001",
+      "article_id": "a_c98f236f2306",
+      "start": 1028,
+      "end": 2648,
+      "outlet": "US Department of Justice",
+      "published_at": "2025-08-05",
+      "text": "According to an affidavit filed with the complaint, from October 2022 to July 2025, the defendants – through their El Monte-based company, ALX Solutions Inc. – knowingly and willfully exported from the United States to China sensitive technology, including graphic processing units (GPUs) – specialized computer parts used for modern computing – without first obtaining the required license or author"
+     },
+     "C4": {
+      "kind": "chunk",
+      "chunk_id": "a_2d14e2046272_c000",
+      "article_id": "a_2d14e2046272",
+      "start": 0,
+      "end": 1458,
+      "outlet": "NewsNation",
+      "published_at": "2025-08-06",
+      "text": "(NewsNation) — Two Chinese nationals in California have been charged with illegally shipping millions of dollars' worth of artificial intelligence microchips to China, according to the Department of Justice.\n\nChuan Geng, 28, and Shiwei Yang, 28, are accused of exporting Nvidia H100 general processing chips and other technology to China from October 2022 through July 2025 without the required licen"
+     },
+     "C5": {
+      "kind": "chunk",
+      "chunk_id": "a_528ff4e0ae88_c000",
+      "article_id": "a_528ff4e0ae88",
+      "start": 0,
+      "end": 1474,
+      "outlet": "Al Jazeera",
+      "published_at": "2025-08-06",
+      "text": "Authorities in the United States have charged two Chinese citizens with shipping tens of millions of dollars’ worth of advanced Nvidia chips to China in breach of export controls.\n\nChuan Geng and Shiwei Yang are alleged to have “knowingly and willfully” exported the graphic processing units (GPUs) used to power artificial intelligence without authorisation from October 2022 to July 2025, the US De"
+     },
+     "C6": {
+      "kind": "chunk",
+      "chunk_id": "a_14b441bc567d_c001",
+      "article_id": "a_14b441bc567d",
+      "start": 1015,
+      "end": 2401,
+      "outlet": "TechCrunch",
+      "published_at": "2025-08-06",
+      "text": "A review of export documents by the DOJ found that ALX Solutions sent chips and other tech to shipping and freight-forwarding companies in Singapore and Malaysia, but received payments from entities in Hong Kong and China in return. The department also found records of communication regarding shipping the tech to Malaysia to specifically go around U.S. export restrictions.\n\n“This case demonstrates"
+     },
+     "C7": {
+      "kind": "chunk",
+      "chunk_id": "a_c98f236f2306_c000",
+      "article_id": "a_c98f236f2306",
+      "start": 0,
+      "end": 1682,
+      "outlet": "US Department of Justice",
+      "published_at": "2025-08-05",
+      "text": "Two Chinese Nationals Arrested on Complaint Alleging they Illegally Shipped to China Sensitive Microchips Used in AI Applications\n\nTwo Chinese nationals – one of them an illegal alien – have been arrested on a federal criminal complaint alleging they knowingly exported to China tens of millions of dollars’ worth of sensitive microchips used in artificial intelligence (AI) applications.\n\nChuan Geng"
+     },
+     "C10": {
+      "kind": "chunk",
+      "chunk_id": "a_c98f236f2306_c002",
+      "article_id": "a_c98f236f2306",
+      "start": 2305,
+      "end": 3882,
+      "outlet": "US Department of Justice",
+      "published_at": "2025-08-05",
+      "text": "For example, in December 2024, ALX Solutions sent a shipment that falsely labeled that it was sending GPUs subject to federal laws and regulations. In fact, the shipment contained GPUs that required a license for export to China. Neither the defendants nor their company applied for, nor did they obtain a license from the Commerce Department.\n\nAccording to the complaint and public information, the "
+     },
+     "K1": {
+      "kind": "claim",
+      "claim_id": "cl_a8f9fc3ab90a",
+      "edge_id": "y_fc44f62296b3",
+      "text": "Chuan Geng DIVERTED_TO China (charged; 2 sources; per Department of Justice, US Department of Justice; first reported 2025-08-06)"
+     },
+     "K2": {
+      "kind": "claim",
+      "claim_id": "cl_49fecf6e8b71",
+      "edge_id": "y_79141ebc6609",
+      "text": "Shiwei Yang DIVERTED_TO China (charged; 2 sources; per Department of Justice, US Department of Justice; first reported 2025-08-06)"
+     },
+     "K3": {
+      "kind": "claim",
+      "claim_id": "cl_382e4055e38a",
+      "edge_id": "y_e01b03d1bd11",
+      "text": "ALX Solutions DIVERTED_TO Malaysia (alleged_by_officials; 1 source; per US Department of Justice; first reported 2025-08-06)"
+     },
+     "K4": {
+      "kind": "claim",
+      "claim_id": "cl_2cca43a5a236",
+      "edge_id": "y_766d28b1f9f5",
+      "text": "ALX Solutions DIVERTED_TO China (charged; 1 source; per US Department of Justice; first reported 2025-08-05)"
+     },
+     "K5": {
+      "kind": "claim",
+      "claim_id": "cl_ec69daa40b1d",
+      "edge_id": "y_329612a57e09",
+      "text": "Chuan Geng CHARGED_IN Export Control Reform Act case (charged; 3 sources; per U.S. Department of Justice, US Department of Justice; first reported 2025-08-05)"
+     },
+     "K6": {
+      "kind": "claim",
+      "claim_id": "cl_5e84e863a359",
+      "edge_id": "y_93ba0ee05319",
+      "text": "Shiwei Yang CHARGED_IN Export Control Reform Act case (charged; 3 sources; per U.S. Department of Justice, US Department of Justice; first reported 2025-08-05)"
+     },
+     "K7": {
+      "kind": "claim",
+      "claim_id": "cl_736dc034dc8c",
+      "edge_id": "y_766d28b1f9f5",
+      "text": "ALX Solutions DIVERTED_TO China — value: tens of millions of dollars (charged; 1 source; per U.S. Department of Justice; first reported 2025-08-06)"
+     },
+     "K10": {
+      "kind": "claim",
+      "claim_id": "cl_dbcfcd70a9d2",
+      "edge_id": "y_766d28b1f9f5",
+      "text": "ALX Solutions DIVERTED_TO China — value: tens of millions of dollars’ worth (charged; 1 source; per US Department of Justice; first reported 2025-08-05)"
+     },
+     "K16": {
+      "kind": "claim",
+      "claim_id": "cl_f24a1d69e08e",
+      "edge_id": "y_0d0e0e38d1c9",
+      "text": "ALX Solutions INVESTIGATED_BY Bureau of Industry and Security (confirmed_by_party; 1 source; per US Department of Justice; first reported 2025-08-05)"
+     },
+     "K17": {
+      "kind": "claim",
+      "claim_id": "cl_14f1a468c6da",
+      "edge_id": "y_612de14bf1b1",
+      "text": "ALX Solutions INVESTIGATED_BY FBI (confirmed_by_party; 1 source; per US Department of Justice; first reported 2025-08-05)"
+     }
+    },
+    "linked": {
+     "e_189a506d94af": "alx solutions",
+     "e_338ac35d5316": "h100"
+    }
+   },
+   "judgement": {
+    "sentences": [
+     {
+      "n": 1,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 2,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 3,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 4,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 5,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 6,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 7,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 8,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 9,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 10,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 11,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 12,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 13,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 14,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 15,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 16,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 17,
+      "factual": true,
+      "support": "yes"
+     }
+    ],
+    "correctness": "correct",
+    "status_ok": true,
+    "note": "The answer covers the reference's main point: Geng and Yang were charged over H100 exports routed through Singapore and Malaysia. It also keeps charges and allegations separate from established fact. Sentences 1, 2, 5, 12, 13 and 15 have no citations, so they count as unsupported. Cited blocks such as C7 and C1 do back the content of 2, 5, 12 and 13. Nothing cited states the presumption of innocence in sentence 15.",
+    "sentence_text": [
+     "ALX Solutions: alleged H100 exports (as charged by DOJ)**",
+     "Charges:** Federal prosecutors have charged Chuan Geng and Shiwei Yang, both 28, under the Export Control Reform Act, which carries a maximum of 20 years in prison.",
+     "The charge is that from October 2022 to July 2025 they used their El Monte, California company, ALX Solutions, to knowingly and willfully export GPUs to China without a Commerce Department license [C2][C7][K5][K6][K1][K2][K4].",
+     "The DOJ puts the value at tens of millions of dollars [C7][K7][K10].",
+     "Which chips:** The DOJ did not name the maker.",
+     "It described the chip as the \"most powerful GPU chip on the market,\" designed for AI [C10].",
+     "Reuters, NewsNation and Al Jazeera identified it as Nvidia's H100 [C1][C4][C5].",
+     "Alleged route:** Prosecutors allege a December 2024 shipment and at least 20 earlier ones went to freight forwarders in Singapore and Malaysia, which are used as transshipment points [C2][C5].",
+     "They also allege the December 2024 shipment was falsely labeled [C10][C5].",
+     "They say ALX was paid by Hong Kong and China firms, including $1 million from a China-based company in January 2024, rather than by the companies that received the shipments [C2][C5].",
+     "They say seized phones held messages about shipping chips to China through Malaysia to get around export rules [C10][K3].",
+     "Case status (as of Aug. 5, 2025):** Geng was released on $250,000 bond.",
+     "Yang's detention hearing was set for Aug. 12, and arraignment for Sept. 11.",
+     "No pleas had been entered [C7].",
+     "Both defendants are presumed innocent.",
+     "The Commerce Department's Bureau of Industry and Security and the FBI are investigating [C10][K16][K17].",
+     "Nvidia's response:** An Nvidia spokesperson said the case \"demonstrates that smuggling is a nonstarter.\" The spokesperson added that diverted products would get no service, support or updates [C6]."
+    ]
+   }
+  },
+  {
+   "id": "q07",
+   "type": "paraphrase",
+   "answer": {
+    "question": "Why was the Singapore cloud company not a direct customer of the server maker, according to prosecutors?",
+    "as_of": null,
+    "answer_markdown": "Prosecutors allege that Megaspeed was not a direct customer of the U.S. server maker (Super Micro) because **it could not pass the company's compliance processes** [C2][C3][C7]. The Justice Department says broker and consultant Ting-Wei \"Willy\" Sun told this to Liaw, the server maker's former SVP, after Liaw asked whether Megaspeed was already a direct customer [C7][K9]. Sun has since pleaded guilty to conspiring to violate U.S. export control laws [C7][K4].\n\nAccording to the charges, Liaw then asked Sun to use a Japanese company to order more than 1,000 Nvidia-GPU servers on behalf of Shuwei Shao. In a text message, Liaw said the actual downstream buyer was Megaspeed [C2][C3]. These are allegations, and Liaw, Chang and Shao are presumed innocent [K7][K8]. Megaspeed has said it \"conducts legitimate and lawful business\" [C9].",
+    "citations": [
+     "C2",
+     "C3",
+     "C7",
+     "K9",
+     "K4",
+     "K7",
+     "K8",
+     "C9"
+    ],
+    "unknown_citations": [],
+    "used_claim_ids": [
+     "cl_8d0d610b2895",
+     "cl_98ceaec8395f",
+     "cl_928ec9783079",
+     "cl_a819b4ea9a26"
+    ],
+    "path": [
+     "y_3f563a8e41d4",
+     "y_1efee8983d52",
+     "y_07ce8ddc363c",
+     "y_1a268d63905c"
+    ],
+    "abstained": false,
+    "missing": "The sources don't say which compliance checks Megaspeed failed or why it failed them.",
+    "sources": {
+     "C2": {
+      "kind": "chunk",
+      "chunk_id": "a_c2ed59a526e7_c008",
+      "article_id": "a_c2ed59a526e7",
+      "start": 6700,
+      "end": 8583,
+      "outlet": "US Department of Justice",
+      "published_at": "2026-12-08",
+      "text": "Shao — who owns and operates several companies, including one that develops components for Chinese missile and radar systems — conspired with Liaw and Chang as part of this scheme. As alleged, Shao worked with Megaspeed International Pte. Ltd. (Megaspeed), a Singapore-based company that purports to provide legitimate cloud computing services but also facilitates the diversion of export-controlled "
+     },
+     "C3": {
+      "kind": "chunk",
+      "chunk_id": "a_bae3eb36d0d0_c002",
+      "article_id": "a_bae3eb36d0d0",
+      "start": 2143,
+      "end": 3615,
+      "outlet": "WJLA",
+      "published_at": "2026-12-08",
+      "text": "He allegedly met Liaw in January 2025 at Super Micro’s headquarters in California. Shortly afterward, Shao was told by Ting-Wei “Willy” Sun, a third-party consultant, that Megaspeed was not a direct customer because it could not pass Super Micro’s compliance processes.\n\nLiaw then allegedly asked Sun to use a Japanese firm to order more than 1,000 servers with Nvidia chips from Super Micro, but wro"
+     },
+     "C7": {
+      "kind": "chunk",
+      "chunk_id": "a_c2ed59a526e7_c009",
+      "article_id": "a_c2ed59a526e7",
+      "start": 7531,
+      "end": 8583,
+      "outlet": "US Department of Justice",
+      "published_at": "2026-12-08",
+      "text": "Shao was introduced to Liaw in approximately January 2025, when Shao visited the U.S. Manufacturer’s headquarters in California. Shortly thereafter, Liaw asked a third-party broker and consultant, Ting-Wei “Willy” Sun — who has since pleaded guilty to having conspired to violate the U.S. export control laws as part of his involvement in this scheme — whether Megaspeed was already a direct customer"
+     },
+     "C9": {
+      "kind": "chunk",
+      "chunk_id": "a_00887df34789_c000",
+      "article_id": "a_00887df34789",
+      "start": 0,
+      "end": 733,
+      "outlet": "SCMP",
+      "published_at": "2026-11-10",
+      "text": "Megaspeed rejects claims over supply chain as Nvidia-linked scrutiny intensifies\n\nCloud-computing company, a major Nvidia customer, says it complies with export controls as inquiries in Singapore and US continue\n\nMegaspeed, the Singaporean company caught in the Nvidia controversy, has pushed back against reported claims about its supply chain practices and distanced itself from former CEO Alice Hu"
+     },
+     "K4": {
+      "kind": "claim",
+      "claim_id": "cl_98ceaec8395f",
+      "edge_id": "y_1efee8983d52",
+      "text": "Ting-Wei Sun PLEADED_GUILTY_IN United States v. Liaw, et al. (pleaded_guilty; 1 source; per US Department of Justice; first reported 2026-12-08)"
+     },
+     "K7": {
+      "kind": "claim",
+      "claim_id": "cl_928ec9783079",
+      "edge_id": "y_07ce8ddc363c",
+      "text": "Shuwei Shao ACTED_FOR Megaspeed International (charged; 5 sources; per Attorney General Todd Blanche, Roman Rozhavsky, FBI; first reported 2026-12-08)"
+     },
+     "K8": {
+      "kind": "claim",
+      "claim_id": "cl_a819b4ea9a26",
+      "edge_id": "y_1a268d63905c",
+      "text": "Shuwei Shao DIVERTED_TO China (charged; 4 sources; per Attorney General Todd Blanche, U.S. Attorney Jamie McDonald; first reported 2026-12-08)"
+     },
+     "K9": {
+      "kind": "claim",
+      "claim_id": "cl_8d0d610b2895",
+      "edge_id": "y_3f563a8e41d4",
+      "text": "Yih-Shyan Liaw EXECUTIVE_OF [former] the U.S. Manufacturer (charged; 1 source; per US Department of Justice; first reported 2026-12-08)"
+     }
+    },
+    "linked": {
+     "e_7da2b14b8b07": "singapore"
+    }
+   },
+   "judgement": {
+    "sentences": [
+     {
+      "n": 1,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 2,
+      "factual": true,
+      "support": "partial"
+     },
+     {
+      "n": 3,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 4,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 5,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 6,
+      "factual": true,
+      "support": "partial"
+     },
+     {
+      "n": 7,
+      "factual": true,
+      "support": "yes"
+     }
+    ],
+    "correctness": "correct",
+    "status_ok": true,
+    "note": "The answer gives the reference's main point: prosecutors say consultant Sun told Liaw that Megaspeed could not pass Super Micro's compliance processes. Sentence 2 calls Liaw an \"SVP,\" but no cited block gives that title; K9 only says he was a former executive. Sentence 4 is supported by C2, C3 and C7, but it cites nothing, so it gets \"no.\" In sentence 6, \"presumed innocent\" doesn't appear in K7 or K8, and those blocks only show Shao's charged status, not Liaw's or Chang's. The answer keeps the status words straight: it frames the claims as alleged or charged, and it correctly says Sun pleaded guilty.",
+    "sentence_text": [
+     "Prosecutors allege that Megaspeed was not a direct customer of the U.S. server maker (Super Micro) because **it could not pass the company's compliance processes** [C2][C3][C7].",
+     "The Justice Department says broker and consultant Ting-Wei \"Willy\" Sun told this to Liaw, the server maker's former SVP, after Liaw asked whether Megaspeed was already a direct customer [C7][K9].",
+     "Sun has since pleaded guilty to conspiring to violate U.S. export control laws [C7][K4].",
+     "According to the charges, Liaw then asked Sun to use a Japanese company to order more than 1,000 Nvidia-GPU servers on behalf of Shuwei Shao.",
+     "In a text message, Liaw said the actual downstream buyer was Megaspeed [C2][C3].",
+     "These are allegations, and Liaw, Chang and Shao are presumed innocent [K7][K8].",
+     "Megaspeed has said it \"conducts legitimate and lawful business\" [C9]."
+    ]
+   }
+  },
+  {
+   "id": "q08",
+   "type": "paraphrase",
+   "answer": {
+    "question": "Which Southeast Asian trade ministry is checking whether imported AI chips were shipped onward?",
+    "as_of": null,
+    "answer_markdown": "Malaysia's Ministry of Investment, Trade and Industry (MITI) is the ministry doing this check [C1][C4][K5]. MITI said it is working with the Royal Malaysian Customs Department to find out whether AI chips brought into Malaysia by Speedmatrix Sdn Bhd were later re-exported, and if so, whether that was legal under Malaysian law [C4][C6][K9]. Speedmatrix is reported to be the local affiliate of Megaspeed International, a company based in Singapore [C6][K3].\n\nMITI said it has **never cleared** either company of wrongdoing. It said its visits to the data centres where Speedmatrix operates were routine monitoring, not approval [C4][C6]. Importing AI chips into Malaysia does not need a permit. However, since July 2025, exporting, re-exporting, transshipping or transiting high-performance US AI chips has needed MITI's permission under the Strategic Trade Act 2010 [C4][C6].\n\nSeparately, Singapore's Ministry of Home Affairs is also investigating Megaspeed. It said servers went through Singapore to Malaysia, and it is checking whether they were shipped on from there [C3][C9][K11].",
+    "citations": [
+     "C1",
+     "C4",
+     "K5",
+     "C6",
+     "K9",
+     "K3",
+     "C3",
+     "C9",
+     "K11"
+    ],
+    "unknown_citations": [],
+    "used_claim_ids": [
+     "cl_0352f28f1cf0",
+     "cl_5d29f376ce3c",
+     "cl_e2e7b61145f5",
+     "cl_2c7c344da6f7"
+    ],
+    "path": [
+     "y_791f600d603c",
+     "y_1b2b53f5f45a",
+     "y_64bc2d83a965",
+     "y_fd6b4ff4d2c1"
+    ],
+    "abstained": false,
+    "missing": "The sources do not report what MITI's investigation has found, or whether it has finished.",
+    "sources": {
+     "C1": {
+      "kind": "chunk",
+      "chunk_id": "a_334867f931e7_c000",
+      "article_id": "a_334867f931e7",
+      "start": 0,
+      "end": 1486,
+      "outlet": "The Next Web",
+      "published_at": "2026-11-13",
+      "text": "Malaysia is investigating whether AI chips imported by Speedmatrix, the local unit of Singapore-based cloud firm Megaspeed, were re-exported, the country’s trade ministry said on Friday, Reuters reports.\n\nThe same scandal that cost Jensen Huang the Nvidia CEO job has reached customs enforcement in Southeast Asia.\n\nThe probe follows a US senator’s allegation that Megaspeed may have been used to cir"
+     },
+     "C3": {
+      "kind": "chunk",
+      "chunk_id": "a_92baa806f68c_c006",
+      "article_id": "a_92baa806f68c",
+      "start": 6338,
+      "end": 8289,
+      "outlet": "XenoSpectrum",
+      "published_at": "2026-12-10",
+      "text": "Servers bought by the company under investigation did not enter Singapore's domestic market and were exported through the country to Malaysia. Police examined whether the servers were moved on from Malaysia to other countries or regions, and whether the actual shipping routes differed from what was declared in Singapore, and asked the countries and regions of origin and destination for information"
+     },
+     "C4": {
+      "kind": "chunk",
+      "chunk_id": "a_1748b85353f0_c000",
+      "article_id": "a_1748b85353f0",
+      "start": 0,
+      "end": 1655,
+      "outlet": "New Straits Times",
+      "published_at": "2026-11-13",
+      "text": "KUALA LUMPUR: The Investment, Trade and Industry Ministry clarifies that it has never cleared Singapore-based Megaspeed International Pte Ltd or its Malaysian affiliate, Speedmatrix Sdn Bhd of any wrongdoings, amid growing scrutiny over the movement of advanced artificial intelligence (AI) chips.\n\nThe clarification comes after Megaspeed and Speedmatrix were linked to international concerns over wh"
+     },
+     "C6": {
+      "kind": "chunk",
+      "chunk_id": "a_dc4ce4139be5_c000",
+      "article_id": "a_dc4ce4139be5",
+      "start": 0,
+      "end": 1484,
+      "outlet": "The Vibes",
+      "published_at": "2026-11-13",
+      "text": "THE government is investigating whether high-performance US artificial intelligence (AI) chips brought into Malaysia by Speedmatrix Sdn Bhd, the local affiliate of Singapore-based Megaspeed International Pte Ltd, were subsequently re-exported in violation of Malaysian laws.\n\nThe Ministry of Investment, Trade and Industry (MITI) said it was working with the Royal Malaysian Customs Department to det"
+     },
+     "C9": {
+      "kind": "chunk",
+      "chunk_id": "a_d63a69bfc14d_c002",
+      "article_id": "a_d63a69bfc14d",
+      "start": 2663,
+      "end": 4099,
+      "outlet": "XenoSpectrum",
+      "published_at": "2026-11-17",
+      "text": "In May 2025, Commerce asked NVIDIA to submit records of direct and indirect sales to Megaspeed. The inquiry covered not only NVIDIA's direct sales but also transactions through intermediaries. In June, NVIDIA added Megaspeed to its list of customers it would not sell to. According to NVIDIA spokesperson John Rizzo, as reported by the Washington Post on November 15, the measure meant Megaspeed coul"
+     },
+     "K3": {
+      "kind": "claim",
+      "claim_id": "cl_e2e7b61145f5",
+      "edge_id": "y_64bc2d83a965",
+      "text": "Speedmatrix SUBSIDIARY_OF Megaspeed International (reported; 10 sources; per The Vibes; first reported 2025-10-10)"
+     },
+     "K5": {
+      "kind": "claim",
+      "claim_id": "cl_0352f28f1cf0",
+      "edge_id": "y_791f600d603c",
+      "text": "Speedmatrix INVESTIGATED_BY Malaysia Ministry of Investment, Trade and Industry (confirmed_by_party; 3 sources; per Investment, Trade, and Industry Ministry, Johari Abdul Ghani; first reported 2026-11-13)"
+     },
+     "K9": {
+      "kind": "claim",
+      "claim_id": "cl_5d29f376ce3c",
+      "edge_id": "y_1b2b53f5f45a",
+      "text": "Speedmatrix INVESTIGATED_BY Royal Malaysian Customs Department (confirmed_by_party; 2 sources; per Investment, Trade, and Industry Ministry, Ministry of Investment, Trade and Industry; first reported 2026-11-13)"
+     },
+     "K11": {
+      "kind": "claim",
+      "claim_id": "cl_2c7c344da6f7",
+      "edge_id": "y_fd6b4ff4d2c1",
+      "text": "Megaspeed International INVESTIGATED_BY Singapore Ministry of Home Affairs (confirmed_by_party; 3 sources; per Singapore's MHA, Singapore's Ministry of Home Affairs; first reported 2026-11-02)"
+     }
+    },
+    "linked": {
+     "e_674a741a24d5": "southeast asian"
+    }
+   },
+   "judgement": {
+    "sentences": [
+     {
+      "n": 1,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 2,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 3,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 4,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 5,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 6,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 7,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 8,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 9,
+      "factual": true,
+      "support": "yes"
+     }
+    ],
+    "correctness": "correct",
+    "status_ok": true,
+    "note": "The answer names Malaysia's MITI and Speedmatrix, which matches the reference. Sentences 4, 6 and 8 have no citations. What they say does appear in the cited blocks: \"never cleared\" and \"no import permit\" are in C4/C6, and Singapore's MHA investigation is in K11/C9. Since those sentences cite nothing, I marked them unsupported. The answer presents the probe as an investigation and never states re-export or wrongdoing as fact.",
+    "sentence_text": [
+     "Malaysia's Ministry of Investment, Trade and Industry (MITI) is the ministry doing this check [C1][C4][K5].",
+     "MITI said it is working with the Royal Malaysian Customs Department to find out whether AI chips brought into Malaysia by Speedmatrix Sdn Bhd were later re-exported, and if so, whether that was legal under Malaysian law [C4][C6][K9].",
+     "Speedmatrix is reported to be the local affiliate of Megaspeed International, a company based in Singapore [C6][K3].",
+     "MITI said it has **never cleared** either company of wrongdoing.",
+     "It said its visits to the data centres where Speedmatrix operates were routine monitoring, not approval [C4][C6].",
+     "Importing AI chips into Malaysia does not need a permit.",
+     "However, since July 2025, exporting, re-exporting, transshipping or transiting high-performance US AI chips has needed MITI's permission under the Strategic Trade Act 2010 [C4][C6].",
+     "Separately, Singapore's Ministry of Home Affairs is also investigating Megaspeed.",
+     "It said servers went through Singapore to Malaysia, and it is checking whether they were shipped on from there [C3][C9][K11]."
+    ]
+   }
+  },
+  {
+   "id": "q09",
+   "type": "paraphrase",
+   "answer": {
+    "question": "Why did the chipmaker's chief executive step down in November 2026?",
+    "as_of": null,
+    "answer_markdown": "Nvidia CEO **Jensen Huang** stepped down on **Nov 12, 2026** amid mounting pressure over his extramarital affairs, according to China Daily HK. CFO Colette Kress became interim CEO [C3]. Silicon UK reported that he resigned after disclosing an affair with a suspected Chinese spy, **Alice Huang** [C8].\n\n- **The relationship:** Jensen Huang admitted the relationship [K14]. In later testimony he said it ran from the second half of 2024 until around early 2026 [C7].\n- **The spy allegation:** American intelligence officials allege that Alice Huang was a Chinese intelligence asset, according to The New York Times. Beijing and the Chinese Embassy in Washington dispute this [K1]. Jensen Huang said he did not believe she was an intelligence asset [C7].\n- **Her company:** Alice Huang previously ran Megaspeed, a Singapore firm. Silicon UK reported it is Nvidia's largest customer in south-east Asia and is under investigation over whether it diverted chips to China [C8][K13]. The US Justice and Commerce departments have confirmed they are investigating Megaspeed [K9][K10]. Megaspeed denies wrongdoing [C2].\n\nOn Nov 23 Nvidia's board voted unanimously to reinstate him. It said input from senior levels of the US government made it confident his return posed no national security risk [C5].",
+    "citations": [
+     "C3",
+     "C8",
+     "K14",
+     "C7",
+     "K1",
+     "K13",
+     "K9",
+     "K10",
+     "C2",
+     "C5"
+    ],
+    "unknown_citations": [],
+    "used_claim_ids": [
+     "cl_cbbe694f322c",
+     "cl_efb3d3310851",
+     "cl_63d833accad3",
+     "cl_0b0616ec5614",
+     "cl_6b842642b955"
+    ],
+    "path": [
+     "y_1d40e692f368",
+     "y_d48b507b8df7",
+     "y_b40c6e5a6866",
+     "y_644d7e81635f",
+     "y_667c0ca3dddd"
+    ],
+    "abstained": false,
+    "missing": "No source gives Huang's own stated reason for resigning or the text of a resignation statement.",
+    "sources": {
+     "C2": {
+      "kind": "chunk",
+      "chunk_id": "a_1f961efab708_c004",
+      "article_id": "a_1f961efab708",
+      "start": 4602,
+      "end": 6333,
+      "outlet": "XenoSpectrum",
+      "published_at": "2026-12-02",
+      "text": "These internal records show the scale of the transactions but do not reveal all end users. They contain nothing confirming whether Chinese customers used the computing power remotely or whether the hardware itself was brought into China. Megaspeed denies wrongdoing and says it operates in compliance with applicable laws. It also said that Alice Huang, an executive reported to be suspected of ties "
+     },
+     "C3": {
+      "kind": "chunk",
+      "chunk_id": "a_6cadc0d08c9a_c000",
+      "article_id": "a_6cadc0d08c9a",
+      "start": 0,
+      "end": 1497,
+      "outlet": "China Daily HK",
+      "published_at": "2026-11-24",
+      "text": "SAN FRANCISCO – US chipmaker Nvidia announced Monday that Jensen Huang has been reinstated as the company's president and chief executive officer, as well as a member of its board of directors, with immediate effect.\n\nIn a statement, Nvidia said its board voted unanimously to reinstate Huang following a series of discussions and meetings with him. The board said it was satisfied with Huang's cando"
+     },
+     "C5": {
+      "kind": "chunk",
+      "chunk_id": "a_2689493dab3f_c000",
+      "article_id": "a_2689493dab3f",
+      "start": 0,
+      "end": 1284,
+      "outlet": "Nvidia (SEC 8-K exhibit)",
+      "published_at": "2026-11-23",
+      "text": "NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director\n\nSANTA CLARA, Calif.—November 23, 2026—NVIDIA (NASDAQ: NVDA) today announced that effective immediately, Jensen Huang has been reinstated as President and Chief Executive Officer, and as a member of the Board. The Board of Directors voted unanimously to reinstate Mr. Huang following a series of discussions and meetings with "
+     },
+     "C7": {
+      "kind": "chunk",
+      "chunk_id": "a_98d7e4733e76_c005",
+      "article_id": "a_98d7e4733e76",
+      "start": 5575,
+      "end": 7068,
+      "outlet": "techcrunch.com",
+      "published_at": "2026-12-04",
+      "text": "Senators called out Nvidia’s $25 million donation to Trump’s ballroom and the president’s own investments into the chipmaking giant. They also questioned his reinstatement as CEO after Vice President JD Vance put in a good word with Nvidia’s board.\n\nHuang denied that the president’s support came with any expectation of personal benefit.\n\nIt now appears Trump’s undying support of Huang could be in "
+     },
+     "C8": {
+      "kind": "chunk",
+      "chunk_id": "a_c1dff556b90d_c000",
+      "article_id": "a_c1dff556b90d",
+      "start": 0,
+      "end": 1315,
+      "outlet": "Silicon UK",
+      "published_at": "2026-11-23",
+      "text": "Nvidia’s board has unanimously voted to reinstate co-founder Jensen Huang as its president and chief executive, less than two weeks after Huang resigned amid his disclosure of an affair with a suspected Chinese spy.\n\nThe move came after the US administration, to which Huang is closely allied, privately assured the board that Huang wasn’t facing criminal charges and wasn’t considered to pose a risk"
+     },
+     "K1": {
+      "kind": "claim",
+      "claim_id": "cl_efb3d3310851",
+      "edge_id": "y_d48b507b8df7",
+      "text": "Alice Huang ALLEGED_INTELLIGENCE_ASSET_OF Chinese intelligence services (alleged_by_officials; 12 sources; per Al Jazeera, American intelligence officials (per The New York Times); first reported 2026-10-01; disputed by Beijing, Chinese Embassy in Washington, Chinese embassy in Washington)"
+     },
+     "K9": {
+      "kind": "claim",
+      "claim_id": "cl_0b0616ec5614",
+      "edge_id": "y_644d7e81635f",
+      "text": "Megaspeed International INVESTIGATED_BY US Department of Justice (confirmed_by_party; 10 sources; per Commerce and Justice departments, Department of Commerce and Department of Justice; first reported 2026-11-13)"
+     },
+     "K10": {
+      "kind": "claim",
+      "claim_id": "cl_6b842642b955",
+      "edge_id": "y_667c0ca3dddd",
+      "text": "Megaspeed International INVESTIGATED_BY US Department of Commerce (confirmed_by_party; 9 sources; per Commerce and Justice departments, Department of Commerce and Department of Justice; first reported 2025-10-10)"
+     },
+     "K13": {
+      "kind": "claim",
+      "claim_id": "cl_63d833accad3",
+      "edge_id": "y_b40c6e5a6866",
+      "text": "Alice Huang EXECUTIVE_OF [former] Megaspeed International (confirmed_by_party; 18 sources; per Al Jazeera, Associated Press; first reported 2025-10-10)"
+     },
+     "K14": {
+      "kind": "claim",
+      "claim_id": "cl_cbbe694f322c",
+      "edge_id": "y_1d40e692f368",
+      "text": "Jensen Huang PERSONAL_RELATIONSHIP_WITH Alice Huang (admitted; 5 sources; per Jensen Huang, Jensen Huang (per Fortune); first reported 2026-11-17)"
+     }
+    },
+    "linked": {}
+   },
+   "judgement": {
+    "sentences": [
+     {
+      "n": 1,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 2,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 3,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 4,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 5,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 6,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 7,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 8,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 9,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 10,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 11,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 12,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 13,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 14,
+      "factual": true,
+      "support": "yes"
+     }
+    ],
+    "correctness": "correct",
+    "status_ok": true,
+    "note": "Main point covered: he resigned Nov 12 after admitting an affair with Alice Huang, who officials allege is a Chinese intelligence asset. Sentences 1, 6, 9 and 13 have no citations. They name a source (China Daily HK, NYT) or give a fact (Megaspeed, the Nov 23 vote) but cite no block, even though C3, C5, K1 and K13 would have backed them. The status words stay accurate throughout: the spy claim is presented as alleged and disputed, the affair as admitted, and the investigations as confirmed by the agencies themselves.",
+    "sentence_text": [
+     "Nvidia CEO **Jensen Huang** stepped down on **Nov 12, 2026** amid mounting pressure over his extramarital affairs, according to China Daily HK.",
+     "CFO Colette Kress became interim CEO [C3].",
+     "Silicon UK reported that he resigned after disclosing an affair with a suspected Chinese spy, **Alice Huang** [C8].",
+     "The relationship:** Jensen Huang admitted the relationship [K14].",
+     "In later testimony he said it ran from the second half of 2024 until around early 2026 [C7].",
+     "The spy allegation:** American intelligence officials allege that Alice Huang was a Chinese intelligence asset, according to The New York Times.",
+     "Beijing and the Chinese Embassy in Washington dispute this [K1].",
+     "Jensen Huang said he did not believe she was an intelligence asset [C7].",
+     "Her company:** Alice Huang previously ran Megaspeed, a Singapore firm.",
+     "Silicon UK reported it is Nvidia's largest customer in south-east Asia and is under investigation over whether it diverted chips to China [C8][K13].",
+     "The US Justice and Commerce departments have confirmed they are investigating Megaspeed [K9][K10].",
+     "Megaspeed denies wrongdoing [C2].",
+     "On Nov 23 Nvidia's board voted unanimously to reinstate him.",
+     "It said input from senior levels of the US government made it confident his return posed no national security risk [C5]."
+    ]
+   }
+  },
+  {
+   "id": "q10",
+   "type": "paraphrase",
+   "answer": {
+    "question": "When did American authorities first start looking into the Singapore cloud firm?",
+    "as_of": null,
+    "answer_markdown": "US authorities first started looking into Megaspeed in **2024**. In their joint statement, the Commerce and Justice departments said the Department of Commerce opened an investigation that year into possible export control violations [C1][C2][C3][K4]. They said the probe started after Commerce's proactive monitoring for possible diversion of sensitive semiconductors flagged suspicious activity [C3]. The Straits Times reported it more specifically as **late 2024** [C7].\n\nWhat happened next, according to the statement:\n- **May 2025:** Commerce asked Nvidia for records of its direct and indirect sales to Megaspeed [C3].\n- **June 2025:** Bureau of Industry and Security (BIS) agents, working with Singaporean law enforcement, inspected Megaspeed on site and interviewed CEO Alice Huang [C3].\n- **Afterwards:** The Justice Department took the lead on the criminal investigation [C3][K3].\n\nThe probe became public in October 2025, when news reports said US authorities were investigating Megaspeed [C6].",
+    "citations": [
+     "C1",
+     "C2",
+     "C3",
+     "K4",
+     "C7",
+     "K3",
+     "C6"
+    ],
+    "unknown_citations": [],
+    "used_claim_ids": [
+     "cl_6b842642b955",
+     "cl_0b0616ec5614"
+    ],
+    "path": [
+     "y_667c0ca3dddd",
+     "y_644d7e81635f"
+    ],
+    "abstained": false,
+    "missing": "The sources give 2024 (and \"late 2024\") but no exact month or day when the investigation began.",
+    "sources": {
+     "C1": {
+      "kind": "chunk",
+      "chunk_id": "a_bef3f2e8118b_c000",
+      "article_id": "a_bef3f2e8118b",
+      "start": 0,
+      "end": 1960,
+      "outlet": "TechPowerUp",
+      "published_at": "2026-11-17",
+      "text": "Tuesday, November 17th 2026\n\nThe U.S. Department of Commerce and Department of Justice just issued a rare joint-statement on their ongoing investigation into NVIDIA's dealings with Singapore-based Megaspeed Corporation, a cloud computing firm that had been buying cutting-edge AI GPUs and is alleged to have been involved in the diversion of these GPUs to entities in China, in violation of U.S. expo"
+     },
+     "C2": {
+      "kind": "chunk",
+      "chunk_id": "a_0d9f36e2375c_c000",
+      "article_id": "a_0d9f36e2375c",
+      "start": 0,
+      "end": 1508,
+      "outlet": "OC3D",
+      "published_at": "2026-11-17",
+      "text": "US Departments of Commerce and Justice Issue Joint Statement on Nvidia Megaspeed Investigation\n\nThe US Department of Commerce has been investigating Megaspeed since 2024\n\nThe US Departments of Commerce and Justice have issued a joint statement regarding their investigation into Megaspeed and its alleged smuggling of restricted Nvidia AI hardware. Megaspeed, a Singapore-based cloud computing firm, "
+     },
+     "C3": {
+      "kind": "chunk",
+      "chunk_id": "a_5a2aa455e2ea_c000",
+      "article_id": "a_5a2aa455e2ea",
+      "start": 0,
+      "end": 1685,
+      "outlet": "Business Today Malaysia",
+      "published_at": "2026-11-17",
+      "text": "The United States Department of Commerce and Department of Justice (DOJ) have issued a joint statement clarifying their ongoing investigation into Singapore-based Megaspeed, amid mounting concerns over the suspected diversion of advanced artificial intelligence (AI) semiconductors and Washington’s tightening of technology export controls.\n\nThe rare public disclosure by the two US government depart"
+     },
+     "C6": {
+      "kind": "chunk",
+      "chunk_id": "a_d05efe22784c_c002",
+      "article_id": "a_d05efe22784c",
+      "start": 2524,
+      "end": 4143,
+      "outlet": "straitstimes.com",
+      "published_at": "2026-11-24",
+      "text": "Megaspeed, a cloud computing and AI infrastructure company, came under public scrutiny in October 2025 following reports that the US authorities were investigating whether it had helped Chinese customers obtain advanced Nvidia chips that come under American export controls.\n\nThe controversy deepened following revelations of an affair between Nvidia chief executive Jensen Huang and former Megaspeed"
+     },
+     "C7": {
+      "kind": "chunk",
+      "chunk_id": "a_3c568e0a8e59_c004",
+      "article_id": "a_3c568e0a8e59",
+      "start": 5149,
+      "end": 6745,
+      "outlet": "straitstimes.com",
+      "published_at": "2026-11-24",
+      "text": "Khloe Ng Wei Shi, who served in the role for both firms, has stepped down from the position, according to a company disclosure on ACRA made on Nov 10.\n\nUnder the Companies Act, companies in Singapore are required to have company secretaries, and the position cannot be left vacant for more than six months.\n\nWhy are the US and Singapore probing Megaspeed?\n\nInvestigations into Megaspeed in the US and"
+     },
+     "K3": {
+      "kind": "claim",
+      "claim_id": "cl_0b0616ec5614",
+      "edge_id": "y_644d7e81635f",
+      "text": "Megaspeed International INVESTIGATED_BY US Department of Justice (confirmed_by_party; 10 sources; per Commerce and Justice departments, Department of Commerce and Department of Justice; first reported 2026-11-13)"
+     },
+     "K4": {
+      "kind": "claim",
+      "claim_id": "cl_6b842642b955",
+      "edge_id": "y_667c0ca3dddd",
+      "text": "Megaspeed International INVESTIGATED_BY US Department of Commerce (confirmed_by_party; 9 sources; per Commerce and Justice departments, Department of Commerce and Department of Justice; first reported 2025-10-10)"
+     }
+    },
+    "linked": {
+     "e_7da2b14b8b07": "singapore"
+    }
+   },
+   "judgement": {
+    "sentences": [
+     {
+      "n": 1,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 2,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 3,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 4,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 5,
+      "factual": false,
+      "support": "n/a"
+     },
+     {
+      "n": 6,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 7,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 8,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 9,
+      "factual": true,
+      "support": "yes"
+     }
+    ],
+    "correctness": "correct",
+    "status_ok": true,
+    "note": "The answer gets the main point right: Commerce opened its investigation in 2024, which matches the reference. Sentence 1 has no citation, so it counts as unsupported, but sentence 2 backs up the same claim with C1, C2 and C3. K4 confirms there was an investigation but gives no date. Sentence 4's \"late 2024\" comes straight from C7. The timeline sentences all match C3, and sentence 9 matches C6. The answer calls them \"possible export control violations\" and never presents them as established, so the status wording is fine.",
+    "sentence_text": [
+     "US authorities first started looking into Megaspeed in **2024**.",
+     "In their joint statement, the Commerce and Justice departments said the Department of Commerce opened an investigation that year into possible export control violations [C1][C2][C3][K4].",
+     "They said the probe started after Commerce's proactive monitoring for possible diversion of sensitive semiconductors flagged suspicious activity [C3].",
+     "The Straits Times reported it more specifically as **late 2024** [C7].",
+     "What happened next, according to the statement:",
+     "May 2025:** Commerce asked Nvidia for records of its direct and indirect sales to Megaspeed [C3].",
+     "June 2025:** Bureau of Industry and Security (BIS) agents, working with Singaporean law enforcement, inspected Megaspeed on site and interviewed CEO Alice Huang [C3].",
+     "Afterwards:** The Justice Department took the lead on the criminal investigation [C3][K3].",
+     "The probe became public in October 2025, when news reports said US authorities were investigating Megaspeed [C6]."
+    ]
+   }
+  },
+  {
+   "id": "q11",
+   "type": "paraphrase",
+   "answer": {
+    "question": "What did Singapore's government say about probing the executive's alleged spy ties?",
+    "as_of": null,
+    "answer_markdown": "Singapore's government said it **did not investigate Alice Huang for espionage**, although it did investigate her as part of a separate Megaspeed fraud probe.\n\n- **Oct 30–31, 2026:** The Ministry of Home Affairs (MHA) rejected a WSJ report. That report cited sources saying Singapore officials were concerned about Alice Huang's ties to Jensen Huang and about her allegedly being a Chinese intelligence source. MHA said \"neither the Singapore Government nor its officials said this\" and \"there were no such investigations conducted in respect of Alice Huang.\" [C1][C2]\n- **The police reply to the WSJ:** MHA published the WSJ's question and the government's answer. The Singapore Police Force's Oct 30 reply did not mention Alice Huang or any intelligence concerns. It said only that investigations into Megaspeed were ongoing. [C1][C7]\n- **Nov 12, 2026:** MHA said Police and Customs began an independent investigation into Megaspeed and other companies in February 2025. That probe covered suspected false declarations related to server purchases. MHA said Alice Huang was investigated as part of it but \"neither was she investigated for espionage.\" [C6][K16]\n  - Her passport was taken that year to make sure she attended the investigation. [C6]\n  - By February 2026, authorities found not enough evidence that she committed offences linked to the declarations. However, police assessed that she had knowingly given them inaccurate information to play down her role in Megaspeed. [C6]\n\nFor contrast, US intelligence officials (as reported by The New York Times) allege she was a Chinese intelligence asset. China's embassy in Washington denies this. [K1][C9]",
+    "citations": [
+     "C1",
+     "C2",
+     "C7",
+     "C6",
+     "K16",
+     "K1",
+     "C9"
+    ],
+    "unknown_citations": [],
+    "used_claim_ids": [
+     "cl_57af197077f0",
+     "cl_efb3d3310851"
+    ],
+    "path": [
+     "y_193c28a3b3f1",
+     "y_d48b507b8df7"
+    ],
+    "abstained": false,
+    "missing": null,
+    "sources": {
+     "C1": {
+      "kind": "chunk",
+      "chunk_id": "a_53a5c8a3f0ae_c000",
+      "article_id": "a_53a5c8a3f0ae",
+      "start": 0,
+      "end": 1631,
+      "outlet": "Singapore Police Force",
+      "published_at": "2026-10-30",
+      "text": "1. We refer to the Wall Street Journal (WSJ) article “Chinese Executive Close to Nvidia CEO Suspected of Giving China Information” dated 30 Oct 2026.\n\n2. The WSJ article cites sources that Singapore officials were concerned with Alice Huang’s close ties to Nvidia Chief Executive Jensen Huang or her being an alleged Chinese intelligence source, and had separately investigated her ties to China.\n\n3."
+     },
+     "C2": {
+      "kind": "chunk",
+      "chunk_id": "a_2a1fd4dfd7a0_c000",
+      "article_id": "a_2a1fd4dfd7a0",
+      "start": 0,
+      "end": 1443,
+      "outlet": "The Independent Singapore",
+      "published_at": "2026-10-31",
+      "text": "MHA rejects report on Megaspeed-linked executive, says Singapore never investigated her alleged China intelligence ties\n\nSINGAPORE: The Ministry of Home Affairs (MHA) has rejected a Wall Street Journal (WSJ) report citing sources who said Singapore officials had concerns about, and had investigated, a businesswoman linked to Singapore-based data centre company Megaspeed.\n\nThe WSJ article, titled “"
+     },
+     "C6": {
+      "kind": "chunk",
+      "chunk_id": "a_1984e73dbc34_c000",
+      "article_id": "a_1984e73dbc34",
+      "start": 0,
+      "end": 1504,
+      "outlet": "The Independent Singapore",
+      "published_at": "2026-11-12",
+      "text": "Singapore received limited US assistance in securing Supermicro's cooperation in Alice Huang, Megaspeed probe, says MHA\n\nSINGAPORE: On Thursday (Nov 12), Singapore’s Ministry of Home Affairs issued a statement about investigations into Alice Huang, whom United States authorities reportedly suspect may be a spy for Beijing and who had been in a relationship with Nvidia chief Jensen Huang, and Megas"
+     },
+     "C7": {
+      "kind": "chunk",
+      "chunk_id": "a_2a1fd4dfd7a0_c001",
+      "article_id": "a_2a1fd4dfd7a0",
+      "start": 1058,
+      "end": 2641,
+      "outlet": "The Independent Singapore",
+      "published_at": "2026-10-31",
+      "text": "The WSJ asked the Singapore embassy to comment on information that Singapore’s intelligence agency suspected Alice Huang, also known as Huang Le, of being an asset of China’s Ministry of State Security, and that Singapore authorities had questioned her in 2025 and released her. It also asked about the scope and status of any investigation into Megaspeed and its affiliated companies.\n\nThe Singapore"
+     },
+     "C9": {
+      "kind": "chunk",
+      "chunk_id": "a_aa1627d20a5f_c000",
+      "article_id": "a_aa1627d20a5f",
+      "start": 0,
+      "end": 1661,
+      "outlet": "TweakTown",
+      "published_at": "2026-10-30",
+      "text": "NVIDIA is pushing back against a New York Times report that US intelligence agencies believe a businesswoman close to CEO Jensen Huang was a Chinese intelligence asset.\n\nGo ad-free with SupporterSee plans and prices\n\nAccording to the Times, citing people briefed on the surveillance, Alice Huang (also known as Huang Le, and no relation to Jensen) is an executive at Megaspeed, a Singapore-based clou"
+     },
+     "K1": {
+      "kind": "claim",
+      "claim_id": "cl_efb3d3310851",
+      "edge_id": "y_d48b507b8df7",
+      "text": "Alice Huang ALLEGED_INTELLIGENCE_ASSET_OF Chinese intelligence services (alleged_by_officials; 12 sources; per Al Jazeera, American intelligence officials (per The New York Times); first reported 2026-10-01; disputed by Beijing, Chinese Embassy in Washington, Chinese embassy in Washington)"
+     },
+     "K16": {
+      "kind": "claim",
+      "claim_id": "cl_57af197077f0",
+      "edge_id": "y_193c28a3b3f1",
+      "text": "Alice Huang INVESTIGATED_BY Singapore Police Force (confirmed_by_party; 6 sources; per Ministry of Home Affairs, Singapore Ministry of Home Affairs; first reported 2026-11-12)"
+     }
+    },
+    "linked": {
+     "e_7da2b14b8b07": "singapore"
+    }
+   },
+   "judgement": {
+    "sentences": [
+     {
+      "n": 1,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 2,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 3,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 4,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 5,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 6,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 7,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 8,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 9,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 10,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 11,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 12,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 13,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 14,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 15,
+      "factual": true,
+      "support": "yes"
+     }
+    ],
+    "correctness": "correct",
+    "status_ok": true,
+    "note": "The answer gets the reference's main point: MHA said on Oct 31 that it had not investigated her alleged intelligence ties (C1, C2). It also adds the Nov 12 statement that she was not investigated for espionage (C6). Several sentences have no citations, so they count as unsupported (1–3, 5, 6, 8, 9, 12, 14). All of that content does appear in the blocks cited elsewhere in the answer. The spy-asset claim is presented as an allegation by US officials and is paired with China's denial. No allegation is stated as established fact.",
+    "sentence_text": [
+     "Singapore's government said it **did not investigate Alice Huang for espionage**, although it did investigate her as part of a separate Megaspeed fraud probe.",
+     "Oct 30–31, 2026:** The Ministry of Home Affairs (MHA) rejected a WSJ report.",
+     "That report cited sources saying Singapore officials were concerned about Alice Huang's ties to Jensen Huang and about her allegedly being a Chinese intelligence source.",
+     "MHA said \"neither the Singapore Government nor its officials said this\" and \"there were no such investigations conducted in respect of Alice Huang.\" [C1][C2]",
+     "The police reply to the WSJ:** MHA published the WSJ's question and the government's answer.",
+     "The Singapore Police Force's Oct 30 reply did not mention Alice Huang or any intelligence concerns.",
+     "It said only that investigations into Megaspeed were ongoing. [C1][C7]",
+     "Nov 12, 2026:** MHA said Police and Customs began an independent investigation into Megaspeed and other companies in February 2025.",
+     "That probe covered suspected false declarations related to server purchases.",
+     "MHA said Alice Huang was investigated as part of it but \"neither was she investigated for espionage.\" [C6][K16]",
+     "Her passport was taken that year to make sure she attended the investigation. [C6]",
+     "By February 2026, authorities found not enough evidence that she committed offences linked to the declarations.",
+     "However, police assessed that she had knowingly given them inaccurate information to play down her role in Megaspeed. [C6]",
+     "For contrast, US intelligence officials (as reported by The New York Times) allege she was a Chinese intelligence asset.",
+     "China's embassy in Washington denies this. [K1][C9]"
+    ]
+   }
+  },
+  {
+   "id": "q12",
+   "type": "paraphrase",
+   "answer": {
+    "question": "How did the board explain bringing its CEO back?",
+    "as_of": null,
+    "answer_markdown": "Nvidia announced on November 23, 2026 that its board had voted unanimously to reinstate Jensen Huang as president, CEO and board member. The board said it made the decision after a series of discussions and meetings with him, which left it satisfied with his candor and his ability to lead the company [C7][C5].\n\nThe board gave these reasons:\n- **National security:** The board said it had received input from senior levels of the US government. Based on that input, it said it was confident that Huang's return posed no national security risk [C7][C8].\n- **Best interests:** Board chair Harvey C. Jones said the board believes \"Jensen is the right person to lead NVIDIA\" and that reinstating him is \"in the best interests of our stockholders, employees, partners, and customers.\" He added that the board has \"every confidence in Jensen\" [C7][C10].\n\nOther sources gave more background:\n- The New York Times, citing unnamed sources, reported that the administration privately assured the board that Huang was not facing criminal charges and was not considered a national security risk [C3].\n- President Trump took credit for the decision, saying \"The board decided to do what we wanted them to do\" [C2].\n- Six days before the reinstatement, the board had ruled out his return [C10].\n- Nvidia's independent investigation into reports that Huang had been targeted by foreign intelligence will continue [C8].",
+    "citations": [
+     "C7",
+     "C5",
+     "C8",
+     "C10",
+     "C3",
+     "C2"
+    ],
+    "unknown_citations": [],
+    "used_claim_ids": [],
+    "path": [],
+    "abstained": false,
+    "missing": null,
+    "sources": {
+     "C2": {
+      "kind": "chunk",
+      "chunk_id": "a_2a0a5f0c82cb_c000",
+      "article_id": "a_2a0a5f0c82cb",
+      "start": 0,
+      "end": 1358,
+      "outlet": "FOX5 Vegas",
+      "published_at": "2026-11-23",
+      "text": "(AP) - In a surprise move, Nvidia’s board on Monday reinstated CEO Jensen Huang, apparently at the behest of President Donald Trump, just days after rejecting Huang’s offer to return to the chipmaker where he was a leading evangelist for artificial intelligence.\n\nThe sudden reversal was the latest twist in the fallout from Huang’s admission that he had an affair with a woman suspected of being a C"
+     },
+     "C3": {
+      "kind": "chunk",
+      "chunk_id": "a_c1dff556b90d_c000",
+      "article_id": "a_c1dff556b90d",
+      "start": 0,
+      "end": 1315,
+      "outlet": "Silicon UK",
+      "published_at": "2026-11-23",
+      "text": "Nvidia’s board has unanimously voted to reinstate co-founder Jensen Huang as its president and chief executive, less than two weeks after Huang resigned amid his disclosure of an affair with a suspected Chinese spy.\n\nThe move came after the US administration, to which Huang is closely allied, privately assured the board that Huang wasn’t facing criminal charges and wasn’t considered to pose a risk"
+     },
+     "C5": {
+      "kind": "chunk",
+      "chunk_id": "a_6cadc0d08c9a_c000",
+      "article_id": "a_6cadc0d08c9a",
+      "start": 0,
+      "end": 1497,
+      "outlet": "China Daily HK",
+      "published_at": "2026-11-24",
+      "text": "SAN FRANCISCO – US chipmaker Nvidia announced Monday that Jensen Huang has been reinstated as the company's president and chief executive officer, as well as a member of its board of directors, with immediate effect.\n\nIn a statement, Nvidia said its board voted unanimously to reinstate Huang following a series of discussions and meetings with him. The board said it was satisfied with Huang's cando"
+     },
+     "C7": {
+      "kind": "chunk",
+      "chunk_id": "a_2689493dab3f_c000",
+      "article_id": "a_2689493dab3f",
+      "start": 0,
+      "end": 1284,
+      "outlet": "Nvidia (SEC 8-K exhibit)",
+      "published_at": "2026-11-23",
+      "text": "NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director\n\nSANTA CLARA, Calif.—November 23, 2026—NVIDIA (NASDAQ: NVDA) today announced that effective immediately, Jensen Huang has been reinstated as President and Chief Executive Officer, and as a member of the Board. The Board of Directors voted unanimously to reinstate Mr. Huang following a series of discussions and meetings with "
+     },
+     "C8": {
+      "kind": "chunk",
+      "chunk_id": "a_d05efe22784c_c002",
+      "article_id": "a_d05efe22784c",
+      "start": 2524,
+      "end": 4143,
+      "outlet": "straitstimes.com",
+      "published_at": "2026-11-24",
+      "text": "Megaspeed, a cloud computing and AI infrastructure company, came under public scrutiny in October 2025 following reports that the US authorities were investigating whether it had helped Chinese customers obtain advanced Nvidia chips that come under American export controls.\n\nThe controversy deepened following revelations of an affair between Nvidia chief executive Jensen Huang and former Megaspeed"
+     },
+     "C10": {
+      "kind": "chunk",
+      "chunk_id": "a_b916863e6dd8_c000",
+      "article_id": "a_b916863e6dd8",
+      "start": 0,
+      "end": 1330,
+      "outlet": "The Next Web",
+      "published_at": "2026-11-23",
+      "text": "Jensen Huang is back as Nvidia’s president and chief executive, and as a member of its board, less than two weeks after he resigned from the company. The change is effective immediately, Nvidia announced on Monday.\n\nThe board voted unanimously to reinstate him after a series of discussions and meetings with Huang. Those talks left the board satisfied with his candour and his ability to lead Nvidia"
+     }
+    },
+    "linked": {}
+   },
+   "judgement": {
+    "sentences": [
+     {
+      "n": 1,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 2,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 3,
+      "factual": false,
+      "support": "n/a"
+     },
+     {
+      "n": 4,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 5,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 6,
+      "factual": false,
+      "support": "n/a"
+     },
+     {
+      "n": 7,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 8,
+      "factual": false,
+      "support": "n/a"
+     },
+     {
+      "n": 9,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 10,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 11,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 12,
+      "factual": true,
+      "support": "yes"
+     }
+    ],
+    "correctness": "correct",
+    "status_ok": true,
+    "note": "The answer covers all three points in the reference: the board was satisfied with Huang's candour and ability to lead, input from the US government gave it confidence there was no national-security risk, and the investigation continues. Sentences 1 and 4 have no citations, but the cited blocks do support what they say (C7 covers both). Sentence 6 is a fragment left over from a bad sentence split, so I treated it as framing. The NYT claim about private assurances is correctly attributed as reported and sourced to unnamed people. The answer also gets the status words right: it never says Huang was charged and keeps the spying suspicion attributed.",
+    "sentence_text": [
+     "Nvidia announced on November 23, 2026 that its board had voted unanimously to reinstate Jensen Huang as president, CEO and board member.",
+     "The board said it made the decision after a series of discussions and meetings with him, which left it satisfied with his candor and his ability to lead the company [C7][C5].",
+     "The board gave these reasons:",
+     "National security:** The board said it had received input from senior levels of the US government.",
+     "Based on that input, it said it was confident that Huang's return posed no national security risk [C7][C8].",
+     "Best interests:** Board chair Harvey C.",
+     "Jones said the board believes \"Jensen is the right person to lead NVIDIA\" and that reinstating him is \"in the best interests of our stockholders, employees, partners, and customers.\" He added that the board has \"every confidence in Jensen\" [C7][C10].",
+     "Other sources gave more background:",
+     "The New York Times, citing unnamed sources, reported that the administration privately assured the board that Huang was not facing criminal charges and was not considered a national security risk [C3].",
+     "President Trump took credit for the decision, saying \"The board decided to do what we wanted them to do\" [C2].",
+     "Six days before the reinstatement, the board had ruled out his return [C10].",
+     "Nvidia's independent investigation into reports that Huang had been targeted by foreign intelligence will continue [C8]."
+    ]
+   }
+  },
+  {
+   "id": "q13",
+   "type": "multi_hop",
+   "answer": {
+    "question": "What links the Super Micro indictment to Alice Huang?",
+    "as_of": null,
+    "answer_markdown": "The sources link the two through **Megaspeed**. None of them says Alice Huang is named or charged in the Super Micro case.\n\n- **The Super Micro case:** Prosecutors charged Super Micro cofounder Yih-Shyan \"Wally\" Liaw, Ruei-Tsang \"Steven\" Chang and Ting-Wei Sun in *United States v. Liaw, et al.* [K5][K9][K20]. They allege the three diverted servers containing Nvidia chips to China [C10][K25]. Liaw has pleaded not guilty [C7]. Sun has pleaded guilty, per the DOJ [K29].\n- **The superseding indictment brings in Megaspeed:** In December 2026, the DOJ added Shuwei \"Sam\" Shao to the same case [K13]. Prosecutors allege he worked with Liaw and Chang and financed servers with Nvidia GPUs \"for Megaspeed and its customers\" [C3][K12]. Fortune reported that this indictment appears to tie the earlier smuggling charges to Megaspeed [C3][C9]. Megaspeed previously denied any wrongdoing [C1]. Supermicro said Megaspeed failed its compliance checks, was blocked in February 2025 and was \"never a customer or end user\" [C9][K27].\n- **Megaspeed to Alice Huang:** Alice Huang is a former Megaspeed executive, which is confirmed [K11][C2].\n- **Alice Huang's further ties:** Jensen Huang admitted to an affair with her [K26][C9]. American intelligence officials, as reported by The New York Times, allege she was connected to Chinese intelligence [K15]. Beijing and the Chinese Embassy in Washington dispute that [K15].\n\nFortune noted that the charges do not accuse Nvidia or Jensen Huang of being directly involved in the alleged scheme [C9].",
+    "citations": [
+     "K5",
+     "K9",
+     "K20",
+     "C10",
+     "K25",
+     "C7",
+     "K29",
+     "K13",
+     "C3",
+     "K12",
+     "C9",
+     "C1",
+     "K27",
+     "K11",
+     "C2",
+     "K26",
+     "K15"
+    ],
+    "unknown_citations": [],
+    "used_claim_ids": [
+     "cl_6acc61c0fc9c",
+     "cl_668b01ea0862",
+     "cl_7dfdb1b7cc02",
+     "cl_ab00448aa1a8",
+     "cl_98ceaec8395f",
+     "cl_d579dbac2b64",
+     "cl_928ec9783079",
+     "cl_0df361eb6531",
+     "cl_63d833accad3",
+     "cl_cbbe694f322c",
+     "cl_efb3d3310851"
+    ],
+    "path": [
+     "y_58492bb6f558",
+     "y_ec38fe2b4803",
+     "y_12c70dddb11c",
+     "y_07ce8ddc363c",
+     "y_b40c6e5a6866"
+    ],
+    "abstained": false,
+    "missing": "No source says Alice Huang is named, charged or personally accused in the Super Micro indictment. The only link is that she used to be a Megaspeed executive.",
+    "sources": {
+     "C1": {
+      "kind": "chunk",
+      "chunk_id": "a_3e786ee96bd1_c000",
+      "article_id": "a_3e786ee96bd1",
+      "start": 0,
+      "end": 1643,
+      "outlet": "TweakTown",
+      "published_at": "2026-12-09",
+      "text": "According to a New York Times report citing U.S. officials familiar with intelligence assessments, several current and former executives at Singapore-based MegaSpeed maintained contact with China's Ministry of State Security.\n\nGo ad-free with SupporterSee plans and prices\n\nThat reporting goes beyond the earlier focus on Alice Huang, the former MegaSpeed executive whose relationship with NVIDIA CEO"
+     },
+     "C2": {
+      "kind": "chunk",
+      "chunk_id": "a_73531dc75cf4_c001",
+      "article_id": "a_73531dc75cf4",
+      "start": 1256,
+      "end": 1961,
+      "outlet": "Al Jazeera",
+      "published_at": "2026-12-08",
+      "text": "The announcement is the firmest allegation yet from the US government that Megaspeed, a tech firm previously helmed by Alice Huang, a businesswoman who had an affair with Nvidia CEO Jensen Huang, sought to send AI chips to China.\n\nAlice Huang’s reported connections with Chinese intelligence services are the subject of ongoing debate.\n\nThe allegations rippled across the US tech sector, prompting ac"
+     },
+     "C3": {
+      "kind": "chunk",
+      "chunk_id": "a_8d3e0ee78bb7_c000",
+      "article_id": "a_8d3e0ee78bb7",
+      "start": 0,
+      "end": 1448,
+      "outlet": "Fortune",
+      "published_at": "2026-12-08",
+      "text": "The U.S. Department of Justice charged three people Tuesday in an alleged scheme to smuggle Nvidia chips to China on behalf of Megaspeed and its customers.\n\nThe indictment appears to mark the first time that Megaspeed, the Singapore-based company whose former executive was involved in a romantic relationship with Nvidia CEO Jensen Huang, has been officially linked to allegations of chip smuggling "
+     },
+     "C7": {
+      "kind": "chunk",
+      "chunk_id": "a_c97f47e953c5_c003",
+      "article_id": "a_c97f47e953c5",
+      "start": 2917,
+      "end": 4594,
+      "outlet": "Fortune",
+      "published_at": "2026-05-13",
+      "text": "In July 2025, Cadence Design Systems agreed to pay $95 million to the BIS and in fines and forfeitures to the Department of Justice. In a plea agreement, the company admitted that employees transferred highly sensitive chip design technology to a university in China that the U.S. believes uses the U.S.-made tech to build supercomputers that support nuclear explosive and military simulation activit"
+     },
+     "C9": {
+      "kind": "chunk",
+      "chunk_id": "a_8d3e0ee78bb7_c001",
+      "article_id": "a_8d3e0ee78bb7",
+      "start": 1085,
+      "end": 2710,
+      "outlet": "Fortune",
+      "published_at": "2026-12-08",
+      "text": "Earlier this year, the DOJ charged Liaw and two other individuals with participating in a scheme to smuggle Super Micro servers containing Nvidia chips to China. Tuesday’s indictment appears to connect the previous smuggling charges to Megaspeed. The indictment does not mention Super Micro by name, but refers to a publicly traded U.S.-based server manufacturer.\n\nSupermicro issued a statement on Tu"
+     },
+     "C10": {
+      "kind": "chunk",
+      "chunk_id": "a_c47afd65be77_c000",
+      "article_id": "a_c47afd65be77",
+      "start": 0,
+      "end": 1339,
+      "outlet": "Good Morning America (ABC)",
+      "published_at": "2026-03-20",
+      "text": "One of the founders of a company that makes high-performance computer servers used for artificial intelligence conspired to divert billions of dollars' worth of that equipment to China, in violation of U.S. export controls, federal prosecutors in New York said Thursday.\n\nThe company co-founder Yih-Shyan \"Wally\" Liaw, also served as the senior vice president of business development at Supermicro. L"
+     },
+     "K5": {
+      "kind": "claim",
+      "claim_id": "cl_6acc61c0fc9c",
+      "edge_id": "y_58492bb6f558",
+      "text": "Yih-Shyan Liaw CHARGED_IN United States v. Liaw, et al. (charged; 4 sources; per U.S. Attorney's Office for the Southern District of New York, US Department of Justice; first reported 2026-03-19)"
+     },
+     "K9": {
+      "kind": "claim",
+      "claim_id": "cl_668b01ea0862",
+      "edge_id": "y_ec38fe2b4803",
+      "text": "Ruei-Tsang Chang CHARGED_IN United States v. Liaw, et al. (charged; 4 sources; per U.S. Attorney's Office for the Southern District of New York, US Department of Justice; first reported 2026-03-19)"
+     },
+     "K11": {
+      "kind": "claim",
+      "claim_id": "cl_63d833accad3",
+      "edge_id": "y_b40c6e5a6866",
+      "text": "Alice Huang EXECUTIVE_OF [former] Megaspeed International (confirmed_by_party; 18 sources; per Al Jazeera, Associated Press; first reported 2025-10-10)"
+     },
+     "K12": {
+      "kind": "claim",
+      "claim_id": "cl_928ec9783079",
+      "edge_id": "y_07ce8ddc363c",
+      "text": "Shuwei Shao ACTED_FOR Megaspeed International (charged; 5 sources; per Attorney General Todd Blanche, Roman Rozhavsky, FBI; first reported 2026-12-08)"
+     },
+     "K13": {
+      "kind": "claim",
+      "claim_id": "cl_d579dbac2b64",
+      "edge_id": "y_12c70dddb11c",
+      "text": "Shuwei Shao CHARGED_IN United States v. Liaw, et al. (charged; 5 sources; per Roman Rozhavsky, FBI, U.S. Attorney Jamie McDonald; first reported 2026-12-08)"
+     },
+     "K15": {
+      "kind": "claim",
+      "claim_id": "cl_efb3d3310851",
+      "edge_id": "y_d48b507b8df7",
+      "text": "Alice Huang ALLEGED_INTELLIGENCE_ASSET_OF Chinese intelligence services (alleged_by_officials; 12 sources; per Al Jazeera, American intelligence officials (per The New York Times); first reported 2026-10-01; disputed by Beijing, Chinese Embassy in Washington, Chinese embassy in Washington)"
+     },
+     "K20": {
+      "kind": "claim",
+      "claim_id": "cl_7dfdb1b7cc02",
+      "edge_id": "y_5a33665e8ef2",
+      "text": "Ting-Wei Sun CHARGED_IN United States v. Liaw, et al. (charged; 4 sources; per U.S. Attorney's Office for the Southern District of New York, US Department of Justice; first reported 2026-03-19)"
+     },
+     "K25": {
+      "kind": "claim",
+      "claim_id": "cl_ab00448aa1a8",
+      "edge_id": "y_aff4d66f2ff5",
+      "text": "Yih-Shyan Liaw DIVERTED_TO China (charged; 4 sources; per DOJ, FBI Assistant Director in Charge James C. Barnacle, Jr; first reported 2026-03-19)"
+     },
+     "K26": {
+      "kind": "claim",
+      "claim_id": "cl_cbbe694f322c",
+      "edge_id": "y_1d40e692f368",
+      "text": "Jensen Huang PERSONAL_RELATIONSHIP_WITH Alice Huang (admitted; 5 sources; per Jensen Huang, Jensen Huang (per Fortune); first reported 2026-11-17)"
+     },
+     "K27": {
+      "kind": "claim",
+      "claim_id": "cl_0df361eb6531",
+      "edge_id": null,
+      "text": "Megaspeed International CUSTOMER_OF Super Micro Computer (no supporting source; denial only; 0 sources; disputed by Supermicro)"
+     },
+     "K29": {
+      "kind": "claim",
+      "claim_id": "cl_98ceaec8395f",
+      "edge_id": "y_1efee8983d52",
+      "text": "Ting-Wei Sun PLEADED_GUILTY_IN United States v. Liaw, et al. (pleaded_guilty; 1 source; per US Department of Justice; first reported 2026-12-08)"
+     }
+    },
+    "linked": {
+     "e_a7c98465e4a2": "super micro",
+     "e_89423fa1a0c6": "alice huang",
+     "e_fa44edeb25bf": "indictment"
+    }
+   },
+   "judgement": {
+    "sentences": [
+     {
+      "n": 1,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 2,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 3,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 4,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 5,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 6,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 7,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 8,
+      "factual": true,
+      "support": "partial"
+     },
+     {
+      "n": 9,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 10,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 11,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 12,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 13,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 14,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 15,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 16,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 17,
+      "factual": true,
+      "support": "yes"
+     }
+    ],
+    "correctness": "correct",
+    "status_ok": true,
+    "note": "Correct: the answer makes the reference's link. Shao allegedly diverted servers on behalf of Megaspeed, and Alice Huang is a former Megaspeed executive. Status wording is handled properly throughout: Liaw's not-guilty plea, Sun's guilty plea, the intelligence-asset claim given as alleged by officials and disputed by Beijing, and Jensen Huang's admitted affair. Citation problems: sentences 1–3 carry no citations, including the charges framing in sentence 3, which K5/K9/K20 in sentence 4 would cover. Sentence 8 is only partly supported: K13 backs Shao being charged in the same case in December 2026, but not the 'superseding indictment brings in Megaspeed' framing, which only C3 and C1 support.",
+    "sentence_text": [
+     "The sources link the two through **Megaspeed**.",
+     "None of them says Alice Huang is named or charged in the Super Micro case.",
+     "The Super Micro case:** Prosecutors charged Super Micro cofounder Yih-Shyan \"Wally\" Liaw, Ruei-Tsang \"Steven\" Chang and Ting-Wei Sun in *United States v.",
+     "Liaw, et al.* [K5][K9][K20].",
+     "They allege the three diverted servers containing Nvidia chips to China [C10][K25].",
+     "Liaw has pleaded not guilty [C7].",
+     "Sun has pleaded guilty, per the DOJ [K29].",
+     "The superseding indictment brings in Megaspeed:** In December 2026, the DOJ added Shuwei \"Sam\" Shao to the same case [K13].",
+     "Prosecutors allege he worked with Liaw and Chang and financed servers with Nvidia GPUs \"for Megaspeed and its customers\" [C3][K12].",
+     "Fortune reported that this indictment appears to tie the earlier smuggling charges to Megaspeed [C3][C9].",
+     "Megaspeed previously denied any wrongdoing [C1].",
+     "Supermicro said Megaspeed failed its compliance checks, was blocked in February 2025 and was \"never a customer or end user\" [C9][K27].",
+     "Megaspeed to Alice Huang:** Alice Huang is a former Megaspeed executive, which is confirmed [K11][C2].",
+     "Alice Huang's further ties:** Jensen Huang admitted to an affair with her [K26][C9].",
+     "American intelligence officials, as reported by The New York Times, allege she was connected to Chinese intelligence [K15].",
+     "Beijing and the Chinese Embassy in Washington dispute that [K15].",
+     "Fortune noted that the charges do not accuse Nvidia or Jensen Huang of being directly involved in the alleged scheme [C9]."
+    ]
+   }
+  },
+  {
+   "id": "q14",
+   "type": "multi_hop",
+   "answer": {
+    "question": "How is Jensen Huang connected to Sam Shao?",
+    "as_of": null,
+    "answer_markdown": "The sources show no direct link between Jensen Huang and Sam Shao. They are connected only indirectly, through Nvidia and Megaspeed:\n\n- **Jensen Huang → Nvidia:** Nvidia confirmed that Huang is its CEO [K8]. Al Jazeera reported that he resigned at first but was quickly reinstated [C8].\n- **Nvidia → Megaspeed:** Jensen Huang and CNBC confirmed that Megaspeed is an Nvidia customer [K15]. Nvidia's spokesperson said that \"Megaspeed has been no different than many other regional cloud customers\" [C2].\n- **Jensen Huang → Alice Huang → Megaspeed (a second route):** Jensen Huang admitted an affair with Alice Huang [K5][C7]. She is a former Megaspeed executive [K3]. American intelligence officials allege she is a Chinese intelligence asset, which Beijing and the Chinese Embassy deny [K22]. Jensen Huang said he did not give her confidential information [C1].\n- **Megaspeed → Shao:** Prosecutors charged Shuwei \"Sam\" Shao with acting for Megaspeed [K4]. According to the U.S. Justice Department (DOJ), he financed servers containing Nvidia GPUs for Megaspeed and its customers and coordinated their shipment on to China [C5]. Prosecutors put the equipment at about $2.5 billion [K26][C3]. The indictment alleges that Shao conspired with Super Micro cofounder Wally Liaw and Steven Chang [C5].\n\nAll of these are charges, and the defendants are presumed innocent. Megaspeed has denied any wrongdoing [C3]. Jensen Huang said that, as far as he knows, Megaspeed did not divert chips to China [C1][K23]. No source alleges that Jensen Huang took part in Shao's alleged scheme. U.S. officials reportedly believed he did not know about Alice Huang's suspected activities [C2].",
+    "citations": [
+     "K8",
+     "C8",
+     "K15",
+     "C2",
+     "K5",
+     "C7",
+     "K3",
+     "K22",
+     "C1",
+     "K4",
+     "C5",
+     "K26",
+     "C3",
+     "K23"
+    ],
+    "unknown_citations": [],
+    "used_claim_ids": [
+     "cl_d4e1ac6c4cbf",
+     "cl_ced76760bc8b",
+     "cl_cbbe694f322c",
+     "cl_63d833accad3",
+     "cl_efb3d3310851",
+     "cl_928ec9783079",
+     "cl_18c71afc46d3",
+     "cl_5fd71d2f229d"
+    ],
+    "path": [
+     "y_43da435c9c35",
+     "y_e35823209902",
+     "y_1d40e692f368",
+     "y_b40c6e5a6866",
+     "y_07ce8ddc363c"
+    ],
+    "abstained": false,
+    "missing": "No source reports any direct contact or dealings between Jensen Huang and Sam Shao.",
+    "sources": {
+     "C1": {
+      "kind": "chunk",
+      "chunk_id": "a_92baa806f68c_c001",
+      "article_id": "a_92baa806f68c",
+      "start": 806,
+      "end": 2599,
+      "outlet": "XenoSpectrum",
+      "published_at": "2026-12-10",
+      "text": "In the statement, Huang set out his understanding of events in four points. First, he said Nvidia has complied with applicable export control and national security laws. Second, he said that when deciding whether to make a sale, the company has never sold controlled chips to a customer it had determined was already diverting chips to China or was likely to do so. Third, he said that, as far as he "
+     },
+     "C2": {
+      "kind": "chunk",
+      "chunk_id": "a_d535050c86db_c001",
+      "article_id": "a_d535050c86db",
+      "start": 1328,
+      "end": 2757,
+      "outlet": "Tom's Guide",
+      "published_at": "2026-10-29",
+      "text": "At the center of the investigation is Alice Huang, also known as Huang Le, a Chinese businesswoman and senior executive at Megaspeed, a Singapore-based data center company.\n\nAccording to the Times, U.S. intelligence agencies were already monitoring Huang because they feared Megaspeed was helping Chinese companies access advanced Nvidia chips despite American export restrictions.\n\nSign up to the To"
+     },
+     "C3": {
+      "kind": "chunk",
+      "chunk_id": "a_3e786ee96bd1_c000",
+      "article_id": "a_3e786ee96bd1",
+      "start": 0,
+      "end": 1643,
+      "outlet": "TweakTown",
+      "published_at": "2026-12-09",
+      "text": "According to a New York Times report citing U.S. officials familiar with intelligence assessments, several current and former executives at Singapore-based MegaSpeed maintained contact with China's Ministry of State Security.\n\nGo ad-free with SupporterSee plans and prices\n\nThat reporting goes beyond the earlier focus on Alice Huang, the former MegaSpeed executive whose relationship with NVIDIA CEO"
+     },
+     "C5": {
+      "kind": "chunk",
+      "chunk_id": "a_8d3e0ee78bb7_c000",
+      "article_id": "a_8d3e0ee78bb7",
+      "start": 0,
+      "end": 1448,
+      "outlet": "Fortune",
+      "published_at": "2026-12-08",
+      "text": "The U.S. Department of Justice charged three people Tuesday in an alleged scheme to smuggle Nvidia chips to China on behalf of Megaspeed and its customers.\n\nThe indictment appears to mark the first time that Megaspeed, the Singapore-based company whose former executive was involved in a romantic relationship with Nvidia CEO Jensen Huang, has been officially linked to allegations of chip smuggling "
+     },
+     "C7": {
+      "kind": "chunk",
+      "chunk_id": "a_f3daa619d956_c001",
+      "article_id": "a_f3daa619d956",
+      "start": 983,
+      "end": 2240,
+      "outlet": "cnbc.com",
+      "published_at": "2026-12-02",
+      "text": "Mast said that when Huang was asked about his relationship with Megaspeed executive Alice Huang, who is suspected of being a spy for China, \"The most frequent phrase that we heard over and over and over again was either 'I do not recall or I don't know.' 'I don't recall. I don't know.' 'I don't recall. I don't know.'\"\n\nDuring his testimony, Jensen Huang admitted he had an extramarital affair with "
+     },
+     "C8": {
+      "kind": "chunk",
+      "chunk_id": "a_73531dc75cf4_c001",
+      "article_id": "a_73531dc75cf4",
+      "start": 1256,
+      "end": 1961,
+      "outlet": "Al Jazeera",
+      "published_at": "2026-12-08",
+      "text": "The announcement is the firmest allegation yet from the US government that Megaspeed, a tech firm previously helmed by Alice Huang, a businesswoman who had an affair with Nvidia CEO Jensen Huang, sought to send AI chips to China.\n\nAlice Huang’s reported connections with Chinese intelligence services are the subject of ongoing debate.\n\nThe allegations rippled across the US tech sector, prompting ac"
+     },
+     "K3": {
+      "kind": "claim",
+      "claim_id": "cl_63d833accad3",
+      "edge_id": "y_b40c6e5a6866",
+      "text": "Alice Huang EXECUTIVE_OF [former] Megaspeed International (confirmed_by_party; 18 sources; per Al Jazeera, Associated Press; first reported 2025-10-10)"
+     },
+     "K4": {
+      "kind": "claim",
+      "claim_id": "cl_928ec9783079",
+      "edge_id": "y_07ce8ddc363c",
+      "text": "Shuwei Shao ACTED_FOR Megaspeed International (charged; 5 sources; per Attorney General Todd Blanche, Roman Rozhavsky, FBI; first reported 2026-12-08)"
+     },
+     "K5": {
+      "kind": "claim",
+      "claim_id": "cl_cbbe694f322c",
+      "edge_id": "y_1d40e692f368",
+      "text": "Jensen Huang PERSONAL_RELATIONSHIP_WITH Alice Huang (admitted; 5 sources; per Jensen Huang, Jensen Huang (per Fortune); first reported 2026-11-17)"
+     },
+     "K8": {
+      "kind": "claim",
+      "claim_id": "cl_d4e1ac6c4cbf",
+      "edge_id": "y_43da435c9c35",
+      "text": "Jensen Huang EXECUTIVE_OF Nvidia (confirmed_by_party; 11 sources; per AP, Al Jazeera; first reported 2025-08-06)"
+     },
+     "K15": {
+      "kind": "claim",
+      "claim_id": "cl_ced76760bc8b",
+      "edge_id": "y_e35823209902",
+      "text": "Megaspeed International CUSTOMER_OF Nvidia (confirmed_by_party; 10 sources; per CNBC, Jensen Huang; first reported 2026-10-30)"
+     },
+     "K22": {
+      "kind": "claim",
+      "claim_id": "cl_efb3d3310851",
+      "edge_id": "y_d48b507b8df7",
+      "text": "Alice Huang ALLEGED_INTELLIGENCE_ASSET_OF Chinese intelligence services (alleged_by_officials; 12 sources; per Al Jazeera, American intelligence officials (per The New York Times); first reported 2026-10-01; disputed by Beijing, Chinese Embassy in Washington, Chinese embassy in Washington)"
+     },
+     "K23": {
+      "kind": "claim",
+      "claim_id": "cl_5fd71d2f229d",
+      "edge_id": "y_aab2227aff2c",
+      "text": "Megaspeed International DIVERTED_TO China (charged; 7 sources; per CNBC, The New York Times; first reported 2025-10-10; disputed by Huang, Jensen Huang, NVIDIA spokesperson)"
+     },
+     "K26": {
+      "kind": "claim",
+      "claim_id": "cl_18c71afc46d3",
+      "edge_id": "y_1a268d63905c",
+      "text": "Shuwei Shao DIVERTED_TO China — value: about $2.5 billion worth of equipment (charged; 1 source; per US Justice Department; first reported 2026-12-09)"
+     }
+    },
+    "linked": {
+     "e_f7909bc55474": "jensen huang",
+     "e_ae9491d78dd0": "sam shao"
+    }
+   },
+   "judgement": {
+    "sentences": [
+     {
+      "n": 1,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 2,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 3,
+      "factual": true,
+      "support": "partial"
+     },
+     {
+      "n": 4,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 5,
+      "factual": true,
+      "support": "partial"
+     },
+     {
+      "n": 6,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 7,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 8,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 9,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 10,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 11,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 12,
+      "factual": false,
+      "support": "n/a"
+     },
+     {
+      "n": 13,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 14,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 15,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 16,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 17,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 18,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 19,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 20,
+      "factual": true,
+      "support": "yes"
+     }
+    ],
+    "correctness": "correct",
+    "status_ok": true,
+    "note": "The answer covers every hop in the reference with the right status for each: Huang admitted the relationship with Alice Huang, she is a former Megaspeed executive, Nvidia confirmed Megaspeed as a customer, and Shao is charged with acting for Megaspeed. It keeps charges and allegations apart from established facts throughout.\n\nTwo attribution problems:\n- S3: the answer says \"Nvidia confirmed\" Huang is its CEO. K8 only lists Huang as an executive, confirmed by an unnamed party, and does not say \"CEO\".\n- S5: the answer has CNBC \"confirming\" Megaspeed as a customer. CNBC is a news source in K15, not a party that can confirm the relationship.\n\nS1, S2, S16 and S19 make claims with no citations. S12 is a sentence-split fragment.",
+    "sentence_text": [
+     "The sources show no direct link between Jensen Huang and Sam Shao.",
+     "They are connected only indirectly, through Nvidia and Megaspeed:",
+     "Jensen Huang → Nvidia:** Nvidia confirmed that Huang is its CEO [K8].",
+     "Al Jazeera reported that he resigned at first but was quickly reinstated [C8].",
+     "Nvidia → Megaspeed:** Jensen Huang and CNBC confirmed that Megaspeed is an Nvidia customer [K15].",
+     "Nvidia's spokesperson said that \"Megaspeed has been no different than many other regional cloud customers\" [C2].",
+     "Jensen Huang → Alice Huang → Megaspeed (a second route):** Jensen Huang admitted an affair with Alice Huang [K5][C7].",
+     "She is a former Megaspeed executive [K3].",
+     "American intelligence officials allege she is a Chinese intelligence asset, which Beijing and the Chinese Embassy deny [K22].",
+     "Jensen Huang said he did not give her confidential information [C1].",
+     "Megaspeed → Shao:** Prosecutors charged Shuwei \"Sam\" Shao with acting for Megaspeed [K4].",
+     "According to the U.S.",
+     "Justice Department (DOJ), he financed servers containing Nvidia GPUs for Megaspeed and its customers and coordinated their shipment on to China [C5].",
+     "Prosecutors put the equipment at about $2.5 billion [K26][C3].",
+     "The indictment alleges that Shao conspired with Super Micro cofounder Wally Liaw and Steven Chang [C5].",
+     "All of these are charges, and the defendants are presumed innocent.",
+     "Megaspeed has denied any wrongdoing [C3].",
+     "Jensen Huang said that, as far as he knows, Megaspeed did not divert chips to China [C1][K23].",
+     "No source alleges that Jensen Huang took part in Shao's alleged scheme.",
+     "U.S. officials reportedly believed he did not know about Alice Huang's suspected activities [C2]."
+    ]
+   }
+  },
+  {
+   "id": "q17",
+   "type": "multi_hop",
+   "answer": {
+    "question": "Which government bodies are investigating companies tied to Alice Huang?",
+    "as_of": null,
+    "answer_markdown": "The bodies the sources name as investigating or acting against Megaspeed International, where Alice Huang was an executive, are:\n\n- **Singapore Police Force and Singapore Customs:** Singapore's Ministry of Home Affairs (MHA) confirmed that in February 2025 these two agencies opened an independent investigation into several companies and their key officers, including Megaspeed and its controllers [C4][C8][K14][K15]. The suspected offences were possible false declarations in buying servers, and related offences [C4][C8]. MHA said Huang was investigated as Megaspeed's then-CEO, chairperson and one of its key controllers, but not for espionage [C4][K8]. PM Lawrence Wong confirmed that Singapore investigated both Megaspeed and Huang, and released her because there was no basis for further prosecution [C2][K3].\n- **US Department of Justice:** The Associated Press reported that the DOJ is running a criminal investigation into possible export-control violations at Megaspeed [C9][C10][K16].\n- **US Commerce Department:** It added Megaspeed to its trade \"entity list\" [C9]. Its Bureau of Industry and Security also carried out a voluntary post-shipment check at Megaspeed on 24 June 2025, with Huang present [C4].\n- **Megaspeed's Malaysian affiliate:** eeNews Europe reported that this company bought at least $4.8 billion of equipment using Nvidia technology between June 2024 and February 2026 [C6][K12]. US investigators reportedly suspected some of it may have been diverted to China, but the outlet notes this has not been publicly substantiated [C6][K13].\n\n**Denials:** Megaspeed has said earlier investigations found no evidence of illicit chip transfers [C5]. Nvidia said the diversion allegations were \"thoroughly investigated and debunked\" [C1].",
+    "citations": [
+     "C4",
+     "C8",
+     "K14",
+     "K15",
+     "K8",
+     "C2",
+     "K3",
+     "C9",
+     "C10",
+     "K16",
+     "C6",
+     "K12",
+     "K13",
+     "C5",
+     "C1"
+    ],
+    "unknown_citations": [],
+    "used_claim_ids": [
+     "cl_23fb4c0d9a8d",
+     "cl_7ddaefdbbc0f",
+     "cl_57af197077f0",
+     "cl_0f455a3b5f68",
+     "cl_0b0616ec5614",
+     "cl_49fb22042925",
+     "cl_da0b54113240"
+    ],
+    "path": [
+     "y_52499999e311",
+     "y_9cd9f25cfad1",
+     "y_193c28a3b3f1",
+     "y_f4dceb614891",
+     "y_644d7e81635f",
+     "y_0d6ae049b2f5",
+     "y_7965581b43d5"
+    ],
+    "abstained": false,
+    "missing": "The sources don't say what has come of any of these investigations. None names an investigating body for the Malaysian affiliate beyond unnamed \"US investigators.\" No source says the Indonesian or Malaysian authorities are investigating.",
+    "sources": {
+     "C1": {
+      "kind": "chunk",
+      "chunk_id": "a_d535050c86db_c000",
+      "article_id": "a_d535050c86db",
+      "start": 0,
+      "end": 1500,
+      "outlet": "Tom's Guide",
+      "published_at": "2026-10-29",
+      "text": "Nvidia CEO Jensen Huang may have been the target of a Chinese intelligence operation, and according to a bombshell new report, President Donald Trump knew about it for nearly a year.\n\nA New York Times investigation published Thursday reveals that American intelligence officials concluded a Chinese businesswoman with close ties to Huang was passing information to Beijing. The woman, identified as A"
+     },
+     "C2": {
+      "kind": "chunk",
+      "chunk_id": "a_3570bffa0120_c000",
+      "article_id": "a_3570bffa0120",
+      "start": 0,
+      "end": 1841,
+      "outlet": "Singapore Prime Minister's Office",
+      "published_at": "2026-11-01",
+      "text": "PM Lawrence Wong at the Q&A Segment of the 11th Singapore-Australia Annual Leaders’ Meeting Joint Press Conference with Australia PM Anthony Albanese\n\n24 November 2026\n\nPeople\n\nPM Lawrence Wong\n\nTopics\n\nForeign affairs\n\nTranscript of Prime Minister and Minister for Finance Lawrence Wong's Q&A segment at the 11th Singapore-Australia Annual Leaders’ Meeting (ALM) joint press conference with Australi"
+     },
+     "C4": {
+      "kind": "chunk",
+      "chunk_id": "a_2e7da3c91a85_c001",
+      "article_id": "a_2e7da3c91a85",
+      "start": 893,
+      "end": 2432,
+      "outlet": "Singapore Ministry of Home Affairs",
+      "published_at": "2026-11-12",
+      "text": "2. In February 2025, the Singapore Police Force (“SPF”) and Singapore Customs initiated an independent investigation into several companies and their key officers, including Megaspeed International Pte Ltd (“Megaspeed”), a company incorporated in Singapore, and its controllers. The suspected domestic offences pertained to potential false declarations in relation to the purchase of servers and othe"
+     },
+     "C5": {
+      "kind": "chunk",
+      "chunk_id": "a_a8e01897465e_c000",
+      "article_id": "a_a8e01897465e",
+      "start": 0,
+      "end": 1776,
+      "outlet": "DCD",
+      "published_at": "2026-10-01",
+      "text": "An executive at Singapore-based data center firm Megaspeed has been accused of spying for China, targeting Nvidia CEO Jensen Huang.\n\nOfficials in the US, Singapore, and Taiwan are reportedly investigating Alice Huang (no relation to Jensen) for working on behalf of the Chinese state.\n\nJensen Huang has called the claims \"groundless speculation,\" while the Chinese Embassy in Washington has rejected "
+     },
+     "C6": {
+      "kind": "chunk",
+      "chunk_id": "a_cc7e59cfba1e_c000",
+      "article_id": "a_cc7e59cfba1e",
+      "start": 0,
+      "end": 1818,
+      "outlet": "eeNews Europe",
+      "published_at": "2026-11-02",
+      "text": "Alleged Jensen Huang spy plot highlights Nvidia export concerns\n\nUS intelligence agencies reportedly concluded that a Chinese businesswoman with access to Nvidia CEO Jensen Huang was passing information to Beijing, raising questions about the security of the company’s commercial relationships and the enforcement of US semiconductor export controls.\n\nThe alleged Jensen Huang spy plot was reported b"
+     },
+     "C8": {
+      "kind": "chunk",
+      "chunk_id": "a_2e7da3c91a85_c000",
+      "article_id": "a_2e7da3c91a85",
+      "start": 0,
+      "end": 1563,
+      "outlet": "Singapore Ministry of Home Affairs",
+      "published_at": "2026-11-12",
+      "text": "Singapore’s Investigations into Alice Huang (Huang Le) and Megaspeed International Pte Ltd\n\n12 November 2026\n\n1. Singapore takes seriously its reputation as a trusted international trading and business hub. We uphold the rule of law and expect all companies operating in Singapore to conduct their business honestly and in accordance with our laws. While Singapore does not enforce unilateral export "
+     },
+     "C9": {
+      "kind": "chunk",
+      "chunk_id": "a_2a0a5f0c82cb_c005",
+      "article_id": "a_2a0a5f0c82cb",
+      "start": 6124,
+      "end": 7530,
+      "outlet": "FOX5 Vegas",
+      "published_at": "2026-11-23",
+      "text": "The Justice Department is also conducting a criminal investigation involving potential export control violations at Megaspeed, the Singapore-based cloud computing firm where Alice Huang was an executive.\n\nOn Monday, the Commerce Department added Megaspeed to its trade “entity list,” meaning export licenses likely will be denied for any U.S. company trying to do business with it. Megaspeed did not "
+     },
+     "C10": {
+      "kind": "chunk",
+      "chunk_id": "a_2a0a5f0c82cb_c004",
+      "article_id": "a_2a0a5f0c82cb",
+      "start": 4791,
+      "end": 6327,
+      "outlet": "FOX5 Vegas",
+      "published_at": "2026-11-23",
+      "text": "The president said Attorney General Todd Blanche confirmed that the government “does not possess evidence that he has engaged in any unlawful conduct.”\n\nTrump called the reinstatement the “correct and proper decision,” writing on social media Monday that the country “needs Jensen’s leadership” at the company ”in order to ensure the Success and Prosperity of not only the Company, but the American E"
+     },
+     "K3": {
+      "kind": "claim",
+      "claim_id": "cl_0f455a3b5f68",
+      "edge_id": "y_f4dceb614891",
+      "text": "Megaspeed International INVESTIGATED_BY Singapore authorities (confirmed_by_party; 4 sources; per PM Lawrence Wong, Prime Minister Lawrence Wong; first reported 2025-10-12)"
+     },
+     "K8": {
+      "kind": "claim",
+      "claim_id": "cl_57af197077f0",
+      "edge_id": "y_193c28a3b3f1",
+      "text": "Alice Huang INVESTIGATED_BY Singapore Police Force (confirmed_by_party; 6 sources; per Ministry of Home Affairs, Singapore Ministry of Home Affairs; first reported 2026-11-12)"
+     },
+     "K12": {
+      "kind": "claim",
+      "claim_id": "cl_49fb22042925",
+      "edge_id": "y_0d6ae049b2f5",
+      "text": "A Malaysian company affiliated with Megaspeed CUSTOMER_OF Nvidia — value: at least $4.8 billion (reported; 1 source; first reported 2026-11-02)"
+     },
+     "K13": {
+      "kind": "claim",
+      "claim_id": "cl_da0b54113240",
+      "edge_id": "y_7965581b43d5",
+      "text": "A Malaysian company affiliated with Megaspeed DIVERTED_TO China (alleged_by_officials; 1 source; per US investigators; first reported 2026-11-02)"
+     },
+     "K14": {
+      "kind": "claim",
+      "claim_id": "cl_23fb4c0d9a8d",
+      "edge_id": "y_52499999e311",
+      "text": "Megaspeed International INVESTIGATED_BY Singapore Police Force (confirmed_by_party; 10 sources; per MHA, Ministry of Home Affairs; first reported 2025-10-10)"
+     },
+     "K15": {
+      "kind": "claim",
+      "claim_id": "cl_7ddaefdbbc0f",
+      "edge_id": "y_9cd9f25cfad1",
+      "text": "Megaspeed International INVESTIGATED_BY Singapore Customs (confirmed_by_party; 7 sources; per Ministry of Home Affairs, Ministry of Home Affairs (MHA); first reported 2026-11-12)"
+     },
+     "K16": {
+      "kind": "claim",
+      "claim_id": "cl_0b0616ec5614",
+      "edge_id": "y_644d7e81635f",
+      "text": "Megaspeed International INVESTIGATED_BY US Department of Justice (confirmed_by_party; 10 sources; per Commerce and Justice departments, Department of Commerce and Department of Justice; first reported 2026-11-13)"
+     }
+    },
+    "linked": {
+     "e_89423fa1a0c6": "alice huang"
+    }
+   },
+   "judgement": {
+    "sentences": [
+     {
+      "n": 1,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 2,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 3,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 4,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 5,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 6,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 7,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 8,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 9,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 10,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 11,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 12,
+      "factual": true,
+      "support": "yes"
+     }
+    ],
+    "correctness": "partial",
+    "status_ok": true,
+    "note": "Sentence 1 introduces the list and has no citation, yet it states that Huang was an executive at Megaspeed, so it gets no support. Sentences 2–12 are each backed by the blocks they cite. The answer covers the Singapore Police Force and Customs (as confirmed by MHA), the DOJ criminal investigation, and Commerce's entity listing and BIS check. It misses Malaysia's MITI investigation of Speedmatrix and gives no sign that Commerce has been involved since 2024. That makes it partially correct. Status wording is handled carefully: the diversion suspicion is attributed and marked as unsubstantiated, and the denials are attributed to the companies.",
+    "sentence_text": [
+     "The bodies the sources name as investigating or acting against Megaspeed International, where Alice Huang was an executive, are:",
+     "Singapore Police Force and Singapore Customs:** Singapore's Ministry of Home Affairs (MHA) confirmed that in February 2025 these two agencies opened an independent investigation into several companies and their key officers, including Megaspeed and its controllers [C4][C8][K14][K15].",
+     "The suspected offences were possible false declarations in buying servers, and related offences [C4][C8].",
+     "MHA said Huang was investigated as Megaspeed's then-CEO, chairperson and one of its key controllers, but not for espionage [C4][K8].",
+     "PM Lawrence Wong confirmed that Singapore investigated both Megaspeed and Huang, and released her because there was no basis for further prosecution [C2][K3].",
+     "US Department of Justice:** The Associated Press reported that the DOJ is running a criminal investigation into possible export-control violations at Megaspeed [C9][C10][K16].",
+     "US Commerce Department:** It added Megaspeed to its trade \"entity list\" [C9].",
+     "Its Bureau of Industry and Security also carried out a voluntary post-shipment check at Megaspeed on 24 June 2025, with Huang present [C4].",
+     "Megaspeed's Malaysian affiliate:** eeNews Europe reported that this company bought at least $4.8 billion of equipment using Nvidia technology between June 2024 and February 2026 [C6][K12].",
+     "US investigators reportedly suspected some of it may have been diverted to China, but the outlet notes this has not been publicly substantiated [C6][K13].",
+     "Denials:** Megaspeed has said earlier investigations found no evidence of illicit chip transfers [C5].",
+     "Nvidia said the diversion allegations were \"thoroughly investigated and debunked\" [C1]."
+    ]
+   }
+  },
+  {
+   "id": "q18",
+   "type": "multi_hop",
+   "answer": {
+    "question": "What connects Speedmatrix to Nvidia?",
+    "as_of": null,
+    "answer_markdown": "Speedmatrix is linked to Nvidia mainly through its parent company, Megaspeed, and through Nvidia hardware it bought from a U.S. reseller:\n\n- **Speedmatrix → Megaspeed:** Speedmatrix is reported to be the Malaysian subsidiary of Singapore-based Megaspeed International [K1][C1]. It operates in Malaysia, which Malaysia's trade ministry confirmed, and is also reported to run facilities in Indonesia [K15][K19][C4].\n- **Megaspeed → Nvidia:** Megaspeed's status as an Nvidia customer was confirmed, per CNBC and Jensen Huang [K7]. Sources give different figures for its purchases: roughly $2 billion (The New York Times, 2025) [K2][C7], $3.2 billion [K8], about or more than $4.8bn (The New York Times) [K6][K10], and at least US$4.6 billion (Bloomberg) [K9]. It has also been reported as Nvidia's largest buyer in Southeast Asia [K5][C10].\n- **Speedmatrix → Nvidia hardware via Aivres:** Reuters reported that in July 2025 Speedmatrix ordered 249 Nvidia GB300 Blackwell modules for $804 million from Aivres Systems in California [K24][C6]. Aivres is reported to be an arm of the Chinese server maker Inspur [K25][C7].\n- **Diversion allegation:** U.S. officials, cited by The New York Times, allege that Speedmatrix's facilities gave Chinese entities cloud access to restricted Nvidia chips or re-exported the chips to China, though no definitive proof has been made public [C4]. The knowledge graph lists this claim as \"charged,\" but no source here describes an actual indictment [K17]. Jensen Huang and an Nvidia spokesperson dispute it [K17]. Megaspeed denies wrongdoing [C6].\n- **Official action:** The U.S. Commerce Department added Speedmatrix, Megaspeed and related firms to its trade blacklist (the Entity List) on Nov 23 [C9]. Malaysia's trade ministry and its customs department are looking into whether any chips were re-exported, and lawfully, and have said the companies are not \"cleared\" [K21][K30][C8].",
+    "citations": [
+     "K1",
+     "C1",
+     "K15",
+     "K19",
+     "C4",
+     "K7",
+     "K2",
+     "C7",
+     "K8",
+     "K6",
+     "K10",
+     "K9",
+     "K5",
+     "C10",
+     "K24",
+     "C6",
+     "K25",
+     "K17",
+     "C9",
+     "K21",
+     "K30",
+     "C8"
+    ],
+    "unknown_citations": [],
+    "used_claim_ids": [
+     "cl_e2e7b61145f5",
+     "cl_fc7b305d150d",
+     "cl_3d7348884104",
+     "cl_ced76760bc8b",
+     "cl_26b560f4499f",
+     "cl_d4eef43c9daa",
+     "cl_8686c3b7e43f",
+     "cl_f546d600a8c2",
+     "cl_f0ea22751976",
+     "cl_8407e9624c47",
+     "cl_c23e4dd29bb1",
+     "cl_c98169348939",
+     "cl_5fd71d2f229d",
+     "cl_0352f28f1cf0",
+     "cl_5d29f376ce3c"
+    ],
+    "path": [
+     "y_64bc2d83a965",
+     "y_e35823209902"
+    ],
+    "abstained": false,
+    "missing": "No source here describes a filed criminal charge against Megaspeed or Speedmatrix, even though the knowledge graph lists the diversion claim as \"charged.\" No source confirms the actual end users of the chips Speedmatrix holds.",
+    "sources": {
+     "C1": {
+      "kind": "chunk",
+      "chunk_id": "a_7771c818bc8b_c000",
+      "article_id": "a_7771c818bc8b",
+      "start": 0,
+      "end": 967,
+      "outlet": "SCMP",
+      "published_at": "2026-11-13",
+      "text": "Advertisement\n\nCould Nvidia scandal put Malaysia’s AI boom in US crosshairs?\n\nKuala Lumpur and Singapore are investigating whether Megaspeed diverted US chips to China, testing Southeast Asia’s neutral tech ambitions\n\n6-MIN READ6-MIN\n\n1\n\nListen\n\nA scandal involving Nvidia founder Jensen Huang and an alleged Chinese spy is putting Malaysia’s booming data centre industry in Washington’s crosshairs, "
+     },
+     "C4": {
+      "kind": "chunk",
+      "chunk_id": "a_19e09abeade2_c001",
+      "article_id": "a_19e09abeade2",
+      "start": 1133,
+      "end": 2944,
+      "outlet": "Tom's Hardware",
+      "published_at": "2025-10-10",
+      "text": "A curious wrinkle is that Megaspeed did not purchase Nvidia hardware directly, but its procurements originated from Aivres Systems, a California-based arm of Inspur, a major Chinese technology company previously sanctioned by the U.S. for supplying the Chinese military with supercomputing hardware. Because Aivres operates as a U.S. company, it could lawfully purchase Nvidia products and resell the"
+     },
+     "C6": {
+      "kind": "chunk",
+      "chunk_id": "a_1f961efab708_c003",
+      "article_id": "a_1f961efab708",
+      "start": 3234,
+      "end": 5059,
+      "outlet": "XenoSpectrum",
+      "published_at": "2026-12-02",
+      "text": "$13.3 billion in Megaspeed internal contract records\n\nReuters reviewed 110 internal contract approvals from 2024 to 2025 involving Singapore-based Megaspeed, which is under congressional scrutiny, and reported that contracts, transactions and other agreements concerning NVIDIA AI hardware and computing power totaled about $13.3 billion. However, according to Reuters' supplementary material, the fi"
+     },
+     "C7": {
+      "kind": "chunk",
+      "chunk_id": "a_19e09abeade2_c000",
+      "article_id": "a_19e09abeade2",
+      "start": 0,
+      "end": 1690,
+      "outlet": "Tom's Hardware",
+      "published_at": "2025-10-10",
+      "text": "A Singaporean company with clear Chinese connections spent roughly $2 billion on Nvidia AI processors — and allegedly made them available for Chinese companies or re-exported them to China, according to a recent New York Times investigation. Companies from Singapore have long been suspected of procuring restricted AI accelerators from Nvidia to ship to China, bypassing U.S. sanctions. Although a f"
+     },
+     "C8": {
+      "kind": "chunk",
+      "chunk_id": "a_6ac561c27575_c000",
+      "article_id": "a_6ac561c27575",
+      "start": 0,
+      "end": 1398,
+      "outlet": "Malaysiakini",
+      "published_at": "2026-11-13",
+      "text": "Miti: Companies linked to Nvidia scandal not in the clear, AI chips smuggling claims probed\n\nPutrajaya affirmed it has not “cleared” Singapore-based Megaspeed International Pte Ltd and its Malaysian subsidiary Speedmatrix Sdn Bhd, amid allegations that the entities had re-exported Nvidia AI chips in contravention of US trade sanctions on China.\n\nWhile the Investment, Trade, and Industry Ministry d"
+     },
+     "C9": {
+      "kind": "chunk",
+      "chunk_id": "a_3c568e0a8e59_c000",
+      "article_id": "a_3c568e0a8e59",
+      "start": 0,
+      "end": 1501,
+      "outlet": "straitstimes.com",
+      "published_at": "2026-11-24",
+      "text": "askST\n\nMegaspeed on US blacklist: What this means for the operations of the S’pore-based firm\n\nAI generated\n\nSINGAPORE — Singapore-based company Megaspeed International, which is at the centre of investigations into the possible diversion of restricted Nvidia artificial intelligence chips to China, and six related firms were added to a US trade blacklist on Nov 23.\n\nThe US Commerce Department’s Bu"
+     },
+     "C10": {
+      "kind": "chunk",
+      "chunk_id": "a_de0f572deb26_c001",
+      "article_id": "a_de0f572deb26",
+      "start": 1152,
+      "end": 2707,
+      "outlet": "Tom's Hardware",
+      "published_at": "2026-11-01",
+      "text": "Nothing has made that collision clearer than the scrutiny that Megapseed International is currently facing. Megaspeed — formerly 7Road International, a Chinese gaming company with ties to the state — describes itself as a “premier business partner of Nvidia” that specializes in AI computing resources.\n\nThe company has rapidly become Nvidia’s largest buyer in Southeast Asia, and U.S. officials and "
+     },
+     "K1": {
+      "kind": "claim",
+      "claim_id": "cl_e2e7b61145f5",
+      "edge_id": "y_64bc2d83a965",
+      "text": "Speedmatrix SUBSIDIARY_OF Megaspeed International (reported; 10 sources; per The Vibes; first reported 2025-10-10)"
+     },
+     "K2": {
+      "kind": "claim",
+      "claim_id": "cl_26b560f4499f",
+      "edge_id": "y_e35823209902",
+      "text": "Megaspeed International CUSTOMER_OF Nvidia — value: roughly $2 billion (reported; 1 source; per The New York Times; first reported 2025-10-10; sources give conflicting figures)"
+     },
+     "K5": {
+      "kind": "claim",
+      "claim_id": "cl_8407e9624c47",
+      "edge_id": "y_e35823209902",
+      "text": "Megaspeed International CUSTOMER_OF Nvidia — value: largest buyer in southeast asia (reported; 1 source; first reported 2026-11-01)"
+     },
+     "K6": {
+      "kind": "claim",
+      "claim_id": "cl_8686c3b7e43f",
+      "edge_id": "y_e35823209902",
+      "text": "Megaspeed International CUSTOMER_OF Nvidia — value: about $4.8bn (reported; 1 source; per The New York Times; first reported 2026-11-09; sources give conflicting figures)"
+     },
+     "K7": {
+      "kind": "claim",
+      "claim_id": "cl_ced76760bc8b",
+      "edge_id": "y_e35823209902",
+      "text": "Megaspeed International CUSTOMER_OF Nvidia (confirmed_by_party; 10 sources; per CNBC, Jensen Huang; first reported 2026-10-30)"
+     },
+     "K8": {
+      "kind": "claim",
+      "claim_id": "cl_d4eef43c9daa",
+      "edge_id": "y_e35823209902",
+      "text": "Megaspeed International CUSTOMER_OF Nvidia — value: $3.2 billion (reported; 1 source; first reported 2025-10-10; sources give conflicting figures)"
+     },
+     "K9": {
+      "kind": "claim",
+      "claim_id": "cl_f0ea22751976",
+      "edge_id": "y_e35823209902",
+      "text": "Megaspeed International CUSTOMER_OF Nvidia — value: at least us$4.6 billion (s$5.9 billion) (reported; 1 source; per Bloomberg; first reported 2026-11-24; sources give conflicting figures)"
+     },
+     "K10": {
+      "kind": "claim",
+      "claim_id": "cl_f546d600a8c2",
+      "edge_id": "y_e35823209902",
+      "text": "Megaspeed International CUSTOMER_OF Nvidia — value: more than $4.8bn (reported; 1 source; per The New York Times; first reported 2026-11-13; sources give conflicting figures)"
+     },
+     "K15": {
+      "kind": "claim",
+      "claim_id": "cl_fc7b305d150d",
+      "edge_id": "y_8f9f6da68baa",
+      "text": "Speedmatrix OPERATES_IN Malaysia (confirmed_by_party; 9 sources; per MITI, Malaysia's Ministry of Investment, Trade and Industry; first reported 2025-10-10)"
+     },
+     "K17": {
+      "kind": "claim",
+      "claim_id": "cl_5fd71d2f229d",
+      "edge_id": "y_aab2227aff2c",
+      "text": "Megaspeed International DIVERTED_TO China (charged; 7 sources; per CNBC, The New York Times; first reported 2025-10-10; disputed by Huang, Jensen Huang, NVIDIA spokesperson)"
+     },
+     "K19": {
+      "kind": "claim",
+      "claim_id": "cl_3d7348884104",
+      "edge_id": "y_5b7ea5d9f7f2",
+      "text": "Speedmatrix OPERATES_IN Indonesia (reported; 1 source; first reported 2025-10-10)"
+     },
+     "K21": {
+      "kind": "claim",
+      "claim_id": "cl_0352f28f1cf0",
+      "edge_id": "y_791f600d603c",
+      "text": "Speedmatrix INVESTIGATED_BY Malaysia Ministry of Investment, Trade and Industry (confirmed_by_party; 3 sources; per Investment, Trade, and Industry Ministry, Johari Abdul Ghani; first reported 2026-11-13)"
+     },
+     "K24": {
+      "kind": "claim",
+      "claim_id": "cl_c23e4dd29bb1",
+      "edge_id": "y_c64bae620f14",
+      "text": "Speedmatrix CUSTOMER_OF Aivres Systems — value: $804 million (reported; 1 source; per Reuters; first reported 2026-12-02)"
+     },
+     "K25": {
+      "kind": "claim",
+      "claim_id": "cl_c98169348939",
+      "edge_id": "y_0b5395c93e87",
+      "text": "Aivres Systems SUBSIDIARY_OF Inspur (reported; 2 sources; first reported 2025-10-10)"
+     },
+     "K30": {
+      "kind": "claim",
+      "claim_id": "cl_5d29f376ce3c",
+      "edge_id": "y_1b2b53f5f45a",
+      "text": "Speedmatrix INVESTIGATED_BY Royal Malaysian Customs Department (confirmed_by_party; 2 sources; per Investment, Trade, and Industry Ministry, Ministry of Investment, Trade and Industry; first reported 2026-11-13)"
+     }
+    },
+    "linked": {
+     "e_4ff801838d01": "speedmatrix",
+     "e_e93c323ef5ed": "nvidia"
+    }
+   },
+   "judgement": {
+    "sentences": [
+     {
+      "n": 1,
+      "factual": true,
+      "support": "no"
+     },
+     {
+      "n": 2,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 3,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 4,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 5,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 6,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 7,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 8,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 9,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 10,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 11,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 12,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 13,
+      "factual": false,
+      "support": "n/a"
+     },
+     {
+      "n": 14,
+      "factual": true,
+      "support": "yes"
+     },
+     {
+      "n": 15,
+      "factual": true,
+      "support": "yes"
+     }
+    ],
+    "correctness": "correct",
+    "status_ok": true,
+    "note": "The answer covers the main chain: Speedmatrix is Megaspeed's Malaysian subsidiary, and Megaspeed is an Nvidia customer. It leaves out one point from the reference: Nvidia stopped selling to Megaspeed in June 2025. Sentence 1 is a summary with no citations. Sentence 13 is just the opening words of a sentence that was split in two, so it has no checkable content. On status words, the answer keeps them straight: the diversion claim is presented as an allegation, it points out that the knowledge graph's 'charged' label has no indictment behind it in any source, and it notes the denials and disputes.",
+    "sentence_text": [
+     "Speedmatrix is linked to Nvidia mainly through its parent company, Megaspeed, and through Nvidia hardware it bought from a U.S. reseller:",
+     "Speedmatrix → Megaspeed:** Speedmatrix is reported to be the Malaysian subsidiary of Singapore-based Megaspeed International [K1][C1].",
+     "It operates in Malaysia, which Malaysia's trade ministry confirmed, and is also reported to run facilities in Indonesia [K15][K19][C4].",
+     "Megaspeed → Nvidia:** Megaspeed's status as an Nvidia customer was confirmed, per CNBC and Jensen Huang [K7].",
+     "Sources give different figures for its purchases: roughly $2 billion (The New York Times, 2025) [K2][C7], $3.2 billion [K8], about or more than $4.8bn (The New York Times) [K6][K10], and at least US$4.6 billion (Bloomberg) [K9].",
+     "It has also been reported as Nvidia's largest buyer in Southeast Asia [K5][C10].",
+     "Speedmatrix → Nvidia hardware via Aivres:** Reuters reported that in July 2025 Speedmatrix ordered 249 Nvidia GB300 Blackwell modules for $804 million from Aivres Systems in California [K24][C6].",
+     "Aivres is reported to be an arm of the Chinese server maker Inspur [K25][C7].",
+     "Diversion allegation:** U.S. officials, cited by The New York Times, allege that Speedmatrix's facilities gave Chinese entities cloud access to restricted Nvidia chips or re-exported the chips to China, though no definitive proof has been made public [C4].",
+     "The knowledge graph lists this claim as \"charged,\" but no source here describes an actual indictment [K17].",
+     "Jensen Huang and an Nvidia spokesperson dispute it [K17].",
+     "Megaspeed denies wrongdoing [C6].",
+     "Official action:** The U.S.",
+     "Commerce Department added Speedmatrix, Megaspeed and related firms to its trade blacklist (the Entity List) on Nov 23 [C9].",
+     "Malaysia's trade ministry and its customs department are looking into whether any chips were re-exported, and lawfully, and have said the companies are not \"cleared\" [K21][K30][C8]."
+    ]
+   }
+  }
+ ]
+}

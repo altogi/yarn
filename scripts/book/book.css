@@ -1,0 +1,108 @@
+/* Project Yarn book, for a 10.3" colour e-ink reader (Boox Note Air, Kaleido 3).
+   Large serif text, high contrast, colours dark enough to survive a colour filter layer. */
+@page { size: 157mm 209mm; }
+html { font-size: 11.2pt; }
+body {
+  font-family: Charter, 'Bitstream Charter', Georgia, serif;
+  color: #111;
+  background: #fff;
+  line-height: 1.42;
+  margin: 0;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-align: left;
+  orphans: 3;
+  widows: 3;
+}
+p { margin: 0 0 0.62em; }
+a { color: #1d3fae; text-decoration: none; }
+strong { color: #000; }
+
+/* title page */
+#title-block-header { text-align: center; padding-top: 10mm; }
+#title-block-header .title { font-family: 'Avenir Next', 'Helvetica Neue', sans-serif; font-size: 30pt; color: #8b1a1a; margin: 0 0 4mm; letter-spacing: 0.02em; }
+#title-block-header .subtitle { font-size: 13pt; color: #222; margin: 0 8mm 6mm; font-style: italic; }
+#title-block-header .date { font-size: 10pt; color: #333; }
+.cover-img { margin: 8mm 0 4mm; }
+.cover-note { font-size: 9.5pt; color: #333; margin: 0 6mm; text-align: center; }
+
+/* table of contents */
+nav#TOC { break-before: page; break-after: page; }
+nav#TOC > ul > li > ul { display: none; }
+nav#TOC::before { content: 'Contents'; display: block; font-family: 'Avenir Next', 'Helvetica Neue', sans-serif; font-size: 20pt; color: #8b1a1a; margin-bottom: 4mm; }
+nav#TOC ul { list-style: none; padding-left: 0; }
+nav#TOC > ul > li { margin: 0 0 2.2mm; font-size: 12pt; }
+nav#TOC ul ul { padding-left: 5mm; font-size: 10pt; }
+nav#TOC ul ul li { margin: 0.6mm 0; }
+nav#TOC a { color: #111; }
+
+/* headings */
+h1, h2, h3, h4 { font-family: 'Avenir Next', 'Helvetica Neue', Arial, sans-serif; line-height: 1.2; break-after: avoid; }
+h1 { break-before: page; font-size: 21pt; color: #8b1a1a; margin: 0 0 5mm; padding-bottom: 2mm; border-bottom: 2.5px solid #8b1a1a; }
+h2 { font-size: 14.5pt; color: #8b1a1a; margin: 6mm 0 2.5mm; }
+h3 { font-size: 12pt; color: #12306e; margin: 4.5mm 0 1.8mm; }
+h4 { font-size: 11pt; color: #12306e; margin: 3.5mm 0 1.5mm; }
+
+/* lists */
+ul, ol { padding-left: 6mm; margin: 0 0 0.7em; }
+li { margin: 0 0 0.25em; }
+
+/* code */
+code { hyphens: none; -webkit-hyphens: none; font-family: Menlo, 'SF Mono', Consolas, monospace; font-size: 0.82em; background: #f1ece2; padding: 0 0.2em; border-radius: 2px; color: #1a1a1a; }
+pre {
+  font-family: Menlo, 'SF Mono', Consolas, monospace;
+  font-size: 7.9pt;
+  line-height: 1.33;
+  background: #f6f2ea;
+  border-left: 3px solid #8b1a1a;
+  padding: 2.2mm 2.6mm;
+  margin: 0 0 3mm;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  break-inside: auto;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+pre code { background: none; padding: 0; font-size: 1em; }
+div.sourceCode { margin: 0 0 3mm; }
+/* syntax colours, darkened for e-ink */
+code span.kw, code span.cf { color: #7a1d6e; font-weight: bold; }
+code span.dt { color: #1d3fae; }
+code span.st, code span.ss, code span.ch, code span.vs { color: #19601f; }
+code span.co { color: #5a5a5a; font-style: italic; }
+code span.fu { color: #12306e; }
+code span.dv, code span.fl, code span.bn { color: #9a3b00; }
+code span.op { color: #333; }
+code span.bu { color: #12306e; }
+code span.im { color: #7a1d6e; }
+code span.at { color: #9a3b00; }
+code span.cn { color: #9a3b00; }
+
+/* tables */
+table { border-collapse: collapse; width: 100%; font-size: 8.8pt; line-height: 1.3; margin: 0 0 3.5mm; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td { border: 0.6pt solid #555; padding: 1mm 1.3mm; vertical-align: top; text-align: left; }
+th { background: #eadbc6; font-family: 'Avenir Next', 'Helvetica Neue', sans-serif; font-weight: 600; }
+tbody tr:nth-child(even) td { background: #faf7f1; }
+
+/* quotes: answers and briefs from the system */
+blockquote { margin: 0 0 3.5mm; padding: 2mm 3mm; border-left: 3px solid #1d3fae; background: #eef2fc; font-size: 10pt; }
+blockquote p:last-child { margin-bottom: 0; }
+
+/* figures */
+figure { margin: 2mm 0 4.5mm; break-inside: avoid; text-align: center; }
+figure img, p > img { max-width: 100%; max-height: 150mm; border: 0.8pt solid #444; }
+figcaption { font-size: 9pt; color: #222; font-style: italic; margin-top: 1.5mm; text-align: left; }
+
+/* diagrams */
+.mermaid { margin: 2mm 0 4.5mm; text-align: center; break-inside: avoid; }
+.mermaid svg { max-width: 100% !important; height: auto; max-height: 160mm; }
+
+/* code tour */
+.tour-meta { font-family: Menlo, monospace; font-size: 8pt; color: #333; margin: -1mm 0 1.5mm; }
+hr { border: none; border-top: 1px solid #888; margin: 5mm 0; }
+
+/* cover */
+.cover-img img { max-height: 95mm; border: 0.8pt solid #444; }

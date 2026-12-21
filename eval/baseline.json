@@ -1,0 +1,14 @@
+{
+ "corpus": "demo",
+ "chunks": 38,
+ "questions": 12,
+ "labels": 81,
+ "ndcg@10": {
+  "bm25": 0.7186,
+  "dense": 0.6471,
+  "hybrid": 0.7121,
+  "hybrid_rerank": 0.7422,
+  "graph": 0.7042
+ },
+ "tolerance": 0.03
+}

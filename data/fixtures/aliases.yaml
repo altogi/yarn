@@ -1,0 +1,78 @@
+# Copied verbatim from PROJECT_YARN.md (4.2 Aliases).
+- canonical: Jensen Huang
+  type: Person
+  aliases: [Jen-Hsun Huang]
+  never_merge_with: [Alice Huang]
+  descriptor: Nvidia co-founder and CEO
+- canonical: Alice Huang
+  type: Person
+  aliases: [Huang Le]
+  never_merge_with: [Jensen Huang]
+  descriptor: Former Megaspeed executive
+- canonical: Megaspeed International
+  type: Organization
+  aliases: [Megaspeed, MegaSpeed]
+  descriptor: Singapore-based cloud and data-centre firm
+- canonical: Speedmatrix
+  type: Organization
+  aliases: []
+  descriptor: Megaspeed's Malaysian unit. A SUBSIDIARY_OF Megaspeed, not an alias.
+- canonical: Nvidia
+  type: Organization
+  aliases: [NVIDIA, Nvidia Corp, NVIDIA Corporation]
+- canonical: Super Micro Computer
+  type: Organization
+  aliases: [Super Micro, Supermicro, "Super Micro Computer, Inc.", SMCI]
+- canonical: Yih-Shyan Liaw
+  type: Person
+  aliases: [Wally Liaw]
+  descriptor: Former Super Micro board member
+- canonical: Ruei-Tsang Chang
+  type: Person
+  aliases: [Steven Chang]
+  descriptor: Former general manager, Super Micro's Taiwan office
+- canonical: Shuwei Shao
+  type: Person
+  aliases: [Sam Shao]
+  never_merge_with: [Shiwei Yang]
+  descriptor: Chinese electronics executive
+- canonical: Shiwei Yang
+  type: Person
+  aliases: []
+  never_merge_with: [Shuwei Shao]
+  descriptor: Charged in the separate ALX Solutions case
+- canonical: Ting-Wei Sun
+  type: Person
+  aliases: [Willy Sun]
+  descriptor: Third-party consultant
+- canonical: Colette Kress
+  type: Person
+  descriptor: Nvidia CFO; interim CEO from Nov 12 to Nov 23, 2026
+- canonical: Harvey C. Jones
+  type: Person
+  aliases: [Harvey Jones]
+  descriptor: Nvidia board chair
+- canonical: US Department of Justice
+  type: GovernmentBody
+  aliases: [DOJ, Justice Department]
+- canonical: US Attorney's Office for the Southern District of New York
+  type: GovernmentBody
+  aliases: [SDNY]
+  descriptor: PART_OF the US Department of Justice. Not an alias of DOJ.
+- canonical: US Department of Commerce
+  type: GovernmentBody
+  aliases: [Commerce Department]
+- canonical: Bureau of Industry and Security
+  type: GovernmentBody
+  aliases: [BIS]
+  descriptor: PART_OF the US Department of Commerce
+- canonical: Singapore Ministry of Home Affairs
+  type: GovernmentBody
+  aliases: [MHA]
+- canonical: Malaysia Ministry of Investment, Trade and Industry
+  type: GovernmentBody
+  aliases: [MITI]
+- canonical: Chinese intelligence services
+  type: GovernmentBody
+  aliases: [Chinese intelligence]
+  descriptor: Object of the alleged-asset claim. Do not alias "Beijing" or "China" to it; those are Locations or the state in general.

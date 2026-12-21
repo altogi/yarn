@@ -1,0 +1,16 @@
+.git
+.venv
+.env
+data/raw
+data/processed
+data/cache
+demo/cache
+demo/processed/bm25
+web/node_modules
+web/dist
+web/test-results
+web/playwright-report
+docs
+eval/results
+**/__pycache__
+.claude

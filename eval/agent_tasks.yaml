@@ -1,0 +1,56 @@
+# Investigate-agent tasks (PROJECT_YARN.md §13). The checklists come from §4 and are test fixtures only:
+# they grade the brief, they never enter the graph. A task succeeds when the judge finds at least 80% of
+# the checklist covered with citations, the status language held, and the run stayed within budget.
+- id: t1
+  task: >-
+    Map every documented route by which Nvidia hardware allegedly reached Chinese customers via
+    Megaspeed, and rate each by evidence status.
+  checklist:
+    - Shao is charged with diverting servers containing Nvidia GPUs to China on behalf of Megaspeed and its customers (charged, superseding indictment, Dec 2026).
+    - The Super Micro scheme (Liaw, Chang, Sun) diverted servers to China; charged in March 2026, Sun pleaded guilty.
+    - Speedmatrix, Megaspeed's Malaysian unit, imported Nvidia chips; Malaysia's MITI is checking whether they were re-exported (investigation, not a finding).
+    - Indonesia (and/or Malaysian/Indonesian customs data) appears as a location of Megaspeed's imports.
+    - Megaspeed bought Nvidia hardware through intermediaries/server makers (e.g. Aivres) rather than only directly.
+    - Each route is labelled with its status (charged vs reported vs under investigation), and denials (Megaspeed, Nvidia) are noted.
+
+- id: t2
+  task: >-
+    Build a who's-who of everyone charged in the SDNY case, with roles and statuses.
+  checklist:
+    - Yih-Shyan "Wally" Liaw, Super Micro co-founder / former senior executive; charged March 2026; pleaded not guilty; awaiting trial.
+    - Ruei-Tsang "Steven" Chang, former Super Micro manager/executive; charged; a fugitive.
+    - Ting-Wei "Willy" Sun, third-party consultant/contractor; pleaded guilty.
+    - Shuwei "Sam" Shao, Chinese electronics executive; charged in the Dec 2026 superseding indictment; acted for Megaspeed; a fugitive.
+    - The case is "United States v. Liaw, et al." in the Southern District of New York, and defendants are presumed innocent / charges are allegations.
+
+- id: t3
+  task: >-
+    Explain the Singapore investigations and how they differ.
+  checklist:
+    - Singapore police and customs opened a probe (Feb 2025) into suspected false declarations in server purchases involving Megaspeed.
+    - Police interviewed then-CEO Alice Huang on 24 June 2025 (same day as the BIS post-shipment check); her passport was impounded.
+    - MHA (Oct 31, 2026) denied investigating Alice Huang's alleged intelligence ties or her relationship with Jensen Huang; she was not investigated for espionage.
+    - MHA said (Nov 2026) that six other people are under investigation.
+    - The outcome of the false-declaration probe for Alice Huang (insufficient evidence / stern warning) or its open status is reported with its source.
+    - The answer keeps these as different claims rather than collapsing them into "Singapore investigated her".
+
+- id: t4
+  task: >-
+    List every figure reported for Megaspeed's Nvidia purchases, with sources, and explain why they differ.
+  checklist:
+    - Nearly/roughly $2bn (NYT, Oct 2025), for the Malaysian unit / an earlier period.
+    - More than (or about) $4.8bn over two years (NYT, Nov 2026).
+    - About $4.6bn (and 136,000 units) in Malaysian and Indonesian customs data (Bloomberg).
+    - At least one other figure (e.g. Reuters' $13.3bn of contract approvals, a $3.2bn planned purchase, or an $804m Speedmatrix order) with its caveat.
+    - The reasons the figures differ (time window, entity scope, planned vs completed, customs data vs reporting) are explained, and the figures are not averaged or merged.
+
+- id: t5
+  task: >-
+    Find the strongest evidence for and against the claim that Alice Huang worked for Chinese
+    intelligence.
+  checklist:
+    - For, the strongest evidence is that US officials concluded she was an intelligence asset, as reported by the NYT from anonymous sources; it is an allegation, not a charge or finding.
+    - For (context): reported contacts between Megaspeed executives and China's Ministry of State Security, or US surveillance of her, attributed to their source.
+    - Against: China/its embassy rejects the allegation; Jensen Huang calls it groundless and says he doesn't believe it.
+    - Against: Singapore's MHA says it did not investigate her alleged intelligence ties; no charges against her are reported.
+    - The conclusion is that no public evidence settles it (unresolved), without stating the allegation as fact.
