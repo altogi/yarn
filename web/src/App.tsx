@@ -2,6 +2,7 @@ import '@fontsource-variable/manrope'
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { api, examples, STATIC, type Examples } from './api'
 import Board, { type Highlight } from './Board'
+import Evaluation from './Evaluation'
 import Drawer, { type View } from './Drawer'
 import Rail from './Rail'
 import Timeline from './Timeline'
@@ -56,6 +57,13 @@ export default function App() {
   const [picking, setPicking] = useState(false)
   const [help, setHelp] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
+  const [page, setPage] = useState(() => (location.hash === '#evaluation' ? 'evaluation' : 'board'))
+
+  useEffect(() => {
+    const onHash = () => setPage(location.hash === '#evaluation' ? 'evaluation' : 'board')
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
 
   useEffect(() => {
     examples().then(setRecorded, () => {})
@@ -228,6 +236,9 @@ export default function App() {
             </label>
           )}
         </form>
+        <a className={page === 'evaluation' ? 'navlink on' : 'navlink'} href={page === 'evaluation' ? '#' : '#evaluation'} title="How the system was tested, and the results">
+          Evaluation
+        </a>
         <button className="theme" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label="toggle theme">
           {theme === 'light' ? '☾' : '☀'}
         </button>
@@ -246,6 +257,7 @@ export default function App() {
           <p>The first three return passages; the last three write text, always with citations you can open.{STATIC && ' In this public snapshot the three search modes run in your browser on any query (Semantic and Hybrid download a 34 MB embedding model the first time; Hybrid here skips the reranker and graph boost). Ask, Global and Investigate replay recorded examples: no language model is called.'}</p>
         </div>
       )}
+      {page === 'evaluation' && <Evaluation onClose={() => (location.hash = '')} />}
       {notice && <div className="error notice">{notice}</div>}
       {error && <div className="error" onClick={() => setError(null)}>{error}</div>}
       <Rail articles={articles} onOpen={openArticle} onRead={(id) => setView({ kind: 'reader', articleId: id })} />

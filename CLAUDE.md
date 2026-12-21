@@ -14,6 +14,7 @@ Spec: PROJECT_YARN.md. Progress: PROGRESS.md. Resume from the first unfinished p
 - Investigate: `POST /investigate {task}` (SSE); agent eval `uv run python -c "from yarn.evaluation.agent import run_agent_eval as r; print(r()['summary'])"` (about $1)
 - Demo/CI: `docker compose up --build` (demo corpus); `YARN_DATA=demo uv run pin load && YARN_DATA=demo uv run python scripts/ci_eval.py [--write]`; rebuild demo `uv run python scripts/build_demo.py`
 - Static site (GitHub Pages, no LLM online): `uv run python scripts/build_site.py` -> `site/`; `--record` re-records the agent runs
+- Evaluation page: `GET /eval` (built by `yarn/evaluation/report.py` from the newest files in eval/results); UI at `/#evaluation`
 - Communities: `uv run pin communities`; global ask `POST /ask {question, scope: "global"}`
 - Reports: `uv run python scripts/phase2_report.py`, `scripts/phase3_report.py`, `scripts/phase4_report.py`, board check `scripts/check_board.py`, `scripts/phase5_report.py <results.json>`; glossary `uv run python scripts/sync_glossary.py`
 

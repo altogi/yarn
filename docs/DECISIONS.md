@@ -280,3 +280,15 @@ One entry per decision: date, phase, decision, alternatives, why.
 - **Why:** search needs no LLM, so it can be live at zero cost. §5 holds: term counts and vectors are published, not article text; each hit shows a 300-character snippet.
 - **Ask, Global and Investigate stay recorded:** they need an LLM, and a public page must not be able to spend credits.
 
+## Evaluation · Rerun on the 164-headline corpus, and an Evaluation page (2026-12-21)
+
+- **Decision:** reran all three evaluations on the larger corpus. The judge graded the 566 newly pooled question-passage pairs (1,651 labels in all), so judged@10 is 1.00 again. Results: nDCG@10 for the full stack 0.750 (was 0.800 on 82 articles); answers: citation precision 0.93 (0.88), 23/26 correct (22/26), 4/4 abstentions; agent: 2/5 tasks passed, mean checklist coverage 0.66 (3/5 and 0.84).
+- **Reading it:** search scores fell for every method because there are 2.5 times more passages, so more relevant ones to find per question and more distractors; the ordering of the methods is unchanged. The agent got worse: with more material it stopped after 5 to 7 tool calls and missed checklist items. That is a real regression to work on, not noise.
+- **Page:** `yarn/evaluation/report.py` builds one JSON report (newest run of each kind, plus the 82-article runs as the comparison); `GET /eval` serves it and the static build writes it to `data/eval.json`. `web/src/Evaluation.tsx` explains the gold set, pooling and each metric in plain language next to the numbers. The agent comparison uses the default-budget run `agent_2026-12-18T082833`, not the forced-exploration experiment.
+- **Not redone:** the parameter sweeps in Chapter 5 and the book's tables still describe the 82-article corpus.
+
+## UI · Semantic zoom (2026-12-21)
+
+- **Decision:** node size and thread width on screen grow as zoom^0.4, not zoom^1 (`zoomScale` in `Board.tsx`), relative to the zoom at which the board fits.
+- **Why:** with 137 nodes, zooming in only magnified the clutter. Now it pulls a cluster apart, and labels (already sized in screen pixels) get room to appear.
+

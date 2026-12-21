@@ -53,6 +53,7 @@ function elements(g: Graph): ElementDefinition[] {
     data: {
       ...n,
       size: nodeSize(n.n_mentions, max),
+      base: nodeSize(n.n_mentions, max),
       px: labelPx(n.n_mentions, max),
       fs: 14,
       tw: 170,
@@ -69,6 +70,7 @@ function elements(g: Graph): ElementDefinition[] {
     data: {
       ...e,
       width: edgeWidth(e.n_sources),
+      bw: edgeWidth(e.n_sources),
       plabel: e.predicate.replaceAll('_', ' ').toLowerCase(),
       conflict: e.disputed || e.value_conflict,
     },
@@ -80,8 +82,22 @@ function elements(g: Graph): ElementDefinition[] {
 // most-mentioned first, and a label is shown only if it doesn't overlap one already placed.
 // Zooming in makes room, so more names appear. Hover and highlight always show a label.
 const LABEL_W = 150
+// Semantic zoom: a node's size on screen grows more slowly than the zoom (power 0.4 instead of 1), so
+// zooming in pulls a crowded cluster apart instead of only magnifying it, and zooming out keeps the
+// nodes big enough to see. `z0` is the zoom at which the whole board fits: sizes are as designed there.
+const ZOOM_POWER = 0.6
+function zoomScale(cy: Core) {
+  const z0 = (cy.scratch('z0') as number | undefined) ?? cy.zoom()
+  return Math.max(0.22, Math.min(1.5, Math.pow(cy.zoom() / z0, -ZOOM_POWER)))
+}
+
 function sizeLabels(cy: Core) {
   const z = cy.zoom()
+  const k = zoomScale(cy)
+  cy.batch(() => {
+    cy.nodes().forEach((n) => void n.data('size', (n.data('base') as number) * k))
+    cy.edges().forEach((e) => void e.data('width', (e.data('bw') as number) * k))
+  })
   const placed: { x1: number; y1: number; x2: number; y2: number }[] = []
   // with a search or answer highlighted, only the highlighted nodes compete for label space
   const lit = cy.nodes('.hl')
@@ -113,6 +129,7 @@ function sizeLabels(cy: Core) {
 function fitBoard(cy: Core) {
   cy.fit(undefined, 70)
   cy.panBy({ x: 0, y: -34 })
+  cy.scratch('z0', cy.zoom())
 }
 
 const LAYOUT = {

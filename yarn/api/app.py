@@ -163,6 +163,14 @@ def investigate(body: InvestigateBody):
     return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
 
 
+@api.get("/eval")
+def evaluation():
+    """What was measured, how, and the latest results: the app's Evaluation page."""
+    from yarn.evaluation.report import build_report
+
+    return build_report()
+
+
 @api.post("/reload")
 def reload() -> dict:
     """Re-read the pipeline outputs after `pin load` without restarting the server."""

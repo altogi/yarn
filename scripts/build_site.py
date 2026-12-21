@@ -203,6 +203,10 @@ def export_data(record: bool) -> dict:
     examples["investigate"] = EXAMPLES["investigate"]
 
     write(DATA / "examples.json", examples)
+
+    from yarn.evaluation.report import build_report
+
+    write(DATA / "eval.json", build_report())
     return stats
 
 

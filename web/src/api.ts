@@ -1,4 +1,4 @@
-import type { AgentEvent, ArticleDetail, AskResponse, Community, GlobalResponse, ArticleItem, EdgeEvidence, EntityDetail, Graph, SearchResponse } from './types'
+import type { EvalReport, AgentEvent, ArticleDetail, AskResponse, Community, GlobalResponse, ArticleItem, EdgeEvidence, EntityDetail, Graph, SearchResponse } from './types'
 
 const BASE = '/api'
 
@@ -56,6 +56,7 @@ const live = {
   communities: () => get<{ modularity: number; communities: Community[] }>('/communities'),
   investigate: (task: string, onEvent: (e: AgentEvent) => void) => stream('/investigate', { task }, onEvent),
   search: (q: string, mode: string, debug: boolean) => get<SearchResponse>('/search', { q, mode, k: 10, debug }),
+  evalReport: () => get<EvalReport>('/eval'),
 }
 
 // --- Static snapshot (GitHub Pages): no server. scripts/build_site.py wrote every response the app can
@@ -101,6 +102,7 @@ const snapshot: typeof live = {
   ask: (q) => recorded('ask', 'ask', q),
   askGlobal: (q) => recorded('global', 'global', q),
   communities: () => file('communities.json'),
+  evalReport: () => file('eval.json'),
   investigate: async (task, onEvent) => {
     const events = await recorded<AgentEvent[]>('investigate', 'investigate', task)
     for (const ev of events) {
