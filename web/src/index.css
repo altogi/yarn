@@ -257,6 +257,28 @@ i.before { background: var(--series-2); }
 dl.defs { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 8px 0 14px; font-size: 14px; }
 dl.defs dt { font-weight: 700; }
 dl.defs dd { margin: 0; color: var(--muted); }
+.flow { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 22px; margin: 14px 0 18px; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; font-size: 13.5px; }
+.flow > .fl-q, .flow > .fl-final, .flow > .fl-note { grid-column: 1 / -1; }
+.fl-q { justify-self: center; text-align: center; padding: 10px 28px; border: 1px solid var(--line); border-radius: 999px; background: var(--raised); margin-bottom: 14px; }
+.fl-q span, .fl-head { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.fl-lane { display: flex; flex-direction: column; }
+.fl-head { margin-bottom: 8px; }
+.fl-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fl-box { padding: 10px 12px; background: var(--raised); border: 1px solid var(--line); border-left: 3px solid var(--muted); border-radius: 8px; }
+.fl-box.s1 { border-left-color: var(--series-1); }
+.fl-box.s2 { border-left-color: var(--series-2); }
+.fl-box > b, .fl-final > b { display: block; }
+.flow small { display: block; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.flow small b { color: var(--ink); }
+.fl-arrow { padding: 7px 0 7px 14px; font-size: 12.5px; color: var(--ink); }
+.fl-arrow i { font-style: normal; color: var(--muted); margin-right: 8px; }
+.fl-lane > .fl-arrow:last-child { margin-top: auto; }
+.fl-exit { align-self: flex-start; margin: 6px 0 0 14px; padding: 2px 10px; font-size: 12px; color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; }
+.fl-final { display: flex; flex-direction: column; padding: 12px 14px; background: var(--raised); border: 1px solid var(--line); border-left: 3px solid var(--ink); border-radius: 8px; }
+.fl-final .fl-exit { margin-left: 0; }
+.fl-note { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.fl-note b { color: var(--ink); }
+@media (max-width: 760px) { .flow { grid-template-columns: 1fr; } .fl-lane + .fl-lane { margin-top: 8px; } }
 .evalpage details { margin: 14px 0; }
 .evalpage summary { cursor: pointer; font-weight: 600; color: var(--muted); }
 .evalpage ul.plain { padding-left: 18px; margin: 0 0 12px; max-width: 80ch; }

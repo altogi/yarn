@@ -176,6 +176,8 @@ export default function Evaluation({ onClose }: { onClose: () => void }) {
               (keyword + semantic): the reranker and graph boost need a server.
             </p>
 
+            <Pipeline />
+
             <h3>By kind of question (nDCG@10)</h3>
             <table className="ev heat">
               <thead><tr><th>Method</th>{Object.keys(TYPES).filter((t) => now.configs.bm25?.by_type[t] !== undefined).map((t) => <th key={t} className="num">{TYPES[t]}</th>)}</tr></thead>
@@ -287,5 +289,57 @@ function Cell({ v }: { v: number | null | undefined }) {
     <td className="num cell" style={{ background: `color-mix(in srgb, var(--series-1) ${Math.round(v * 62)}%, transparent)` }} title={`nDCG@10 ${v.toFixed(3)}`}>
       {v.toFixed(2)}
     </td>
+  )
+}
+
+// What each search step receives and what it passes on. The numbers are the defaults in yarn/retrieval/search.py.
+function Pipeline() {
+  return (
+    <>
+      <h3>Which passages go where</h3>
+      <p>
+        The last two rows of the table do not search again. They take the passages the first three rows already found and put them in a different order.
+        Follow the left lane for the passages and the right lane for what the graph adds.
+      </p>
+      <div className="flow" role="img" aria-label="Search pipeline: keyword and semantic search each return 50 passages, they are merged, the first 50 go to the reranker, and the graph boost is added to the reranker score.">
+        <div className="fl-q"><span>Start</span><b>The question</b></div>
+
+        <div className="fl-lane">
+          <div className="fl-head">Passages</div>
+          <div className="fl-two">
+            <div className="fl-box"><b>Keyword search</b><small>Scores all passages by shared words</small></div>
+            <div className="fl-box"><b>Semantic search</b><small>Scores all passages by closeness of meaning</small></div>
+          </div>
+          <div className="fl-arrow"><i>↓</i> the top 50 from each</div>
+          <div className="fl-box"><b>Merge</b><small>One list of 50 to 100 passages. A passage scores higher the nearer the top it was in either list, and highest if it was in both.</small></div>
+          <div className="fl-exit">Top 10 here = the “Keyword + semantic” row</div>
+          <div className="fl-arrow"><i>↓</i> the first 50 of the merged list; the rest are dropped</div>
+          <div className="fl-box s1"><b>Reranker</b><small>A slower model reads the question and one passage together, 50 times, and gives each passage a relevance score. Earlier scores are thrown away.</small></div>
+          <div className="fl-exit">Top 10 by that score = the “+ reranker” row</div>
+          <div className="fl-arrow"><i>↓</i> all 50, each with its reranker score</div>
+        </div>
+
+        <div className="fl-lane">
+          <div className="fl-head">Graph</div>
+          <div className="fl-box s2"><b>Find the names</b><small>Names in the question are matched to entities in the graph: “Megaspeed”, “Alice Huang”. No names, no boost.</small></div>
+          <div className="fl-arrow"><i>↓</i> those entities</div>
+          <div className="fl-box s2"><b>Take their neighbourhood</b><small>Every entity one link away, and the claims on those links. Links below “reported” status are left out.</small></div>
+          <div className="fl-arrow"><i>↓</i> a set of entities and claims</div>
+          <div className="fl-box s2"><b>Mark the passages</b><small><b>1.0</b> if the passage is the evidence for one of those claims, <b>0.5</b> if it only mentions one of those entities, <b>0</b> otherwise.</small></div>
+          <div className="fl-arrow"><i>↓</i> a boost for every passage in the corpus</div>
+        </div>
+
+        <div className="fl-final">
+          <b>Final score = reranker score (0 to 1) + 0.1 × boost</b>
+          <small>Only the 50 candidates are scored, so the graph can move a passage up by at most 0.1 and cannot bring in one that search missed.</small>
+          <div className="fl-exit">Top 10 = the “+ graph boost” row</div>
+        </div>
+
+        <div className="fl-note">
+          <b>The one exception.</b> When the question names two or more entities and asks how they are connected, the graph finds the shortest chain of links between them
+          and adds up to 3 evidence passages per link to the 50 candidates before the reranker runs. This is the only way a passage that search missed can reach the top 10.
+        </div>
+      </div>
+    </>
   )
 }
