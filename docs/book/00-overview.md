@@ -16,6 +16,15 @@ The running example is one news story: Nvidia chips allegedly diverted to China 
 - Code excerpts are short; follow the file paths for the whole thing.
 - Terms in **bold** on first use are defined there and collected in the [glossary](#glossary) at the end of this file, which grows with every chapter.
 
+### Two corpora
+
+The system was built and first measured on a corpus of 82 articles with 30 test questions. Later the corpus grew to 164 headlines and the test set to 60 questions, and the evaluations were run again.
+
+- Chapters 1 to 4 and 6 describe the build on the first corpus. Their counts (288 chunks, 567 claims and so on) are the ones from that build.
+- Chapters 5, 7, 8 and 9 report the evaluations on the larger corpus, next to the first results. Some conclusions changed, and the chapters say which.
+- Chapter 10 was not remeasured.
+- The retrospective puts both sets of numbers side by side.
+
 ### Chapter map
 
 | # | Chapter | You learn |

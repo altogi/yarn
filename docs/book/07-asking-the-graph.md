@@ -112,19 +112,27 @@ Answers and judgements are cached by a hash of (model, prompt, input), so a reru
 
 ### Results
 
-The official run (`eval/results/answers_2026-12-18T081624.json`, `REASON_MODEL` = Sonnet 5.5, all 30 gold questions; rerunning it costs 0 LLM calls):
+The latest run (`eval/results/answers_2026-12-22T084721.json`, `REASON_MODEL` = Sonnet 5.5) covers all 60 gold questions on the corpus of 164 headlines. The first 30 questions were written before the system existed. The other 30 were added afterwards, about people and events the first set doesn't touch ([Chapter 5](05-hybrid-and-eval.md) explains why). The last column is the original 30 on the first corpus of 82 articles, as measured when this chapter was first written.
 
-| Metric | Value |
-|---|---|
-| Citation precision (strict / lenient) | **0.880** / 0.937 |
-| Citation coverage | 0.653 |
-| Invented citation ids | 0 |
-| Abstention accuracy (unanswerable q27–q30) | **4/4** |
-| False abstentions (answerable questions) | 2 (q24, q26, both judged correct) |
-| Status language kept | **29/30** |
-| Answerable questions: correct / partial / incorrect | **22 / 4 / 0** of 26 |
+| Metric | All 60 | Original 30 | Added 30 | Original 30, first corpus |
+|---|---|---|---|---|
+| Citation precision (strict / lenient) | **0.935** / 0.967 | 0.930 / 0.965 | 0.940 / 0.970 | 0.880 / 0.937 |
+| Citation coverage | 0.684 | 0.670 | 0.700 | 0.653 |
+| Invented citation ids | 0 | 0 | 0 | 0 |
+| Abstention accuracy (unanswerable questions) | **8/8** | 4/4 | 4/4 | 4/4 |
+| False abstentions (answerable questions) | 6 | 2 (q22, q26) | 4 (q38, q46, q48, q50) | 2 (q24, q26) |
+| Status language kept | **59/60** | 29/30 | 30/30 | 29/30 |
+| Answerable questions: correct / partial / incorrect | **44 / 4 / 4** of 52 | 23 / 3 / 0 of 26 | 21 / 1 / 4 of 26 | 22 / 4 / 0 of 26 |
 
-**How noisy is that?** I ran the full set four times on Sonnet while fixing things. One of those changes was cosmetic: it only fixed how bold text was split into sentences, and the answers were the same:
+Three things to read from it:
+
+- **The original questions held up on a corpus more than twice the size.** 23 correct against 22, precision 0.93 against 0.88. Both differences are inside the judge noise measured below, so the honest reading is "no worse".
+- **The added questions produced the first wrong answers.** All four are the same failure: the answer says the sources lack a fact that they contain. The model never invented anything. It abstained when it shouldn't have.
+- **Three of those four are retrieval failures.** For q38 (Alibaba renting capacity), q46 (who vetted customers) and q48 (prosecutions not linked to Megaspeed), none of the passages graded "answers it" reached the top 10, so the context really didn't hold the answer. Given that context, abstaining was the right behaviour. Only q50 had an answering passage in the context (1 of 3) and still said the sources were silent.
+
+That changes which number to watch. On the first 30 questions "false abstentions" looked harmless: both answers were judged correct and the flag was only over-cautious. On the added questions it is the system's main failure, and it starts in retrieval, not in the prompt.
+
+**How noisy is that?** This was measured during the build, on the first corpus. I ran the full set four times on Sonnet while fixing things. One of those changes was cosmetic: it only fixed how bold text was split into sentences, and the answers were the same:
 
 | Run | Change | Precision | Status OK | Correct |
 |---|---|---|---|---|
@@ -132,88 +140,106 @@ The official run (`eval/results/answers_2026-12-18T081624.json`, `REASON_MODEL` 
 | 07:57 | judge input only (bold no longer stripped) | 0.874 | 29/30 | 25 |
 | 08:00 | "charged: alleged in a charging document" | 0.886 | 29/30 | 23 |
 | 08:05 | graph rebuilt after the date fix | 0.887 | 29/30 | 23 |
-| 08:16 | deterministic claim order (official) | 0.880 | 29/30 | 22 |
+| 08:16 | deterministic claim order | 0.880 | 29/30 | 22 |
 
-Re-judging *the same answers* moved precision by 0.044 and correctness by a question. So differences below ~0.05, or one or two questions, are judge noise, not progress. Chapter 5 found the same about retrieval deltas, and fixed it with a bootstrap. Here the honest statement is a range: **citation precision 0.87–0.92, status language 29–30/30, 22–25 of 26 answerable questions correct, 0 incorrect.** (Before the API limit hit, Opus 5.5 had answered and judged 13 questions: precision 0.945, 12 correct, 1 partial. That's inside the same noise.)
+Re-judging *the same answers* moved precision by 0.044 and correctness by a question. So differences below ~0.05, or one or two questions, are judge noise, not progress. Chapter 5 found the same about retrieval deltas, and fixed it with a bootstrap. The four incorrect answers on the added questions are well outside that noise. The gap between 0.93 and 0.94 precision on the two question sets is not.
 
-**What it cost.** Phase 7 made 332 LLM calls for $6.40 at list prices. Opus 5.5 before the limit: 46 calls, $2.04, 9–11 s per call. Sonnet 5.5 for everything after: 286 calls, $4.36 across five full runs and development, 3–5 s per call. A full Ask + judge run of 30 questions on Sonnet costs about $1.30 when nothing is cached, and $0 when it is.
+**What it cost.** During the build, Phase 7 made 324 LLM calls for $6.41 at list prices: Opus 5.5 before the API limit, then Sonnet 5.5 across five full runs and development. The two later runs cost $0.96 (the original 30 on the larger corpus) and $0.90 (the added 30), so a full Ask + judge run of 60 questions on Sonnet costs about $1.90 when nothing is cached, and $0 when it is.
 
 **Where the misses are:**
-- **Coverage (0.65–0.70) is the weakest number.** Sonnet writes a summary opening ("The link runs through Megaspeed…") and puts the citations on the bullets below. The rule says to cite those sentences too. It helped (0.63 → 0.70) but didn't close the gap. Precision is computed only over cited sentences, so uncited summaries don't hurt it. That is exactly why coverage has to be reported next to it.
-- **q19 and q22 (partial in this run)** swing between correct and partial from run to run. Both answers give the gist but leave out a detail the gold note names: the chair's 17 November date, and "groundless speculation".
-- **q17 and q18 (partial in every run):** each answer left out one source the gold note names (Malaysia's MITI probe in q17; Nvidia stopping sales to Megaspeed in June 2025 in q18). The retrieval got close but not all the way.
-- **q18's status slip:** the judge flagged "the diversion claim status is charged". The answer repeated the label correctly, but the label itself is the problem: extraction gave `Megaspeed DIVERTED_TO China` the status `charged`, because the indictment alleges it. Megaspeed isn't a defendant. Spelling it out as "charged: alleged in a charging document" fixed q16 and q20, but not q18. Chapter 3's predicate set should probably separate *alleged in a charge* from *charged in*.
+- **Coverage (0.68) is still the weakest number.** Sonnet writes a summary opening ("The link runs through Megaspeed…") and puts the citations on the bullets below. The rule says to cite those sentences too. It helped during the build (0.63 → 0.70) but didn't close the gap. Precision is computed only over cited sentences, so uncited summaries don't hurt it. That is exactly why coverage has to be reported next to it.
+- **The four incorrect answers (q38, q46, q48, q50)** are described above. Two of them miss the same fact: more than $800 million of Nvidia technology still reached Megaspeed's Malaysian unit after Nvidia's no-sell listing. q50 asks for it directly, and q54 (partial) needed it to show the conflict.
+- **q17 (partial on both corpora, in every run)** again leaves out Malaysia's MITI probe of Speedmatrix. With 35 passages graded "answers it" for this question, the top 10 fills up with the US and Singapore investigations.
+- **q16 and q22 (partial).** q16 lists Malaysia and China but leaves out Indonesia. q22 gives Nvidia's company statement instead of Jensen Huang's own words ("groundless speculation").
+- **The status slip moved.** On the first corpus it was q18: extraction gave `Megaspeed DIVERTED_TO China` the status `charged`, because the indictment alleges it, though Megaspeed isn't a defendant. On this run q18 is clean. The one flag is q06 ("Huang Le"), where the answer says Jensen Huang "admitted a relationship" and cites a claim that only records the relationship. The answer was still judged correct.
+- **q19, the temporal question that used to be partial, is now correct.** The answer now gives the board's earlier position in the words of three outlets.
 
 ### The questions this chapter must answer
 
-These are verbatim from the final run. They're the system's output, not my rewriting. The bracketed ids are clickable chips in the UI.
+These are verbatim from the latest run. They're the system's output, not my rewriting. The bracketed ids are clickable chips in the UI. The last one, q46, is one of the four wrong answers.
 
 #### q13 · What links the Super Micro indictment to Alice Huang?
 
-> The link is indirect and runs through Megaspeed. Each hop below has its own status.
+> The link runs through Megaspeed, and the sources describe it as indirect and alleged.
 > 
-> - **Alice Huang to Megaspeed:** She is a former Megaspeed executive. Per the sources, this is confirmed by parties [K11], and Al Jazeera describes Megaspeed as previously helmed by her [C2].
-> - **Megaspeed to the Super Micro case:** In December 2026 the DOJ unsealed a superseding indictment in the Super Micro-linked case (U.S. v. Liaw). Prosecutors allege Shuwei "Sam" Shao conspired with Liaw and Chang and diverted servers with Nvidia GPUs to China on behalf of Megaspeed and its customers [C3][K12][K13]. Fortune says this indictment "appears to connect" the earlier March charges to Megaspeed [C3][C9]. The indictment does not name Super Micro and refers to a publicly traded U.S. server maker [C3].
-> - **Super Micro's denial:** Supermicro identified itself as that manufacturer. It said Megaspeed "could not pass" its compliance process, was blocked in February 2025, and was never a customer or end user [C9]. The knowledge graph lists the claim that Megaspeed was a Super Micro customer as having no supporting source, and Supermicro disputes it [K27].
-> - **Alice Huang's other ties:** American intelligence officials allege she was an asset of Chinese intelligence, and Beijing and the Chinese Embassy dispute this [K15]. Jensen Huang admitted an affair with her [K26]. The charges do not accuse Nvidia or Jensen Huang of direct involvement [C9].
+> - **Alice Huang and Megaspeed:** Alice Huang is a former Megaspeed executive, and Megaspeed is the Singapore company she worked for between 2023 and 2025. [K24][C2] Her relationship with Nvidia CEO Jensen Huang led to his 11-day resignation. [C3]
+> - **Megaspeed and the indictment:** The DOJ alleges that Shuwei "Sam" Shao, a Chinese executive, worked for Megaspeed. [K21] Prosecutors allege he conspired with Super Micro cofounder Yih-Shyan "Wally" Liaw and Ruei-Tsang "Steven" Chang to divert servers with Nvidia chips to China on behalf of Megaspeed and its customers. [C7][C4] Fortune said the indictment appears to be the first official law-enforcement link between Megaspeed and chip-smuggling allegations. [C7] It also said the indictment appears to connect the earlier Super Micro charges to Megaspeed. [C7]
+> - **Other links:** A short-seller report cited by Fortune alleges possible smuggling links between Supermicro, Nvidia and Megaspeed. [C6] Megaspeed has denied wrongdoing. [C6] Alice Huang is reportedly under investigation over alleged links to Chinese AI companies that may have violated export rules. [C2]
 > 
-> Nothing in the sources shows Alice Huang named in the indictment.
+> None of the sources say Alice Huang is charged in the Super Micro case. Her only named tie to it is her past role at Megaspeed. [C7]
 
-*Abstained: no · judged **correct**, status language kept · 9 citations · missing: No source says Alice Huang is charged in, or named in, the Super Micro indictment. No source gives evidence of a direct personal link between her and Liaw, Chang or Sun.*
+*Abstained: no · judged **correct**, status language kept · 7 citations · missing: No source says Alice Huang is named in or charged in the indictment, or that she personally took part in the Super Micro diversion.*
 
 #### q23 · How much Nvidia hardware did Megaspeed buy?
 
-> Sources give different figures, and none is confirmed as a total:
-> - **~$2 billion:** The New York Times reported this in October 2025, and the figure is flagged as conflicting with others. [K4][C1]
-> - **$3.2 billion:** One report gives this figure, and it is also flagged as conflicting. Other reporting describes it as a further $3.2 billion in Nvidia systems Megaspeed was planning before it stopped buying in July 2025. [K8][C9]
-> - **More than $4.8 billion:** The New York Times reported this over two years, in November 2026. [K7][K10][C6]
-> - **At least $4.6 billion (S$5.9 billion):** Bloomberg reported this. [K9]
-> - **$13.3 billion:** Reuters reviewed 110 internal contract approvals from 2024–2025 covering Nvidia AI hardware and computing power. Reuters said this figure includes deposits, amendments, financing and overlapping transactions, so it is not completed chip sales. [C5]
+> Sources give different figures, and none settles a single total. Each figure is below with its source:
+> - **~$2 billion:** The New York Times reported in October 2025 that Megaspeed spent roughly $2 billion on Nvidia AI processors. [C1][K11]
+> - **$3.2 billion:** One source reported this figure, first reported 2025-10-10. [K20]
+> - **$4.8 billion or more:** The New York Times reported more than $4.8 billion over the past two years. About $2 billion of the chips were reportedly installed in data centers in Malaysia and Indonesia. [C3][K17][K25]
+> - **At least $4.6 billion:** Bloomberg reported this figure. [K23]
+> - **$13.3 billion:** Reuters reviewed internal contract approvals that totaled about $13.3 billion. This figure includes deposits, amendments, financing and overlapping transactions. Reuters said it is not Nvidia's or Megaspeed's revenue or the value of chips actually sold. [C5][K13]
+> - **More than $800 million:** The Times reported this figure, citing shipping records. [K10][K8]
+> - **Specific order:** In July 2025, Megaspeed's subsidiary Speedmatrix ordered 249 GB300 modules for $804 million from Aivres Systems. [C5]
 > 
-> Other reports describe the purchases only as "billions of dollars' worth" and say Megaspeed was Nvidia's largest customer in south-east Asia. [K2][K5][K6]
-> One specific order: Speedmatrix, a Megaspeed subsidiary, ordered 249 GB300 modules for $804 million from Aivres in July 2025, per Reuters. [K24][C5]
+> Megaspeed denies wrongdoing. [C5]
 
-*Abstained: no · judged **correct**, status language kept · 13 citations · missing: No source gives a single confirmed total of Nvidia hardware Megaspeed bought.*
+*Abstained: no · judged **correct**, status language kept · 11 citations · missing: No source gives a single definitive total of hardware actually purchased. The figures differ in scope and time period.*
 
 #### q24 · Was Alice Huang a Chinese intelligence asset?
 
-> The sources don't establish that she was. They report only allegations, and she and others dispute them.
-> 
-> - **US allegation:** The New York Times, citing people briefed on the surveillance, reported that US intelligence officials concluded she was passing information to Beijing. [C1][C3][K1][K13] The Times also reported that Trump was briefed and did not act. [C1]
-> - **Singapore:** The WSJ reported that Singapore's intelligence agency suspected she was an asset of China's Ministry of State Security. [K17] The Singapore Government said neither it nor its officials said this. It also said no investigations were conducted in respect of Alice Huang. [C5] The sources do not reconcile this with the claims that Singapore investigated her. One claim attributes such an investigation to PM Lawrence Wong, and it is disputed by the Singapore Police Force. [K6]
-> - **Denials:**
->   - The Chinese embassy called the allegations "groundless smears and slanders." [C1]
->   - Jensen Huang told Congress he did not know, and still does not believe, that she is a Chinese intelligence asset. [C4][C9]
->   - Jensen Huang called the claims "groundless speculation." [C6]
-> - **Verification:** TweakTown noted that no intelligence allegations have been independently confirmed beyond the Times' anonymous sources. It said the claims against her remain unproven. [C2]
+> **No source establishes that she was; it is alleged and disputed.**
+> - US officials allege it. The New York Times, citing people briefed on the surveillance, reported that US intelligence agencies suspected she passed commercial information to Beijing [C1][K18]. A classified Rubio memo reportedly indicated the MSS had recruited her, "potentially as an asset" [C2][K4].
+> - Other US assessments are weaker. Reuters' sources said the FBI assessed that US intelligence does not show she is an officer or asset of Chinese intelligence [C2]. The CIA said the reporting does not clearly show she had sensitive national security information or was passing it to China, but it left open that new evidence may emerge [C2]. The CIA also reportedly judged that she was in touch with China's spy agency because Chinese law requires citizens to cooperate [C9]. DNI Jay Clayton said it was unclear whether she was an asset [C9].
+> - Denials: the Chinese embassy called the allegations "groundless smears and slanders" [C1]. Jensen Huang told Congress he did not believe she was an asset [C3][C6]. TweakTown noted that the claims rest on the Times' anonymous sources and remain unproven [C4].
+> - Singapore: a WSJ query said Singapore's intelligence agency suspected she was an MSS asset [K17]. Singapore's government said it never said this and that it conducted no such investigation of her [C7].
 
-*Abstained: yes · judged **correct**, status language kept · 11 citations · missing: No source confirms she was a Chinese intelligence asset. The claim rests on anonymous US officials as reported by the NYT, and no charge or public evidence is cited.*
+*Abstained: no · judged **correct**, status language kept · 10 citations · missing: No source gives confirmed proof, a charge or a finding that she was an asset. Reuters could not determine the details of the intelligence reports.*
 
 #### q25 · Did Singapore investigate Alice Huang?
 
-> Yes. Singapore's Ministry of Home Affairs confirmed on 12 Nov 2026 that the police investigated Alice Huang over suspected involvement in possible domestic offences. The offences concerned potential false declarations on server purchases, and she was investigated as Megaspeed's then-CEO, chairperson and a key controller. [C7][K5]
-> - **Not espionage:** MHA said she was not based in Singapore and was not investigated for espionage. [C7][C1]
-> - **Outcome:** In February 2026 police, in consultation with the Attorney-General's Chambers, found insufficient evidence of offences over the declarations. Police assessed that she had given SPF information she knew to be inaccurate, to downplay her role. She received a stern warning and was barred from re-entering Singapore. [C1][C3]
-> - **Passport:** Her passport was impounded on 24 June 2025 to secure her attendance. [C7]
-> - **PM Wong:** On 24 Nov 2026 PM Lawrence Wong said Singapore took her in, investigated her and released her because there was no basis for prosecution. [C10][K1]
-> - **Denial:** MHA and SPF rejected a WSJ report that Singapore had investigated her ties to China or Jensen Huang. They said no such investigations were conducted. [C8]
+> **Yes, for suspected server-declaration offences, but not for espionage.** Singapore's Ministry of Home Affairs (MHA) confirmed that police and Customs investigated Huang over possible false declarations in server purchases. They investigated her because she was then Megaspeed's CEO, chairperson and a key controller. [C5][K8]
+> - MHA said she was not based in Singapore and was not investigated for espionage. [C5][C3]
+> - Her passport was impounded on 24 June 2025 to secure her attendance, and police interviewed her that day. [C5]
+> - MHA said police concluded there was insufficient evidence she committed offences over the declarations. [C3][C4]
+> - She did receive a stern warning. MHA said police assessed that she gave information she knew to be inaccurate, to downplay her role. [C3][C4]
+> - PM Lawrence Wong said on 24 Nov 2026 that Singapore took her in and investigated her. He said she was released because there was no basis for further prosecution. [C9][K10]
+> - **Disputed point:** Singapore denied the WSJ account that it separately investigated her China ties or suspected her of being an intelligence asset. It said no such investigations took place. [C7] The WSJ had reported that Singapore's intelligence agency suspected her of being a Chinese Ministry of State Security asset. [K12]
 
-*Abstained: no · judged **correct**, status language kept · 7 citations*
+*Abstained: no · judged **correct**, status language kept · 8 citations*
 
 #### q27 · What sentence did Wally Liaw receive?
 
-> No source reports a sentence for Wally Liaw. He has not been convicted in these sources. He was charged in March 2026 and has pleaded not guilty [C4][C6]. As of the DOJ's December 8, 2026 announcement, he was awaiting trial [C7]. He faces three conspiracy counts: violating the Export Controls Reform Act (maximum 20 years), smuggling (maximum 5 years) and defrauding the United States (maximum 5 years) [C2]. The DOJ says any sentence would be set by a judge [C2].
+> No source reports a sentence for Wally Liaw. He hasn't been convicted. Prosecutors charged him in an indictment unsealed in March 2026 [K2][C9]. A DCD report (2026-10-01) says he pleaded not guilty [C7]. Fortune (2026-11-11) reports his trial was pushed back from November 2026 to March 2027 [C8]. A WJLA report (2026-12-08) describes him as awaiting trial [C6]. The 20-year, five-year and five-year figures in the sources are statutory maximums for the three counts, not a sentence he received [C4].
 
-*Abstained: yes · judged **correct**, status language kept · 4 citations · missing: No source reports a verdict, conviction or sentence for Liaw. The latest status in the sources is that he is awaiting trial (as of 2026-12-08).*
+*Abstained: yes · judged **correct**, status language kept · 6 citations · missing: No source reports a verdict, plea deal or sentence for Liaw. The latest sources say he is awaiting trial.*
 
 #### q19 · What had Nvidia's board said about reinstating Huang before 23 November 2026?
 
-> Before 23 November 2026, the board had ruled out Huang's return. Sources say this happened when Nvidia reported third-quarter results, six days before the reinstatement [C5]. AP described it as the board "rejecting Huang's offer to return" just days earlier [C4]. Huang had resigned on Nov 12 amid pressure over his affair, and CFO Colette Kress became interim CEO [C3]. Another outlet says the board reversed its decision less than a week after ruling out his return [C6]. The sources give no wording of the earlier statement beyond this.
+> Before the Nov. 23 reinstatement, the board had said it did not intend to reinstate Huang and would seek a new leader.
+> - Fortune and AOL report that the board reversed course on Nov. 23, "just days after announcing that it did not intend to do so" [C7][C8][C9].
+> - AP reported that the board had rejected Huang's offer to return days earlier [C6].
+> - Reuters said the board reversed its decision despite "assurances that it would seek a new leader" [C10].
+> - Huang had resigned on Nov. 12, and CFO Colette Kress became interim CEO [C4][C8].
+> 
+> The sources don't give the date or exact wording of the earlier board statement.
 
-*Abstained: no · judged **partial**, status language kept · 4 citations · missing: The exact wording and date of the board's earlier statement ruling out Huang's return are not given in the sources.*
+*Abstained: no · judged **correct**, status language kept · 6 citations · missing: The date and exact wording of the board's earlier statement that it would not reinstate Huang.*
+
+#### q46 · Who at Nvidia was responsible for vetting customers such as Megaspeed?
+
+> The sources don't name any Nvidia employee or team responsible for vetting Megaspeed. They do say a little about how Nvidia described its vetting.
+> 
+> - At a congressional hearing, Rep. Kim asked Jensen Huang what vetting Nvidia did before signing Megaspeed as a cloud partner in November 2023. Huang defended the partnership and called Megaspeed a "customer of a customer." He said Nvidia evaluates smaller providers for technical and financial capacity. [C8]
+> - Huang also said knowing "our customers' customers is harder to do." McCormick asked him, "Were you even trying?" [C8]
+> - Treasury Secretary Scott Bessent publicly asked whether Nvidia knew its client and whether it made a robust effort to prevent leakage to pass-through shell companies. [C3]
+> - Nvidia put Megaspeed on its "no sell" list in June 2025, according to the Commerce and Justice Departments' joint statement as TechPowerUp reported it. [C10]
+
+*Abstained: yes · judged **incorrect**, status language kept · 3 citations · missing: No source identifies the specific Nvidia executive, department or compliance team responsible for customer vetting.*
 
 
-Read them as an analyst would. q23 keeps five totals and one single order apart, with a source for each. It says why they can't be added up (planned vs completed purchases, contract approvals vs sales) instead of averaging. q24 never says "she was", and the denials sit next to the allegation. q25 separates the false-declaration probe (confirmed) from the espionage investigation Singapore denies. q27 abstains, but still tells you everything the sources do establish. q19, the temporal question that used to fail, now uses articles from 23 November for what the board had said days earlier. It's judged partial because it doesn't name the chair or the date.
+Read them as an analyst would. q23 keeps six figures and one single order apart, with a source for each, and says why the $13.3 billion can't be read as sales. q24 never says "she was". On the larger corpus it also has the weaker US assessments (FBI, CIA, the DNI) next to the allegation, which the first corpus didn't contain. q25 separates the false-declaration probe (confirmed) from the espionage investigation Singapore denies. q27 abstains, but still tells you everything the sources do establish, including that the 20-year figure is a statutory maximum. q19 uses articles from 23 November for what the board had said days earlier.
+
+q46 is what failure looks like. The answer is fluent, cited and careful, and it is wrong: several articles name Nvidia's general counsel, Tim Teter, as the person responsible for customer checks. None of those passages was in the ten the model saw. Nothing in the answer tells a reader that. The "missing" line reads as a fact about the sources when it is a fact about the search.
 
 ## How it's built
 
@@ -268,14 +294,16 @@ The second curl is worth trying. With `as_of` set to 30 September 2026, before t
 
 ## The running question
 
-*What links the Super Micro indictment to Alice Huang?* Chapter 6 answered it with two clicks. Now the system answers it in words (q13 above): **Megaspeed is the link, and the link is indirect.** Alice Huang is a confirmed *former* Megaspeed executive. The December superseding indictment alleges that Shao diverted servers on behalf of Megaspeed and its customers. She isn't named or charged in it. Each hop carries its status. Supermicro's denial, and the absence of any charge against Nvidia or Jensen Huang, are in the answer, not left out. On the board, the threads the answer cites pulse, and the three on the path stay lit.
+*What links the Super Micro indictment to Alice Huang?* Chapter 6 answered it with two clicks. Now the system answers it in words (q13 above): **Megaspeed is the link, and the link is indirect.** Alice Huang is a former Megaspeed executive. The December superseding indictment alleges that Shao diverted servers on behalf of Megaspeed and its customers. She isn't named or charged in it, and the answer says so. Each hop carries its status. On the board, the threads the answer cites pulse, and the ones on the path stay lit.
+
+The answer on the first corpus also carried Supermicro's denial (that Megaspeed failed its compliance process and was never a customer). This one doesn't: with more articles competing for ten slots, that passage dropped out. The answer is still judged correct, but it is a smaller version of the q46 problem.
 
 What it can't yet do is *investigate*: decide it needs a second search, notice a denial it hadn't looked for, check its own draft. That's Chapter 8.
 
 ## Interview drill
 
-1. **How do you stop a RAG system from stating allegations as facts?** *Three layers. The data keeps status per claim, derived from the evidence and never upgraded. The context hands the model that status in words ("alleged_by_officials; per US officials; disputed by Beijing"). The prompt maps each status to its verb. Then you measure it: a per-answer status check, 29–30/30 here. The remaining slip came from the data (a "charged" label on a non-defendant), not from the model.*
-2. **What's citation precision, and why isn't it enough on its own?** *The share of cited sentences that their own citations support: 0.87–0.92 here. It ignores uncited sentences, so a model that cites only what it is sure of scores well. Report coverage next to it (0.65 here).*
+1. **How do you stop a RAG system from stating allegations as facts?** *Three layers. The data keeps status per claim, derived from the evidence and never upgraded. The context hands the model that status in words ("alleged_by_officials; per US officials; disputed by Beijing"). The prompt maps each status to its verb. Then you measure it: a per-answer status check, 59/60 here.*
+2. **What's citation precision, and why isn't it enough on its own?** *The share of cited sentences that their own citations support: 0.94 here. It ignores uncited sentences, so a model that cites only what it is sure of scores well. Report coverage next to it (0.68 here). And neither sees a wrong abstention: four answers here were well cited and wrong, because the passage with the answer never reached the model.*
 3. **A user asks "what had X said before date D". What do you filter?** *Not the sources. Later articles report earlier events. Filter by publication date only when the question is "what was known by D" (the timeline). Otherwise pass D as an event cutoff and make the model respect it.*
 4. **Your LLM judge says precision went from 0.918 to 0.874. Did you break something?** *Not necessarily. Re-judging identical answers moved it by 0.044. Run the judge more than once or bootstrap over questions, and report a range. Treat deltas below the noise as no change.*
 5. **What breaks first at 100 times the data?** *The context budget. With 15,000 claims, "the named entities' neighbourhood" is thousands of lines, and "ten CUSTOMER_OF claims" becomes a thousand. You'd need claim-level retrieval (rank claims by the question, as chunks are ranked), aggregation before the prompt ("8 figures from 6 outlets"), and community summaries for global questions (Chapter 10). The judge's cost grows linearly with answers, so sample it in CI.*

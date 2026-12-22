@@ -168,29 +168,43 @@ A judge call grades each item `yes / partial / no` and checks status language. A
 - at most one sentence was cut;
 - the run stayed in budget.
 
-Official run (`eval/results/agent_2026-12-18T082833.json`, Sonnet 5.5, default budget):
+Latest run (`eval/results/agent_2026-12-21T195257.json`, Sonnet 5.5, default budget, on the corpus of 164 headlines):
 
 | Task | Success | Coverage | Tool calls | Model calls | Tokens | Seconds | Verifier |
 |---|---|---|---|---|---|---|---|
-| t1 how did chips reach China | ✓ | 0.92 | 5 | 7 | 96k | 73 | passed first time |
-| t2 SDNY who's-who | ✓ | 1.00 | 4 | 6 | 66k | 64 | passed first time |
-| t3 Alice Huang timeline | ✗ | 0.67 | 5 | 6 | 78k | 45 | passed first time |
-| t4 the dollar figures, by source | ✗ | 0.70 | 6 | 8 | 97k | 51 | 1 revision |
-| t5 the intelligence allegation, sourced | ✓ | 0.90 | 5 | 10 | 113k | 57 | 1 revision |
-| **Total** | **3/5** | **0.84** | 25 | 37 | 450k | 58 avg | status 5/5, in budget 5/5 |
+| t1 routes by which chips reached China | ✗ | 0.50 | 6 | 7 | 80k | 51 | 1 revision |
+| t2 SDNY who's-who | ✓ | 0.80 | 5 | 8 | 113k | 65 | 1 revision |
+| t3 the Singapore investigations | ✗ | 0.50 | 5 | 6 | 72k | 38 | passed first time |
+| t4 the dollar figures, by source | ✗ | 0.60 | 7 | 9 | 128k | 66 | 1 revision, then a sentence cut |
+| t5 the intelligence allegation, for and against | ✓ | 0.90 | 6 | 10 | 113k | 61 | 1 revision |
+| **Total** | **2/5** | **0.66** | 29 | 40 | 508k | 56 avg | status 4/5, in budget 5/5 |
 
-Cost: 42 calls (including the judge), **$1.03** for all five tasks, or about $0.20 per brief.
+Cost: 45 calls (including the judge), **$1.20** for all five tasks, or about $0.24 per brief.
 
-The failures are informative.
+The same five tasks on the first corpus of 82 articles (`agent_2026-12-18T082833.json`) scored better:
 
-- **t3** lacks two specifics: the date of the 24 June 2025 police interview and the impounded passport. Both sit in one Singapore-ministry passage that the agent never retrieved.
-- **t4** has every dollar figure and the right outlet for each. It doesn't say *which period and which unit* each figure covers ("$2bn via the Malaysian unit, earlier period"). That needs reading the passages closely, not more calls.
+| | First corpus (82 articles) | Latest (164 headlines) |
+|---|---|---|
+| Success | 3/5 | 2/5 |
+| Mean coverage | 0.84 | **0.66** |
+| Per task (t1 to t5) | 0.92, 1.00, 0.67, 0.70, 0.90 | 0.50, 0.80, 0.50, 0.60, 0.90 |
+| Status language kept | 5/5 | 4/5 |
+| Passed the verifier first time | 3/5 | 1/5 |
+| Tool calls, tokens | 25, 450k | 29, 508k |
+| Cost | $1.03 | $1.20 |
 
-Neither failure is about status. Status language held in 5/5 briefs, and no brief stated an allegation as fact.
+**More sources made the agent worse.** The corpus more than doubled. The agent made four more tool calls and read 13% more tokens, so each call showed it a smaller share of what there was. Coverage fell on four of five tasks.
+
+- **t1** is the largest drop (0.92 → 0.50) and the only status failure. The brief covers Speedmatrix and the Indonesia and Malaysia routes, but not Shao's charges or the Super Micro scheme, and it says the Super Micro link to Megaspeed isn't established. It also rates a general claim "charged" while saying Megaspeed's status as a defendant is unknown. On the first corpus the same task found all of this.
+- **t3** misses the same specifics as before, and more: no 24 June 2025 police interview, no impounded passport, and it doesn't separate the espionage question from the false-declaration probe. Those facts sit in a few Singapore ministry passages that the agent didn't retrieve.
+- **t4** has every dollar figure. It still doesn't say *which period and which unit* each figure covers, and it now misses the basis for Bloomberg's number (136,000 units, from customs data). That needs reading the passages closely, not more calls.
+- **t2 and t5** pass. t2 lost a little: it doesn't say plainly that Shao acted for Megaspeed, or that the defendants are presumed innocent.
+
+This is the answer eval's finding ([Chapter 7](07-asking-the-graph.md)) at a larger scale. There, four answers were wrong because the right passage wasn't among the ten the model saw. Here a brief is built from five to seven tool results, each one a slice of what matched, and on the larger corpus the slice is thinner. The checklists were written for the first corpus and weren't changed, so the comparison is fair. Five tasks is a small sample, and a single run of an agent isn't deterministic, so treat 2/5 against 3/5 as a direction, not a measurement. The drop in mean coverage across four tasks is the stronger signal.
 
 ### More exploration made it worse
 
-The obvious fix for missed details is to force more gathering. With `min_tools=8` (eval `agent_2026-12-18T083540.json`):
+The obvious fix for missed details is to force more gathering. This was tested during the build, on the first corpus, and has not been rerun on the larger one. With `min_tools=8` (eval `agent_2026-12-18T083540.json`):
 
 | | Default (min 0) | min_tools = 8 |
 |---|---|---|
@@ -201,7 +215,7 @@ The obvious fix for missed details is to force more gathering. With `min_tools=8
 | Cost | $1.03 | $1.64 |
 | Mean seconds | 58 | 73 |
 
-t3 found the ministry passage on its seventh call. But t1, with 30% more context, dropped the Indonesia route and Sun's plea, which it had covered before. More context is not more attention. Past a point, near-duplicate passages crowd out the specific ones, and the draft becomes a summary of the most repeated facts. The default stays at 0: the agent decides when it has enough, and the disconfirmation rule ensures it has checked at least once.
+t3 found the ministry passage on its seventh call. But t1, with 30% more context, dropped the Indonesia route and Sun's plea, which it had covered before. More context is not more attention. Past a point, near-duplicate passages crowd out the specific ones, and the draft becomes a summary of the most repeated facts. The larger corpus has since made the same point in a different way: more passages about the same events, and lower coverage. The default stays at 0: the agent decides when it has enough, and the disconfirmation rule ensures it has checked at least once. What the agent needs is tools that rank and deduplicate better, not a larger budget.
 
 ## How it's built
 
@@ -265,7 +279,7 @@ In the UI, watch the board while the trace runs. Each tool result pulses the car
 
 ## The running question
 
-*"What links the Super Micro indictment to Alice Huang? Trace the chain and give each link's status."* The agent used 6 tool calls (graph_path, three graph_neighbors, two searches, the last one a disconfirming search for denials) and 9 model calls, 97k tokens, 74 s. It passed verification after one revision.
+*"What links the Super Micro indictment to Alice Huang? Trace the chain and give each link's status."* This run is from the build, on the first corpus. The agent used 6 tool calls (graph_path, three graph_neighbors, two searches, the last one a disconfirming search for denials) and 9 model calls, 97k tokens, 74 s. It passed verification after one revision.
 
 > **Chain from the Super Micro indictment to Alice Huang.** The link runs through Megaspeed. The sources I retrieved do not show Alice Huang being named or charged in the indictment.
 >
@@ -286,7 +300,7 @@ The statuses are right: charged, pleaded not guilty, admitted, alleged by offici
 1. **What's the difference between a RAG pipeline and an agent, concretely?** *Who decides the next retrieval. In RAG, code decides: retrieve once, then generate. In an agent, the model decides, one tool call at a time, based on what the last call returned. The mechanics are the same API call in a loop. What changes is that the control flow is now data the model produces, so you need budgets, guards and verification at the boundaries.*
 2. **How do you make an agent follow a method reliably?** *Turn the steps you care about into tools, and check them in code. Here `submit_draft` refuses until a hypothesis exists and at least one call has followed it. Leave the steps that only help the model (how many searches, which tool first) to the prompt. Measure compliance from the event log.*
 3. **Your agent cites sources. How do you know the citations are real?** *Three checks. (1) The id must have been returned by a tool in this run, or it's flagged as unknown. (2) A separate verifier reads each sentence beside the text of the ids it cites. (3) Unsupported sentences get one revision, then they're cut and the brief says so. The verifier shares no context with the author.*
-4. **Would more tool calls improve recall?** *Not here. Forcing 8+ calls raised cost 60% and lowered checklist coverage from 0.84 to 0.80. One task gained a fact, another lost two it had found before. The bottleneck was reading closely, not finding passages. Measure before you raise a budget.*
+4. **Would more tool calls improve recall?** *Not here. On the first corpus, forcing 8+ calls raised cost 60% and lowered checklist coverage from 0.84 to 0.80. One task gained a fact, another lost two it had found before. Doubling the corpus had a similar effect without any change to the agent: coverage 0.84 → 0.66. The bottleneck is what each tool call puts in front of the model, not how many calls it makes. Measure before you raise a budget.*
 5. **What breaks first at 100 times the data?** *Context per tool call. With 10,000 claims, `graph_neighbors("Megaspeed")` returns thousands, and 7,000 characters of it is a random slice. Tools must rank and aggregate: top-k by relevance to the current sub-question, then "and 4,200 more" with counts by status. The next thing to break is the verifier's input, since every cited passage is pasted in. Use claim-level quotes rather than whole chunks. Cost scales with tool calls × context, so cache tool results per (tool, args, data version).*
 
 ## Glossary additions

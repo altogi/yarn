@@ -33,7 +33,7 @@ Spec: PROJECT_YARN.md (§15 lists the phases). Resume from the first unchecked p
 
 ## Next
 
-All phases done. Book PDF for the Boox Note Air (docs/book/yarn-book.pdf), emailed to the user.
+All phases done. Book PDF for the Boox Note Air (docs/book/yarn-book.pdf), emailed to the user. Book rewritten on 2026-12-22 from the evaluations on the larger corpus (not re-sent).
 
 ## Open gaps
 

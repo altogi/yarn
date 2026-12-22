@@ -10,19 +10,36 @@ Ten chapters built Yarn, from a seed list of URLs to an agent and a story-wide s
 
 ## The whole thing, in numbers
 
-| | |
-|---|---|
-| Corpus | 79 articles with text (67 originals, 12 syndicated copies), 3 paywalled metadata records, 288 chunks |
-| Graph | 102 entities, 154 claims, 109 YARN threads, 489 supporting quotes, 23 denials |
-| Expected board (§4.3) | 19/20 edges with exact status; the missing one has no source sentence |
-| Retrieval, nDCG@10 (26 questions) | BM25 0.689 → dense 0.723 → hybrid 0.762 → reranked 0.789 → graph-aware 0.800 |
-| Ask (30 questions) | Citation precision 0.88, coverage 0.65, abstention 4/4, status 29/30, 22 correct, 4 partial, 0 incorrect |
-| Investigate (5 tasks) | 3/5 succeed, checklist coverage 0.84, status 5/5, about 5 tool calls and 58 s per task |
-| Global Ask | "Main threads" answered with 25 cited claims across all three threads; local Ask missed one |
-| Code | About 6,200 lines of Python, 1,400 of TypeScript, 73 tests (59 test functions, some parametrised), CI with an eval gate |
-| LLM spend, whole build | 974 calls, **$15.96** at list prices: extraction $2.46, retrieval labels $3.43, answers and their judge $6.35, agent $3.19, communities $0.39, resolution $0.14 |
+The build was measured on a first corpus of 82 articles with 30 gold questions. Afterwards the corpus was doubled and so was the gold set, and everything was measured again. Both are shown, because the difference between the columns is the most important result in the book.
 
-The cheapest part was the part everything depends on: extraction, at $2.46 for 288 chunks. The most expensive was *measuring*: labels, judges and evaluation runs cost more than building.
+| | First corpus, as built | Larger corpus, remeasured |
+|---|---|---|
+| Corpus | 79 articles with text (67 originals, 12 syndicated copies), 3 paywalled metadata records, 288 chunks | 184 articles with text (161 originals, 23 syndicated copies), 3 paywalled metadata records, 738 chunks; 164 headlines |
+| Graph | 102 entities, 154 claims, 109 YARN threads, 489 supporting quotes | 191 entities, 269 claims, 191 YARN threads, 1,064 supporting quotes |
+| Expected board (§4.3) | 19/20 edges with exact status | 18/20 |
+| Gold set | 30 questions (26 answerable), 1,085 graded labels | 60 questions (52 answerable), 2,829 graded labels |
+| Retrieval, nDCG@10 | BM25 0.689 → dense 0.723 → hybrid 0.762 → reranked 0.789 → graph-aware 0.800 | BM25 0.620 → dense 0.630 → hybrid 0.702 → reranked 0.699 → graph-aware 0.712 |
+| … original 26 questions / added 26 | | graph-aware 0.750 / 0.674; hybrid 0.732 / 0.671 |
+| Ask | 30 questions: citation precision 0.88, coverage 0.65, abstention 4/4, status 29/30; 22 correct, 4 partial, 0 incorrect | 60 questions: citation precision 0.94, coverage 0.68, abstention 8/8, status 59/60; 44 correct, 4 partial, 4 incorrect |
+| Investigate (5 tasks) | 3/5 succeed, checklist coverage 0.84, status 5/5 | 2/5 succeed, checklist coverage 0.66, status 4/5 |
+| Global Ask | "Main threads" answered with 25 cited claims across all three threads; local Ask missed one | communities rebuilt; the comparison was not remeasured |
+| LLM spend | 977 calls, **$16.31** at list prices | 1,100 more calls, **$12.74**: extraction $3.91, labels $2.52, answers and their judge $1.86, agent $2.65, communities $1.50, resolution $0.29 |
+
+Code, at the end: about 7,600 lines of Python, 2,500 of TypeScript, 73 tests (59 test functions, some parametrised), CI with an eval gate. Whole project: 2,077 LLM calls, **$29.05**.
+
+The cheapest part of the build was the part everything depends on: extraction, at $2.67 for 288 chunks. The most expensive was *measuring*: labels, judges and evaluation runs cost more than building.
+
+## What the second measurement showed
+
+Three things, in order of how much they should change what you believe.
+
+**The last two retrieval steps didn't hold up.** On the first corpus, reranking and the graph boost took hybrid search from 0.762 to 0.800, and Chapter 5 kept both. On the larger corpus and the larger gold set they take it from 0.702 to 0.712. The reranker alone is a coin flip (26 wins, 25 losses) for 60 times the latency. Only one step in the whole stack is solid on both measurements: combining keyword and semantic search.
+
+**The first test flattered the system by about 0.08.** The tuned stack scores 0.750 on the 26 questions its settings were chosen on, and 0.674 on 26 questions written afterwards. Same corpus, same day, same code.
+
+**More sources made the answering layers worse, not better.** Ask gave its first wrong answers (4 of 52), all of them wrong abstentions, and three of the four because the passage with the answer wasn't in the top 10. The agent's checklist coverage fell from 0.84 to 0.66 with no change to the agent. The graph grew too: more entities, more hubs, more paths between any two names, and less signal in each. Everything downstream of retrieval inherits its misses, and a bigger corpus means more misses unless retrieval improves with it.
+
+What did hold: citation precision (0.88 → 0.94), abstention on unanswerable questions (8/8), status language (59/60), and no invented citation in any run. The system got less complete on the larger corpus. It did not get less honest.
 
 ## What I'd do differently
 
@@ -30,7 +47,11 @@ The cheapest part was the part everything depends on: extraction, at $2.46 for 2
 
 **Split "charged" from "alleged in a charging document".** Related to the above. An indictment *charges* defendants and *alleges* facts about others. The data model has one status for both, and the context code patches it at render time. A separate `alleged_in_charges` status would have been cleaner from Phase 3.
 
-**Hold out part of the gold set.** λ (graph boost), hop count and fusion choice were tuned on the same 26 questions they're reported on. With so few questions a split is painful, but even a 20/6 split would have turned "0.800" from a tuned number into an estimate.
+**Hold out part of the gold set.** λ (graph boost), hop count and fusion choice were tuned on the same 26 questions they're reported on. With so few questions a split is painful, but even a 20/6 split would have turned "0.800" from a tuned number into an estimate. The 26 questions added later did that job after the fact, and the estimate was 0.674.
+
+**Grow the gold set with the corpus, and before trusting a small effect.** Three of Chapter 5's conclusions (the reranker fixes the order, the graph helps multi-hop questions, λ barely matters) were fair readings of 26 questions and wrong on 52. Each came with a caveat about sample size. A caveat doesn't stop a default from shipping.
+
+**Tell the reader when an abstention might be a search failure.** "No source names who was responsible" reads as a fact about the sources. Four times it was a fact about the top 10. An answer that abstains should say how much it looked at, and the app should offer a wider search before accepting "not in the sources".
 
 **Measure the judge before trusting it.** Chapter 7 found that re-judging identical answers moved precision by 0.044. That should have been measured in Chapter 5, before any comparison was reported. Every judged metric should come with its judge-noise interval, and with judge-vs-human agreement on a sample (only a 10-label spot check was done).
 
@@ -118,14 +139,14 @@ The role: Senior Data Scientist, Agentic Systems, at a company selling sanctions
 
 Three things in the domain column matter more than any technique.
 
-- **Status discipline.** Risk intelligence that states an allegation as fact is a legal liability. Yarn never upgrades a status. It keeps attributions and makes denials first-class, and every layer measures status language: 29/30 answers, 5/5 briefs.
+- **Status discipline.** Risk intelligence that states an allegation as fact is a legal liability. Yarn never upgrades a status. It keeps attributions and makes denials first-class, and every layer measures status language: 59/60 answers, 4/5 briefs on the latest runs.
 - **Provenance.** Every claim leads to quotes, every quote to an offset in a source, every source to an outlet and date. A customer can audit any line.
-- **Honest gaps.** Abstention (4/4), open questions in briefs, and "Open gaps" in PROGRESS. A risk product's credibility depends on saying what it doesn't know.
+- **Honest gaps.** Abstention (8/8), open questions in briefs, and "Open gaps" in PROGRESS. A risk product's credibility depends on saying what it doesn't know.
 
 ## Final interview drill
 
-1. **Walk me through Yarn in two minutes.** *News on one story → chunks → LLM extraction with quote verification → entity resolution → a claim graph where every edge has a status and its sources → hybrid, graph-aware retrieval (nDCG@10 0.69 → 0.80) → cited answers, an agent with a verifier, and community-based global answers → an interactive board UI, CI with an eval gate, Docker. About $16 of LLM calls end to end.*
+1. **Walk me through Yarn in two minutes.** *News on one story → chunks → LLM extraction with quote verification → entity resolution → a claim graph where every edge has a status and its sources → hybrid, graph-aware retrieval (nDCG@10 0.62 → 0.71 on 52 questions) → cited answers, an agent with a verifier, and community-based global answers → an interactive board UI, CI with an eval gate, Docker. About $16 of LLM calls to build, $29 including a second, larger measurement that changed three of my conclusions.*
 2. **What was the hardest problem?** *Keeping status honest across stages. The model, the context renderer, the judge and the verifier all had to treat "charged", "alleged" and "admitted" the same way. The one remaining status slip came from data, not the model. In hindsight: one status module everything renders from.*
-3. **What would you build first in the role with this experience?** *An evaluation harness before features: a gold set from analysts' real questions, graded labels, a judge measured against analysts, and judge-noise intervals. Every chapter here improved once measurement existed, and several "improvements" turned out to be noise or regressions (forcing more agent tool calls lowered coverage).*
+3. **What would you build first in the role with this experience?** *An evaluation harness before features: a gold set from analysts' real questions, graded labels, a judge measured against analysts, and judge-noise intervals. Every chapter here improved once measurement existed, and several "improvements" turned out to be noise or regressions (forcing more agent tool calls lowered coverage; the reranker stopped helping once the test doubled).*
 4. **Where would you not use an LLM?** *Where a deterministic method is checkable: BM25, fusion, quote verification (exact substring), status derivation (max over evidence), the Cypher guard, community detection. LLMs do reading (extraction, adjudicating hard merges, answering) and nothing they do is trusted without a check.*
 5. **What breaks first at 100 times the data?** *Per chapter: BM25's in-memory index, the claim context budget, the agent's tool outputs, the per-pod `Store`, the map step over communities. The common fix is the same: turn "load everything and list it" into "query, rank, aggregate". The common risk is also the same: evaluation sets stop being representative, so they have to grow with the corpus.*

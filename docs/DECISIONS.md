@@ -307,3 +307,10 @@ One entry per decision: date, phase, decision, alternatives, why.
 - **Problem:** `pin load` merges and never deletes Article or Chunk nodes, so nine chunks from two articles dropped by a later ingest were still in Neo4j's vector index. A new gold question ranked one of them and search raised a KeyError.
 - **Decision:** `dense_search` fetches 20 extra hits and skips ids that are not in `chunks.jsonl`. Alternative: delete stale nodes in `load_corpus`. Not done here: it is a destructive change to the loader and deserves its own test; the filter is safe either way.
 
+
+### Book · Rewritten from the evaluations on the larger corpus (2026-12-22)
+
+- **Decision:** Chapters 5, 7, 8, 9 and the retrospective now report the 60-question evaluations on the 164-headline corpus, next to the first-corpus results. The overview explains the two corpora. Chapters 1 to 4, 6 and 10 keep their build-time counts.
+- **Alternatives:** Rewrite every chapter's counts for the larger corpus; or replace the old results without keeping them.
+- **Why:** Chapters 1 to 4 describe a build whose costs and counts were measured once; restating them would need a second full write-up of extraction and resolution. Keeping old and new results side by side shows which conclusions changed (the reranker, where the graph step helps, the effect of λ), which is the main finding.
+- **Also:** `pin eval --no-judge` was rerun with sweeps (`eval/results/2026-12-22T185202.json`; no LLM calls) so Chapter 5's sweep tables and bootstrap come from the larger corpus. The agent's `min_tools` experiment and the judge-noise runs were not repeated and are labelled as first-corpus results.

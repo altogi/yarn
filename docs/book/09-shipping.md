@@ -97,19 +97,19 @@ def run() -> dict:
     return {"corpus": DATA.name, "questions": len(gold), "ndcg@10": {k: v["ndcg@10"] for k, v in s.items()}}
 ```
 
-The labels are the same 1,085 graded labels from Chapter 5, restricted to the 38 demo chunks: 81 labels, 12 questions with at least one relevant demo chunk. No new judging is needed and no LLM is called, so the gate is free and deterministic.
+The labels are the same 2,829 graded labels from Chapter 5, restricted to the 38 demo chunks: 148 labels, 25 questions with at least one relevant demo chunk. (With the first 30 gold questions it was 81 labels and 12 questions. Doubling the gold set doubled the gate.) No new judging is needed and no LLM is called, so the gate is free and deterministic.
 
 | Config | Baseline nDCG@10 (demo) | Full corpus (Ch. 5) |
 |---|---|---|
-| bm25 | 0.719 | 0.689 |
-| dense | 0.647 | 0.723 |
-| hybrid | 0.712 | 0.762 |
-| hybrid_rerank | 0.742 | 0.789 |
-| graph | 0.704 | 0.800 |
+| bm25 | 0.680 | 0.620 |
+| dense | 0.689 | 0.630 |
+| hybrid | 0.724 | 0.702 |
+| hybrid_rerank | 0.694 | 0.699 |
+| graph | 0.644 | 0.712 |
 
-The ranking of configs differs from the full corpus. BM25 beats dense here, and graph mode gains nothing. That's expected. On five near-identical DOJ releases, exact terms like "superseding" and "Megaspeed" separate chunks better than meaning does. And a 39-thread graph has few paths to boost. **The demo gate guards against regressions. It doesn't measure quality.** Chapter 5's numbers stay the quality claim.
+The ranking of configs differs from the full corpus. Hybrid is best here, the reranker costs 0.03 and graph mode costs another 0.05. That's expected. The demo corpus is five near-identical DOJ releases, so the reranker has little to separate, and a 39-thread graph boosts nearly every chunk, which only adds noise. **The demo gate guards against regressions. It doesn't measure quality.** Chapter 5's numbers stay the quality claim.
 
-A build fails when any config drops more than **0.03** below baseline. Why 0.03? With 12 questions, one question's nDCG moving by 0.36 moves the mean by 0.03. That's one ranking changing visibly. Smaller drops are plausible noise from library updates (a new torch changes float rounding, which can reorder near-ties). The check itself, with a deliberately raised baseline:
+A build fails when any config drops more than **0.03** below baseline. Why 0.03? With 25 questions, one question's nDCG moving by 0.75 moves the mean by 0.03, and so do three questions moving by 0.25 each. That's a ranking visibly changing on more than one question. Smaller drops are plausible noise from library updates (a new torch changes float rounding, which can reorder near-ties). The check itself, with a deliberately raised baseline (output from the build, against the 12-question baseline of the time):
 
 ```text
 config            baseline      now    delta
@@ -160,7 +160,7 @@ def neo4j_up(full_corpus):  # every Neo4j test is a full-corpus test
     ...
 ```
 
-On the laptop: 69 passed. In a clean clone or CI: 50 passed and 19 skipped. The demo corpus gets its own check, the eval gate, rather than full-corpus assertions it can't meet.
+On the laptop at the time of the build: 69 passed (73 today). In a clean clone or CI: 50 passed and 19 skipped. The demo corpus gets its own check, the eval gate, rather than full-corpus assertions it can't meet.
 
 ## How it's built
 
@@ -233,7 +233,7 @@ A shipped product has to be honest about the same thing. The demo shows what the
 ## Interview drill
 
 1. **How do you put an LLM-built system under CI without paying for LLM calls on every push?** *Split by cost. Commit the expensive, slow-changing outputs (extractions keyed by chunk hash, relevance labels) and rebuild everything deterministic downstream in CI. The gate here makes zero LLM calls. LLM-judged evals (answers, agent tasks) run on demand or nightly, sampled, with their results committed.*
-2. **Your eval gate has 12 questions. How do you pick the threshold?** *From the granularity and the noise. One question's nDCG moving by about 0.36 shifts the mean by 0.03. Below that, library updates and float near-ties can move scores without a real change. Use a larger gold set or bootstrap intervals for a tighter gate. And gate every config, so a change that helps one and hurts another gets caught.*
+2. **Your eval gate has 25 questions. How do you pick the threshold?** *From the granularity and the noise. One question's nDCG moving by about 0.75 shifts the mean by 0.03. Below that, library updates and float near-ties can move scores without a real change. Use a larger gold set or bootstrap intervals for a tighter gate. And gate every config, so a change that helps one and hurts another gets caught.*
 3. **Why not commit the full corpus to make CI realistic?** *Copyright (§5): news articles can't be redistributed. US federal works are public domain (17 U.S.C. §105), so the five DOJ releases can be. The cost is that the demo corpus behaves differently (BM25 beats dense on it), so it guards against regressions but doesn't measure quality.*
 4. **What changes when you move compose to EKS?** *State and startup. Neo4j becomes a single-replica StatefulSet with a PVC, or AuraDB. Loading moves from container start into a Job. Models get baked in or served from EFS. Secrets come from Secrets Manager via External Secrets. The ALB idle timeout must cover the 3-minute SSE stream. The app itself is stateless and scales horizontally.*
 5. **What breaks first at 100 times the data?** *`pin load` at container start: re-embedding and re-MERGEing 30,000 chunks on every pod restart. It has to become a versioned, incremental Job keyed by content hash. Next is the in-memory `Store`, which holds every claim, chunk and article per pod: at 100× that's gigabytes per replica. It would move to Neo4j queries with a small cache, or a read replica. Then the CI demo corpus stops being representative, so add a sampled nightly eval on a larger private corpus.*
