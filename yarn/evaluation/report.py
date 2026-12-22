@@ -39,13 +39,23 @@ def _load(name: str) -> dict | None:
     return json.loads(p.read_text()) if p.exists() else None
 
 
-def _retrieval(run: dict | None, per_question: bool) -> dict | None:
+def original(qid: str) -> bool:
+    """q01 to q30: the gold questions written before the system was built (PROJECT_YARN.md 12.1)."""
+    return int(qid[1:]) <= 30
+
+
+def _retrieval(run: dict | None, per_question: bool, only=None) -> dict | None:
+    """`only` restricts the means to a subset of question ids (recomputed from the per-question rows)."""
     if not run:
         return None
     out = {"ts": run["ts"], "n_questions": run["n_questions"], "n_labels": run["n_labels"], "configs": {}}
     for name, c in run["configs"].items():
         row = {m: c.get(m) for m in METRICS}
         row["by_type"] = c["by_type"]
+        if only:
+            pq = [v for q, v in c["per_question"].items() if only(q)]
+            out["n_questions"] = len(pq)
+            row = {m: sum(v[m] for v in pq) / len(pq) for m in ("recall@10", "mrr", "ndcg@10")}
         if per_question:
             row["per_question"] = {q: round(v["ndcg@10"], 3) for q, v in c["per_question"].items()}
         out["configs"][name] = row
@@ -53,10 +63,14 @@ def _retrieval(run: dict | None, per_question: bool) -> dict | None:
     return out
 
 
-def _answers(run: dict | None, rows: bool) -> dict | None:
+def _answers(run: dict | None, rows: bool, only=None) -> dict | None:
     if not run:
         return None
     out = {"ts": run["ts"], **run["summary"]}
+    if only:
+        from yarn.evaluation.answers import summarise
+
+        out = {"ts": run["ts"], **summarise([r for r in run["rows"] if only(r["id"])])}
     if rows:
         out["rows"] = [
             {
@@ -120,6 +134,7 @@ def build_report() -> dict:
         "baseline_corpus": BASELINE["corpus"],
         "gold": {
             "n": len(gold),
+            "n_original": sum(original(q["id"]) for q in gold),
             "n_answerable": sum(q["type"] != "unanswerable" for q in gold),
             "types": dict(Counter(q["type"] for q in gold)),
             "questions": [{k: q[k] for k in ("id", "type", "question")} for q in gold],
@@ -129,10 +144,14 @@ def build_report() -> dict:
         },
         "retrieval": {
             "now": _retrieval(_latest(""), True),
+            "original": _retrieval(_latest(""), False, original),
+            "added": _retrieval(_latest(""), False, lambda q: not original(q)),
             "before": _retrieval(_load(BASELINE["retrieval"]), False),
         },
         "answers": {
             "now": _answers(_latest("answers_"), True),
+            "original": _answers(_latest("answers_"), False, original),
+            "added": _answers(_latest("answers_"), False, lambda q: not original(q)),
             "before": _answers(_load(BASELINE["answers"]), False),
         },
         "agent": {"now": _agent(_latest("agent_"), True), "before": _agent(_load(BASELINE["agent"]), False)},

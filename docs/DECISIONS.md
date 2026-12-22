@@ -292,3 +292,18 @@ One entry per decision: date, phase, decision, alternatives, why.
 - **Decision:** node size and thread width on screen grow as zoom^0.4, not zoom^1 (`zoomScale` in `Board.tsx`), relative to the zoom at which the board fits.
 - **Why:** with 137 nodes, zooming in only magnified the clutter. Now it pulls a cluster apart, and labels (already sized in screen pixels) get room to appear.
 
+## Evaluation · Gold set doubled to 60 questions (2026-12-22)
+
+- **Decision:** added q31 to q60 to `eval/gold.yaml`, in the same six kinds and proportions (12 exact name, 12 paraphrase, 12 multi-hop, 8 temporal, 8 conflict, 8 unanswerable). The first 30 stay verbatim from the spec.
+- **How they were written:** after the system existed, from the spec's case facts and the ingested sources, about people and events the first set does not touch (Tim Teter, Tan Yong Pong, Aivres and Inspur, Swiftdata and the Entity List, Kang Wei, Alibaba, the end of the Singapore inquiry, the related prosecutions). Each reference note was checked against the passages; each unanswerable question was checked to have no answer in the corpus. Alternative: have a model draft them. Rejected: the questions are the measuring stick, so they are written and checked by hand, and only the grading is delegated.
+- **Results (164 headlines, 738 passages, 2,829 grades):** full-stack nDCG@10 0.712 on all 52 answerable questions: 0.750 on the original 26 (unchanged from the last run) and 0.674 on the added 26. On the added set the reranker and graph boost add nothing over keyword + semantic (0.671), and on added multi-hop questions the graph boost lowers nDCG from 0.58 to 0.47. Answers: 44 of 52 correct, 4 partial, 4 wrong (all four on added questions: the answer said the sources lacked a fact they contain), 8 of 8 abstentions, citation precision 0.935.
+- **Reading it:** the original set flattered the system a little. The added questions ask about entities with few mentions and few threads, where the graph has little to boost and retrieval misses the one passage that matters. That is the next thing to work on.
+- **Agent eval not rerun:** its five tasks do not use the gold questions, so the run of 2026-12-21 stands.
+- **CI:** the demo corpus now has relevant passages for 25 questions (was 12), so `eval/baseline.json` was rebuilt in a throwaway Neo4j container holding only the demo corpus.
+- **Page:** the Evaluation page shows the all-question numbers, with bars splitting each measure into the original and the added questions (`original` and `added` in `yarn/evaluation/report.py`).
+
+## Retrieval · Dense search ignores chunks that are no longer in the corpus (2026-12-22)
+
+- **Problem:** `pin load` merges and never deletes Article or Chunk nodes, so nine chunks from two articles dropped by a later ingest were still in Neo4j's vector index. A new gold question ranked one of them and search raised a KeyError.
+- **Decision:** `dense_search` fetches 20 extra hits and skips ids that are not in `chunks.jsonl`. Alternative: delete stale nodes in `load_corpus`. Not done here: it is a destructive change to the loader and deserves its own test; the filter is safe either way.
+

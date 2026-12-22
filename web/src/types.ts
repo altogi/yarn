@@ -287,6 +287,7 @@ export interface EvalReport {
   baseline_corpus: Pick<CorpusStats, 'articles' | 'headlines' | 'chunks' | 'entities' | 'threads'>
   gold: {
     n: number
+    n_original: number
     n_answerable: number
     types: Record<string, number>
     questions: { id: string; type: string; question: string }[]
@@ -294,7 +295,8 @@ export interface EvalReport {
     labels_by_grade: Record<string, number>
     labels_by_judge: Record<string, number>
   }
-  retrieval: { now: RetrievalRun | null; before: RetrievalRun | null }
-  answers: { now: AnswersRun | null; before: AnswersRun | null }
+  // now = every question; original / added = the first 30 and the 30 added later, same run; before = earlier corpus
+  retrieval: { now: RetrievalRun | null; original: RetrievalRun | null; added: RetrievalRun | null; before: RetrievalRun | null }
+  answers: { now: AnswersRun | null; original: AnswersRun | null; added: AnswersRun | null; before: AnswersRun | null }
   agent: { now: AgentRun | null; before: AgentRun | null }
 }

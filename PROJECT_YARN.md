@@ -572,6 +572,8 @@ Rules: every sentence cites at least one [C..] or [K..] id; keep status language
 
 ### 12.1 Gold set: write to `eval/gold.yaml`
 
+> **Extended (2026-12-22):** `eval/gold.yaml` now holds 60 questions. The 30 below are the original set; q31 to q60 were added on the 164-headline corpus in the same six kinds and proportions (docs/DECISIONS.md, "Gold set doubled to 60 questions").
+
 Thirty questions: six types. The `expect` notes come from §4; after ingestion, drop or edit any question whose answer isn't in the corpus, and log the change.
 
 ```yaml

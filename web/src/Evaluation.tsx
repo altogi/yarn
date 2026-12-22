@@ -36,17 +36,17 @@ const frac = (s: string | undefined) => {
   return b ? a / b : null
 }
 
-// Two bars on one 0–1 scale: this corpus and the earlier, smaller one. Values are printed, so the
-// colour only says which run a bar belongs to.
+// Two bars on one 0–1 scale: the original questions and the ones added later. Values are printed, so
+// the colour only says which set a bar belongs to.
 function Pair({ now, before, fmt = f2 }: { now: number | null | undefined; before?: number | null; fmt?: (x: number | null | undefined) => string }) {
   return (
     <div className="pair">
-      <div className="bar" title={`This corpus: ${fmt(now)}`}>
+      <div className="bar" title={`Original questions: ${fmt(now)}`}>
         <i className="now" style={{ width: `${Math.max(0, Math.min(1, now ?? 0)) * 100}%` }} />
         <b>{fmt(now)}</b>
       </div>
       {before !== undefined && (
-        <div className="bar" title={`Earlier corpus: ${fmt(before)}`}>
+        <div className="bar" title={`Added questions: ${fmt(before)}`}>
           <i className="before" style={{ width: `${Math.max(0, Math.min(1, before ?? 0)) * 100}%` }} />
           <b>{fmt(before)}</b>
         </div>
@@ -67,8 +67,8 @@ function Stat({ label, value, sub }: { label: string; value: ReactNode; sub?: Re
 
 const Legend = ({ r }: { r: EvalReport }) => (
   <p className="evlegend">
-    <span><i className="now" /> This corpus ({r.corpus.headlines} headlines)</span>
-    <span><i className="before" /> Earlier corpus ({r.baseline_corpus.headlines} headlines)</span>
+    <span><i className="now" /> The original {r.gold.n_original} questions</span>
+    <span><i className="before" /> The {r.gold.n - r.gold.n_original} added later</span>
   </p>
 )
 
@@ -83,11 +83,18 @@ export default function Evaluation({ onClose }: { onClose: () => void }) {
   if (!r) return <div className="evalpage"><article><p className="muted">Loading…</p></article></div>
 
   const now = r.retrieval.now
+  const orig = r.retrieval.original
+  const added = r.retrieval.added
   const before = r.retrieval.before
   const best = now ? Object.entries(now.configs).sort((a, b) => (b[1]['ndcg@10'] ?? 0) - (a[1]['ndcg@10'] ?? 0))[0] : null
   const qs = r.gold.questions.filter((q) => q.type !== 'unanswerable')
   const a = r.answers.now
-  const ab = r.answers.before
+  const ao = r.answers.original
+  const aa = r.answers.added
+  const share = (x: typeof a) => {
+    const n = x ? Object.values(x.correctness_answerable).reduce((p, q) => p + q, 0) : 0
+    return x && n ? x.correctness_answerable.correct / n : null
+  }
   const g = r.agent.now
   const gb = r.agent.before
   const answerable = a ? Object.values(a.correctness_answerable).reduce((x, y) => x + y, 0) : 0
@@ -113,7 +120,8 @@ export default function Evaluation({ onClose }: { onClose: () => void }) {
 
         <h2>1 · The test set</h2>
         <p>
-          The <b>gold set</b> is {r.gold.n} questions about the story, written before the system was built, each with a note on what a good answer contains.
+          The <b>gold set</b> is {r.gold.n} questions about the story, each with a note on what a good answer contains. The first {r.gold.n_original} were written before the system
+          was built. The other {r.gold.n - r.gold.n_original} were added later, on the larger corpus, to make the test less noisy and to cover people and events the first set does not touch.
           They come in six kinds, because each kind breaks a different part of the system:
         </p>
         <table className="ev">
@@ -143,17 +151,19 @@ export default function Evaluation({ onClose }: { onClose: () => void }) {
           <>
             <Legend r={r} />
             <table className="ev">
-              <thead><tr><th>Method</th><th>nDCG@10</th><th>Recall@10</th><th>MRR</th><th className="num">Time per query</th></tr></thead>
+              <thead><tr><th>Method</th><th className="num">nDCG@10</th><th>Original vs added</th><th className="num">Recall@10</th><th className="num">MRR</th><th className="num">Time per query</th></tr></thead>
               <tbody>
                 {CONFIGS.filter(([id]) => now.configs[id]).map(([id, name, what]) => {
                   const c = now.configs[id]
-                  const b: RetrievalConfig | undefined = before?.configs[id]
+                  const o: RetrievalConfig | undefined = orig?.configs[id]
+                  const n: RetrievalConfig | undefined = added?.configs[id]
                   return (
                     <tr key={id}>
                       <td><b>{name}</b><small>{what}</small></td>
-                      <td><Pair now={c['ndcg@10']} before={b?.['ndcg@10']} /></td>
-                      <td><Pair now={c['recall@10']} before={b?.['recall@10']} /></td>
-                      <td><Pair now={c.mrr} before={b?.mrr} /></td>
+                      <td className="num"><b>{f2(c['ndcg@10'])}</b></td>
+                      <td><Pair now={o?.['ndcg@10']} before={n?.['ndcg@10']} /></td>
+                      <td className="num">{f2(c['recall@10'])}</td>
+                      <td className="num">{f2(c.mrr)}</td>
                       <td className="num">{ms(c.p50_ms)}</td>
                     </tr>
                   )
@@ -161,7 +171,8 @@ export default function Evaluation({ onClose }: { onClose: () => void }) {
               </tbody>
             </table>
             <p className="muted small">
-              Run {now.ts.slice(0, 10)} on {r.corpus.chunks} passages. Each row adds one step to the row above it. Time is the median on a laptop. The public site’s Hybrid mode is the third row
+              Run {now.ts.slice(0, 10)} on {r.corpus.chunks} passages; the first three number columns are over all {r.gold.n_answerable} answerable questions, the bars split nDCG@10 by question set.
+              {before?.configs.graph && <> On the earlier corpus of {r.baseline_corpus.headlines} headlines the original questions scored {f2(before.configs.graph['ndcg@10'])} with the full stack.</>} Each row adds one step to the row above it. Time is the median on a laptop. The public site’s Hybrid mode is the third row
               (keyword + semantic): the reranker and graph boost need a server.
             </p>
 
@@ -204,13 +215,13 @@ export default function Evaluation({ onClose }: { onClose: () => void }) {
           <>
             <Legend r={r} />
             <table className="ev">
-              <thead><tr><th>Measure</th><th>Result</th><th>What it means</th></tr></thead>
+              <thead><tr><th>Measure</th><th className="num">All {a.n}</th><th>Original vs added</th><th>What it means</th></tr></thead>
               <tbody>
-                <tr><td><b>Citation precision</b></td><td><Pair now={a.citation_precision} before={ab?.citation_precision} fmt={pct} /></td><td>Share of cited sentences fully supported by the sources they cite.</td></tr>
-                <tr><td><b>Citation coverage</b></td><td><Pair now={a.citation_coverage} before={ab?.citation_coverage} fmt={pct} /></td><td>Share of factual sentences that carry a citation at all.</td></tr>
-                <tr><td><b>Correct answers</b></td><td><Pair now={answerable ? a.correctness_answerable.correct / answerable : null} before={ab ? ab.correctness_answerable.correct / Object.values(ab.correctness_answerable).reduce((x, y) => x + y, 0) : undefined} fmt={pct} /></td><td>{a.correctness_answerable.correct} of {answerable} answerable questions fully correct, {a.correctness_answerable.partial} partly, {a.correctness_answerable.incorrect} wrong, {a.correctness_answerable.abstained} wrongly declined.</td></tr>
-                <tr><td><b>Knows when not to answer</b></td><td><Pair now={frac(a.abstention_accuracy)} before={ab ? frac(ab.abstention_accuracy) : undefined} fmt={pct} /></td><td>{a.abstention_accuracy} unanswerable questions correctly declined.</td></tr>
-                <tr><td><b>Status language held</b></td><td><Pair now={frac(a.status_ok)} before={ab ? frac(ab.status_ok) : undefined} fmt={pct} /></td><td>{a.status_ok} answers kept “reported”, “alleged”, “charged” and “admitted” apart and never stated a charge as a fact.</td></tr>
+                <tr><td><b>Citation precision</b></td><td className="num"><b>{pct(a.citation_precision)}</b></td><td><Pair now={ao?.citation_precision} before={aa?.citation_precision} fmt={pct} /></td><td>Share of cited sentences fully supported by the sources they cite.</td></tr>
+                <tr><td><b>Citation coverage</b></td><td className="num"><b>{pct(a.citation_coverage)}</b></td><td><Pair now={ao?.citation_coverage} before={aa?.citation_coverage} fmt={pct} /></td><td>Share of factual sentences that carry a citation at all.</td></tr>
+                <tr><td><b>Correct answers</b></td><td className="num"><b>{pct(share(a))}</b></td><td><Pair now={share(ao)} before={share(aa)} fmt={pct} /></td><td>{a.correctness_answerable.correct} of {answerable} answerable questions fully correct, {a.correctness_answerable.partial} partly, {a.correctness_answerable.incorrect} wrong{aa ? ` (all ${aa.correctness_answerable.incorrect} wrong answers are on added questions: the answer said the sources did not have a fact that they do have)` : ''}.</td></tr>
+                <tr><td><b>Knows when not to answer</b></td><td className="num"><b>{pct(frac(a.abstention_accuracy))}</b></td><td><Pair now={frac(ao?.abstention_accuracy)} before={frac(aa?.abstention_accuracy)} fmt={pct} /></td><td>{a.abstention_accuracy} unanswerable questions correctly declined.</td></tr>
+                <tr><td><b>Status language held</b></td><td className="num"><b>{pct(frac(a.status_ok))}</b></td><td><Pair now={frac(ao?.status_ok)} before={frac(aa?.status_ok)} fmt={pct} /></td><td>{a.status_ok} answers kept “reported”, “alleged”, “charged” and “admitted” apart and never stated a charge as a fact.</td></tr>
               </tbody>
             </table>
           </>
@@ -220,6 +231,7 @@ export default function Evaluation({ onClose }: { onClose: () => void }) {
         <p>
           The agent gets open tasks (“build a who’s-who of everyone charged”). Each task has a checklist of facts a good brief must contain. A task <b>succeeds</b> when a judge finds at least 80% of the
           checklist covered with citations, the status language held, and the run stayed within its budget of tool calls, tokens and time.
+          The agent tasks are separate from the gold questions and did not change when the gold set doubled{g ? `; this is the run of ${g.ts.slice(0, 10)}` : ''}.
         </p>
         {g && (
           <>
@@ -259,7 +271,8 @@ export default function Evaluation({ onClose }: { onClose: () => void }) {
         <ul className="plain">
           <li><b>The test is small.</b> With {r.gold.n_answerable} questions, a difference of a few hundredths between two methods can be noise. Differences of 0.05 or more that hold across question kinds are the ones to believe.</li>
           <li><b>The graders are models.</b> Relevance grades and answer checks come from a language model following written rules, not from a panel of analysts. Any grade can be overridden by hand, but most have not been checked by a person.</li>
-          <li><b>The corpus grew.</b> The earlier run used {r.baseline_corpus.headlines} headlines; this one uses {r.corpus.headlines}. More passages means more relevant ones to find and more distractors, so the two runs are not a like-for-like comparison.</li>
+          <li><b>Half the questions are newer.</b> The {r.gold.n - r.gold.n_original} added questions were written after the system existed, by someone who had read the sources. They score lower than the original set. The gap is widest on multi-hop questions about people and events that few articles mention: there the graph boost, which helps the original questions, makes the ranking worse.</li>
+          <li><b>The corpus grew.</b> The first evaluation used {r.baseline_corpus.headlines} headlines; this one uses {r.corpus.headlines}. More passages means more relevant ones to find and more distractors, so scores from the two corpora are not a like-for-like comparison.</li>
           <li><b>One story.</b> All of this is measured on a single news story in English. It says little about other topics or languages.</li>
         </ul>
       </article>

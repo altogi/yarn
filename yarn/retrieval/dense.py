@@ -16,6 +16,7 @@ from yarn.config import CACHE, settings
 # bge v1.5 models are trained with this instruction on the *query* side only (passages get none).
 BGE_QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
 EMB_DIR = CACHE / "embeddings"
+STALE_MARGIN = 20  # extra hits fetched so that skipping stale chunks still leaves k
 
 
 def _slug(model: str) -> str:
@@ -89,7 +90,12 @@ def dense_search(query: str, k: int = 50, instruction: bool = True) -> list[tupl
         res = s.run(
             "CALL db.index.vector.queryNodes('chunk_embedding', $k, $v) YIELD node, score "
             "RETURN node.id AS id, score",
-            k=k,
+            k=k + STALE_MARGIN,
             v=v,
         )
-        return [(r["id"], r["score"]) for r in res]
+        # `pin load` merges and never deletes, so chunks of articles dropped by a later ingest can
+        # linger in Neo4j. The corpus on disk is the truth: skip anything it does not contain.
+        from yarn.retrieval.search import chunks_by_id
+
+        known = chunks_by_id()
+        return [(r["id"], r["score"]) for r in res if r["id"] in known][:k]

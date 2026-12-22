@@ -78,6 +78,8 @@ flowchart LR
 
 ## Retrieval results
 
+> The tables below are the first evaluation (82 articles, 30 gold questions), as written up in the book. The current numbers, on 164 headlines and 60 gold questions, are on the app's Evaluation page (`/#evaluation`): full-stack nDCG@10 0.71 over 52 answerable questions, 44 of 52 answers correct, 8 of 8 unanswerable questions declined.
+
 26 answerable gold questions, 1,085 pooled relevance labels graded by claude-opus-5-5 ([Chapter 5](docs/book/05-hybrid-and-eval.md)):
 
 | config | Recall@10 | MRR | nDCG@10 | p50 ms |
